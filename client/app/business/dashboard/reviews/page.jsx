@@ -22,9 +22,9 @@ import {
   getReviews,
   updateReview,
   deleteReview,
-} from "@/services/user-reviewservice";
+} from "@/services/reviewService";
 
-import "./user-reviews.css";
+import "./reviews.css";
 
 const REVIEWS_PER_PAGE = 10;
 

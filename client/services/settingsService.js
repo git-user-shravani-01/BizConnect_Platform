@@ -39,6 +39,11 @@ export const updatePassword = (payload) =>
     method: "PATCH",
     body: JSON.stringify(payload),
   });
+export const updateSettings = (settings) =>
+  request("/user/settings", {
+    method: "PATCH",
+    body: JSON.stringify(settings),
+  });
 export const updateNotificationSettings = (notifications) =>
   request("/user/settings/notifications", {
     method: "PATCH",

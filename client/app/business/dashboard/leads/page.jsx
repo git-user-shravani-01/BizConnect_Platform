@@ -24,7 +24,7 @@ import {
 } from "react-icons/fi";
 
 import {
-  getEnquiries,
+  getUserEnquiries,
   updateEnquiry,
   deleteEnquiry,
 } from "@/services/enquiryService";
@@ -99,7 +99,7 @@ export default function LeadsPage() {
         }
       }
 
-      const result = await getEnquiries();
+      const result = await getUserEnquiries();
 
       if (!result?.success) {
         throw new Error(result?.message || "Unable to load enquiries.");

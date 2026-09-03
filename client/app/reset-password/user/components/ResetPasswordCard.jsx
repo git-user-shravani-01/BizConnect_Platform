@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { FiLock, FiEye, FiEyeOff } from "react-icons/fi";
 
-export default function ResetPasswordCard({ role }) {
+function ResetPasswordForm({ role }) {
   const searchParams = useSearchParams();
 
   const token = searchParams.get("token");
@@ -171,5 +171,26 @@ export default function ResetPasswordCard({ role }) {
         </button>
       </form>
     </div>
+  );
+}
+
+export default function ResetPasswordCard({ role }) {
+  return (
+    <Suspense
+      fallback={
+        <div
+          style={{
+            maxWidth: "500px",
+            margin: "80px auto",
+            padding: "40px",
+            textAlign: "center",
+          }}
+        >
+          Loading...
+        </div>
+      }
+    >
+      <ResetPasswordForm role={role} />
+    </Suspense>
   );
 }
