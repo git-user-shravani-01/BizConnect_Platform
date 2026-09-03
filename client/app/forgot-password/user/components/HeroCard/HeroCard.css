@@ -1,0 +1,59 @@
+.hero-card{
+    background:#fff;
+    border-radius:26px;
+    border:1px solid #e7ece8;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 8px 35px rgba(0,0,0,.05);
+}
+
+.account-chip{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 20px;
+    border-radius:999px;
+    background:#E9F8EE;
+    color:#0B7A46;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:24px;
+}
+
+.hero-card h2{
+    font-size:42px;
+    font-weight:800;
+    color:#111827;
+    margin-bottom:18px;
+}
+
+.hero-card p{
+    max-width:500px;
+    margin:auto;
+    font-size:18px;
+    color:#6b7280;
+    line-height:1.8;
+}
+
+.hero-card img{
+    margin-top:35px;
+    width:100%;
+    max-width:420px;
+    height:auto;
+}
+
+@media(max-width:768px){
+
+.hero-card{
+    padding:24px;
+}
+
+.hero-card h2{
+    font-size:32px;
+}
+
+.hero-card p{
+    font-size:16px;
+}
+
+}

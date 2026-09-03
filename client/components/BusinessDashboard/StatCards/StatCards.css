@@ -1,0 +1,201 @@
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+.stat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.stat-card {
+  min-width: 0;
+  min-height: 176px;
+  padding: 22px 22px 20px;
+
+  background: #ffffff;
+  border: 1px solid #e7edf3;
+  border-radius: 14px;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* =========================================================
+   TOP
+========================================================= */
+
+.stat-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.stat-card-icon {
+  width: 46px;
+  height: 46px;
+
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.stat-card-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+/* =========================================================
+   GROWTH
+========================================================= */
+
+.stat-card-growth {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+
+  margin-top: 5px;
+
+  color: #079455;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.stat-card-growth svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.4;
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.stat-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stat-card-title {
+  color: #61708a;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.stat-card-value {
+  color: #101828;
+
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.15;
+
+  letter-spacing: -0.5px;
+}
+
+.stat-card-description {
+  margin-top: 1px;
+
+  color: #8a98ad;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   BLUE
+========================================================= */
+
+.stat-card-blue .stat-card-icon {
+  color: #2878f0;
+  background: #edf4ff;
+}
+
+/* =========================================================
+   ORANGE
+========================================================= */
+
+.stat-card-orange .stat-card-icon {
+  color: #ff6236;
+  background: #fff0eb;
+}
+
+/* =========================================================
+   PURPLE
+========================================================= */
+
+.stat-card-purple .stat-card-icon {
+  color: #8247ee;
+  background: #f3edff;
+}
+
+/* =========================================================
+   GREEN
+========================================================= */
+
+.stat-card-green .stat-card-icon {
+  color: #12a76a;
+  background: #eaf9f2;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+  .stat-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+  .stat-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-height: 160px;
+    padding: 18px;
+  }
+
+  .stat-card-value {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,53 @@
+.product-offers{
+    margin-top:40px;
+    background:#fff;
+    border:1px solid #E5E7EB;
+    border-radius:16px;
+    padding:30px;
+}
+
+.product-offers h2{
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+.offers-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.offer-card{
+    display:flex;
+    gap:16px;
+    border:1px solid #ECECEC;
+    border-radius:12px;
+    padding:18px;
+}
+
+.offer-icon{
+    width:48px;
+    height:48px;
+    background:#EAF7EF;
+    color:#0F7B43;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.offer-content h4{
+    margin-bottom:6px;
+    color:#222;
+}
+
+.offer-content p{
+    color:#666;
+    line-height:1.6;
+}
+
+.no-offers{
+    text-align:center;
+    color:#999;
+}

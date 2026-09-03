@@ -1,0 +1,87 @@
+.faq-banner{
+    padding-bottom:70px;
+}
+
+.faq-card{
+    background:#fff;
+    border:1px solid #E8E8E8;
+    border-radius:22px;
+    padding:30px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.faq-left{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.faq-left img{
+    border-radius:14px;
+}
+
+.faq-left h2{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.faq-left p{
+    color:#666;
+    font-size:17px;
+}
+
+.faq-btn{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:16px 30px;
+
+    border:2px solid #0B7A44;
+
+    background:#fff;
+
+    color:#0B7A44;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.faq-btn:hover{
+
+    background:#0B7A44;
+
+    color:#fff;
+
+}
+
+@media(max-width:991px){
+
+.faq-card{
+
+flex-direction:column;
+
+gap:30px;
+
+text-align:center;
+
+}
+
+.faq-left{
+
+flex-direction:column;
+
+}
+
+}

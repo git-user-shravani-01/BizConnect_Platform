@@ -1,0 +1,320 @@
+* {
+  box-sizing: border-box;
+}
+.subscription-page {
+  padding: 24px;
+  background: #fff;
+  color: #101828;
+  min-height: 100vh;
+}
+.sub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #edf0f2;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+}
+.sub-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+.sub-header p {
+  margin: 4px 0 0;
+  color: #667085;
+}
+.profile-btn,
+.outline-btn {
+  background: #fff;
+  border: 1px solid #b9d9cb;
+  border-radius: 7px;
+  padding: 11px 20px;
+  color: #086b45;
+  font-weight: 600;
+}
+.top-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr 1fr 1fr;
+  gap: 16px;
+}
+.card {
+  border: 1px solid #e7eaed;
+  border-radius: 10px;
+  padding: 18px;
+  background: #fff;
+  box-shadow: 0 1px 3px #1018280a;
+}
+.card h2 {
+  font-size: 15px;
+  margin: 0 0 18px;
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card-title small {
+  color: #667085;
+}
+.card-title h2 {
+  font-size: 17px;
+  margin: 6px 0;
+}
+.round-icon {
+  background: #f3eaff;
+  color: #7c3aed;
+  border-radius: 9px;
+  padding: 12px;
+}
+.active-pill,
+.paid {
+  background: #dff5e9;
+  color: #087443;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 12px;
+  margin-left: auto;
+}
+.current-card > p {
+  color: #667085;
+  line-height: 1.5;
+}
+.line {
+  border-top: 1px dashed #ddd;
+  margin: 20px 0;
+}
+.detail-row {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+  color: #667085;
+}
+.detail-row strong {
+  margin-left: auto;
+  color: #087443;
+}
+.green {
+  color: #087443 !important;
+}
+.outline-btn {
+  width: 100%;
+  margin-top: 35px;
+}
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.usage-row {
+  margin: 14px 0;
+}
+.usage-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.usage-name {
+  text-transform: capitalize;
+}
+.bar {
+  height: 5px;
+  background: #e9ecef;
+  border-radius: 8px;
+  margin-top: 7px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: #7c3aed;
+  border-radius: 8px;
+}
+.usage-row > small {
+  display: block;
+  text-align: right;
+  color: #667085;
+  margin-top: 3px;
+}
+.benefits {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.benefits li {
+  display: flex;
+  gap: 9px;
+  margin: 12px 0;
+  color: #087443;
+}
+.benefits li span {
+  color: #344054;
+}
+.billing-card {
+  background: #f8fcfa;
+}
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 0;
+}
+.billing-card hr {
+  border: 0;
+  border-top: 1px dashed #ddd;
+}
+.bill-row.total b {
+  color: #087443;
+  font-size: 18px;
+}
+.renew-btn {
+  border: 0;
+  background: #087443;
+  color: #fff;
+  border-radius: 6px;
+  padding: 13px 18px;
+  font-weight: 700;
+  width: 100%;
+  margin: 12px 0;
+  cursor: pointer;
+}
+.auto-row {
+  display: flex;
+  justify-content: space-between;
+  color: #087443;
+  font-size: 13px;
+}
+.auto-row button {
+  border: 0;
+  background: transparent;
+  color: #087443;
+  font-weight: 700;
+}
+.lower-grid {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.tabs {
+  display: flex;
+  gap: 35px;
+  border-bottom: 1px solid #ddd;
+  padding: 3px 0 14px;
+  margin-bottom: 10px;
+}
+.tabs b {
+  color: #087443;
+  border-bottom: 2px solid #087443;
+  padding-bottom: 14px;
+}
+.table-wrap {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+th,
+td {
+  text-align: left;
+  padding: 15px 10px;
+  border-bottom: 1px solid #eef0f2;
+  white-space: nowrap;
+}
+th {
+  font-size: 10px;
+  color: #667085;
+}
+.payment-card .card-heading button {
+  border: 1px solid #b9d9cb;
+  background: #fff;
+  color: #087443;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.payment-method {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+.payment-method strong,
+.payment-method small {
+  display: block;
+  margin-top: 4px;
+}
+.payment-method small {
+  color: #667085;
+}
+.payment-method button {
+  border: 0;
+  background: none;
+}
+.help-banner {
+  margin-top: 16px;
+  border: 1px solid #dcebe4;
+  background: #f7fcf9;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.help-banner div {
+  flex: 1;
+}
+.help-banner h2 {
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+.help-banner p {
+  margin: 0;
+  color: #667085;
+}
+.help-banner > button:not(.renew-btn) {
+  background: #fff;
+  border: 1px solid #b9d9cb;
+  padding: 11px 18px;
+  border-radius: 6px;
+  color: #087443;
+  font-weight: 600;
+}
+.renew-btn.small {
+  width: auto;
+  margin: 0;
+}
+.sub-message {
+  padding: 10px 14px;
+  background: #eaf8f0;
+  color: #087443;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+.sub-loading,
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: #667085;
+}
+@media (max-width: 1100px) {
+  .top-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+  .sub-header {
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+  .help-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,71 @@
+.product-enquiry{
+    background:#fff;
+    border:1px solid #E4E7EC;
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 4px 18px rgba(16,24,40,.05);
+}
+
+.product-enquiry h3{
+    font-size:22px;
+    font-weight:700;
+    color:#101828;
+    margin-bottom:8px;
+}
+
+.product-enquiry p{
+    color:#667085;
+    font-size:14px;
+    margin-bottom:24px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    color:#344054;
+    margin-bottom:8px;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    border:1px solid #D0D5DD;
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+    background:#fff;
+}
+
+.form-group textarea{
+    resize:none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#0F7B43;
+    box-shadow:0 0 0 3px rgba(15,123,67,.12);
+}
+
+.send-btn{
+    width:100%;
+    height:52px;
+    background:#0F7B43;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.send-btn:hover{
+    background:#0D6A3A;
+}

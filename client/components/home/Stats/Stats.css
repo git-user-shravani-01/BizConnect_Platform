@@ -1,0 +1,130 @@
+/* ==========================================
+   Stats Section
+========================================== */
+
+.stats {
+  max-width: 1300px;
+  margin: 45px auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   Stat Card
+========================================== */
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 30px;
+
+  border-right: 1px solid #eeeeee;
+}
+
+.stat-card:last-child {
+  border-right: none;
+}
+
+.stat-icon {
+  width: 70px;
+  height: 70px;
+
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 28px;
+
+  flex-shrink: 0;
+}
+
+.stat-content h2 {
+  font-size: 36px;
+  color: #14532d;
+  margin-bottom: 5px;
+}
+
+.stat-content p {
+  color: #666666;
+  font-size: 18px;
+}
+
+/* ==========================================
+   Laptop
+========================================== */
+
+@media (max-width: 1200px) {
+  .stats {
+    padding: 0 30px;
+  }
+
+  .stat-card {
+    padding: 24px;
+  }
+
+  .stat-content h2 {
+    font-size: 30px;
+  }
+}
+
+/* ==========================================
+   Tablet
+========================================== */
+
+@media (max-width: 992px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-card {
+    padding: 24px;
+  }
+
+  .stat-card:nth-child(2) {
+    border-right: none;
+  }
+}
+
+/* ==========================================
+   Mobile
+========================================== */
+
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: 1fr;
+    margin: 30px auto;
+  }
+
+  .stat-card {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+
+    border-right: none;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .stat-card:last-child {
+    border-bottom: none;
+  }
+
+  .stat-content h2 {
+    font-size: 28px;
+  }
+
+  .stat-content p {
+    font-size: 16px;
+  }
+}

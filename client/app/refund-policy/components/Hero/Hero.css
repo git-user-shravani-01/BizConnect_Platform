@@ -1,0 +1,96 @@
+.refund-hero{
+    max-width:1400px;
+    margin:30px auto;
+    padding:55px 60px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#f7fcfa;
+
+    border:1px solid #e5ece8;
+    border-radius:24px;
+}
+
+.refund-left{
+    flex:1;
+}
+
+.refund-left h1{
+
+    font-size:54px;
+    font-weight:700;
+    color:#0f172a;
+
+    margin-bottom:22px;
+
+}
+
+.refund-date{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#14804b;
+
+    font-weight:500;
+
+    margin-bottom:22px;
+
+}
+
+.refund-left p{
+
+    max-width:620px;
+
+    line-height:1.9;
+
+    color:#5d6d68;
+
+    font-size:17px;
+
+}
+
+.refund-right{
+
+    flex:0 0 420px;
+
+    display:flex;
+    justify-content:center;
+
+}
+
+.refund-right img{
+
+    width:100%;
+    height:auto;
+
+}
+
+@media(max-width:992px){
+
+.refund-hero{
+
+flex-direction:column;
+
+text-align:center;
+
+padding:40px 30px;
+
+}
+
+.refund-left p{
+
+margin:auto;
+
+}
+
+.refund-right{
+
+margin-top:30px;
+
+}
+
+}

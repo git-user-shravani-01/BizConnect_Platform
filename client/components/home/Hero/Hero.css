@@ -1,0 +1,244 @@
+/* ===========================
+   Large Tablets
+=========================== */
+
+@media (max-width: 1200px) {
+  .hero {
+    padding: 0 40px;
+    gap: 40px;
+  }
+
+  .hero-left h1 {
+    font-size: 52px;
+  }
+
+  .hero-image {
+    width: 460px;
+  }
+}
+
+/* ===========================
+   Tablets
+=========================== */
+
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 30px;
+    gap: 50px;
+  }
+
+  .hero-left {
+    width: 100%;
+  }
+
+  .hero-left p {
+    margin: 25px auto 0;
+  }
+
+  .hero-left h1 {
+    font-size: 48px;
+  }
+
+  .hero-right {
+    width: 100%;
+    max-width: 550px;
+  }
+
+  .restaurant {
+    left: 0;
+    top: 10px;
+  }
+
+  .oil {
+    right: 0;
+    top: 80px;
+  }
+
+  .salon {
+    left: 10px;
+    bottom: 20px;
+  }
+}
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 30px 20px;
+    margin-top: 20px;
+  }
+
+  .hero-left h1 {
+    font-size: 38px;
+  }
+
+  .hero-left p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .hero-tag {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  /* Hide floating cards on mobile */
+  .floating-card {
+    display: none;
+  }
+}
+
+/* ===========================
+   Small Mobile
+=========================== */
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 20px 15px;
+  }
+
+  .hero-left h1 {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .hero-left p {
+    font-size: 15px;
+  }
+
+  .hero-tag {
+    font-size: 12px;
+    padding: 7px 14px;
+  }
+
+  .hero-image {
+    max-width: 300px;
+  }
+}
+
+.hero {
+  max-width: 1300px;
+  margin: 40px auto 0;
+  padding: 0 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #eef8f1;
+  color: #0b6b3a;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.hero-left h1 {
+  font-size: 62px;
+  line-height: 1.1;
+  color: #1d1d1d;
+  font-weight: 800;
+}
+
+.hero-left p {
+  margin-top: 25px;
+  color: #666;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image {
+  width: 520px;
+  max-width: 100%;
+}
+
+/* Hero Right */
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+/* Floating Card */
+.floating-card {
+  position: absolute;
+  width: 220px;
+  background: white;
+  border-radius: 18px;
+  padding: 15px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Icon Circle */
+.icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #eef8f1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #0b6b3a;
+  font-size: 24px;
+}
+
+.floating-card h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #222;
+}
+
+.floating-card p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* Card Positions */
+.restaurant {
+  top: 30px;
+  left: -40px;
+}
+
+.salon {
+  bottom: 60px;
+  left: -10px;
+}
+
+.oil {
+  top: 120px;
+  right: -40px;
+}

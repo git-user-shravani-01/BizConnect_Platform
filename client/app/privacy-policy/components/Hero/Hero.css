@@ -1,0 +1,133 @@
+.privacy-hero{
+
+    max-width:1400px;
+
+    margin:30px auto;
+
+    padding:45px 55px;
+
+    background:#f8fcfa;
+
+    border:1px solid #e7efeb;
+
+    border-radius:22px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:60px;
+
+}
+
+.privacy-hero-left{
+
+    flex:1;
+
+}
+
+.privacy-hero-left h1{
+
+    font-size:46px;
+
+    font-weight:700;
+
+    color:#1c2430;
+
+    margin-bottom:18px;
+
+}
+
+.hero-date{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#0b7a46;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+}
+
+.hero-date svg{
+
+    font-size:18px;
+
+}
+
+.privacy-hero-left p{
+
+    max-width:600px;
+
+    font-size:16px;
+
+    line-height:1.9;
+
+    color:#66746d;
+
+}
+
+.privacy-hero-right{
+
+    flex-shrink:0;
+
+}
+
+.privacy-hero-right img{
+
+    width:330px;
+
+    height:auto;
+
+}
+
+@media(max-width:992px){
+
+.privacy-hero{
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:35px;
+
+}
+
+.privacy-hero-left p{
+
+    margin:auto;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.privacy-hero{
+
+    padding:25px;
+
+}
+
+.privacy-hero-left h1{
+
+    font-size:34px;
+
+}
+
+.privacy-hero-right img{
+
+    width:220px;
+
+}
+
+}

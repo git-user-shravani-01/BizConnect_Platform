@@ -1,0 +1,57 @@
+.search-page{
+    background:#f7f8fa;
+    min-height:100vh;
+}
+
+.search-layout{
+    max-width:1700px;
+    margin:auto;
+
+    padding:30px;
+
+    display:grid;
+
+    grid-template-columns:300px minmax(0,1fr) 380px;
+
+    gap:30px;
+
+    align-items:start;
+}
+
+@media(max-width:1500px){
+
+.search-layout{
+
+grid-template-columns:280px minmax(0,1fr) 340px;
+
+}
+
+}
+
+@media(max-width:1200px){
+
+.search-layout{
+
+grid-template-columns:280px 1fr;
+
+}
+
+.map-panel{
+
+display:none;
+
+}
+
+}
+
+@media(max-width:900px){
+
+.search-layout{
+
+grid-template-columns:1fr;
+
+padding:20px;
+
+}
+
+}

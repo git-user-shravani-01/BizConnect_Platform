@@ -1,0 +1,116 @@
+.stats-section{
+    margin-top:25px;
+    margin-bottom:60px;
+}
+
+.stats-bar{
+
+    background:#065F46;
+
+    border-radius:18px;
+
+    padding:35px 40px;
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:25px;
+
+    color:#fff;
+
+}
+
+.stat-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    position:relative;
+
+}
+
+.stat-item:not(:last-child)::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-12px;
+
+    top:10px;
+
+    width:1px;
+
+    height:55px;
+
+    background:rgba(255,255,255,.25);
+
+}
+
+.stat-icon{
+
+    width:62px;
+
+    height:62px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.12);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:28px;
+
+}
+
+.stat-item h3{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin-bottom:5px;
+
+}
+
+.stat-item p{
+
+    color:#E7F8EF;
+
+    font-size:18px;
+
+}
+
+@media(max-width:991px){
+
+.stats-bar{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.stat-item::after{
+
+display:none;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.stats-bar{
+
+grid-template-columns:1fr;
+
+}
+
+}

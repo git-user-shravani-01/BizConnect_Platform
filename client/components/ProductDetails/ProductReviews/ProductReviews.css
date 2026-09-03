@@ -1,0 +1,95 @@
+.product-reviews{
+    background:#fff;
+    border:1px solid #E5E7EB;
+    border-radius:16px;
+    padding:30px;
+    margin-top:30px;
+}
+
+.product-reviews h2{
+    font-size:26px;
+    margin-bottom:25px;
+}
+
+.review-summary{
+    display:flex;
+    gap:40px;
+    margin-bottom:30px;
+}
+
+.overall-rating{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.overall-rating h1{
+    font-size:48px;
+    color:#0F7B43;
+}
+
+.stars,
+.review-stars{
+    display:flex;
+    gap:5px;
+}
+
+.star{
+    color:#D1D5DB;
+    font-size:18px;
+}
+
+.filled{
+    color:#F59E0B;
+}
+
+.overall-rating p{
+    margin-top:10px;
+    color:#666;
+}
+
+.review-list{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.review-card{
+    border:1px solid #ECECEC;
+    border-radius:12px;
+    padding:20px;
+}
+
+.review-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.review-header h4{
+    font-size:17px;
+}
+
+.review-header span{
+    color:#999;
+    font-size:14px;
+}
+
+.review-card p{
+    margin-top:12px;
+    color:#555;
+    line-height:1.7;
+}
+
+@media(max-width:768px){
+
+.review-summary{
+    flex-direction:column;
+}
+
+.review-header{
+    flex-direction:column;
+    gap:5px;
+}
+
+}

@@ -1,0 +1,66 @@
+.why-shop{
+    margin-top:40px;
+    padding:30px;
+    background:#fff;
+    border-radius:16px;
+    border:1px solid #E5E7EB;
+}
+
+.why-shop h2{
+    font-size:28px;
+    margin-bottom:30px;
+}
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+}
+
+.why-card{
+    text-align:center;
+    padding:25px;
+    border:1px solid #ECECEC;
+    border-radius:14px;
+    transition:.3s;
+}
+
+.why-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.why-icon{
+    width:60px;
+    height:60px;
+    margin:auto;
+    border-radius:50%;
+    background:#EAF7EF;
+    color:#0F7B43;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.why-card h3{
+    margin-bottom:10px;
+}
+
+.why-card p{
+    color:#666;
+    line-height:1.7;
+}
+
+@media(max-width:992px){
+.why-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:576px){
+.why-grid{
+grid-template-columns:1fr;
+}
+}

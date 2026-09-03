@@ -1,0 +1,897 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.addresses-page {
+  min-height: 100vh;
+  display: flex;
+  background: #fff;
+  color: #17211d;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+.addresses-sidebar {
+  width: 208px;
+  min-width: 208px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  background: #fff;
+  border-right: 1px solid #e8ecea;
+  padding: 18px 11px;
+}
+
+.addr-brand {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.addr-brand-pin {
+  width: 40px;
+  height: 40px;
+  border-radius: 50% 50% 50% 8px;
+  transform: rotate(-45deg);
+  display: grid;
+  place-items: center;
+  background: #12a35b;
+  color: #fff;
+}
+
+.addr-brand-pin svg {
+  transform: rotate(45deg);
+}
+
+.addr-brand strong {
+  display: block;
+  font-size: 20px;
+  line-height: 20px;
+  color: #0f1714;
+}
+
+.addr-brand small {
+  display: block;
+  color: #0da25a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-top: 3px;
+}
+
+.addr-nav-section p {
+  margin: 16px 8px 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #66716c;
+}
+
+.addr-nav-item {
+  min-height: 38px;
+  margin: 2px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #263b56;
+  font-size: 13px;
+}
+
+.addr-nav-item svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+}
+
+.addr-nav-item:hover {
+  background: #f2f8f5;
+  color: #119657;
+}
+
+.addr-nav-item.active {
+  background: #10a35a;
+  color: #fff;
+  font-weight: 700;
+}
+
+.addr-nav-item b {
+  margin-left: auto;
+  background: #dff2e7;
+  color: #119657;
+  min-width: 21px;
+  height: 21px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+}
+
+.addr-nav-item.active b {
+  background: #fff;
+  color: #119657;
+}
+
+.addr-divider {
+  height: 1px;
+  background: #edf0ee;
+  margin: 10px 8px;
+}
+
+.addr-logout {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #263b56;
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.addr-logout:hover {
+  background: #f5f7f6;
+}
+
+.addresses-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.addresses-header {
+  height: 78px;
+  border-bottom: 1px solid #edf0ee;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 28px;
+}
+
+.addr-search-global {
+  height: 44px;
+  width: min(445px, 42vw);
+  border: 1px solid #dce4e0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  color: #21344e;
+}
+
+.addr-search-global input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  font-size: 13px;
+  color: #22324b;
+}
+
+.addr-location {
+  height: 44px;
+  border: 1px solid #dce4e0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #21344e;
+  font-size: 13px;
+}
+
+.addr-header-icon {
+  margin-left: auto;
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: #182b4a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.addr-header-icon + .addr-header-icon {
+  margin-left: 2px;
+}
+
+.addr-header-icon span {
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  background: #e3263b;
+  color: #fff;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 50%;
+  font-size: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.addr-header-user {
+  margin-left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #17243b;
+  min-width: 160px;
+}
+
+.addr-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e8f3ed;
+  color: #0b9d58;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.addr-header-user strong {
+  display: block;
+  font-size: 13px;
+}
+.addr-header-user small {
+  display: block;
+  color: #536273;
+  font-size: 11px;
+  margin-top: 2px;
+}
+.addr-header-user svg {
+  margin-left: auto;
+}
+
+.addresses-content {
+  padding: 20px 28px 36px;
+}
+
+.addr-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.addr-title-row h1 {
+  font-size: 24px;
+  margin: 0 0 4px;
+  color: #111b17;
+}
+
+.addr-title-row p {
+  margin: 0;
+  color: #50605a;
+  font-size: 13px;
+}
+
+.add-address-btn {
+  height: 38px;
+  border: 0;
+  background: #0da05a;
+  color: #fff;
+  border-radius: 7px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-address-btn:hover {
+  background: #078c4d;
+}
+
+.address-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.address-stat {
+  min-height: 94px;
+  border: 1px solid #e0e9e4;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.address-stat.total {
+  background: linear-gradient(90deg, #fbfffc, #f9fffb);
+}
+.address-stat.home {
+  background: linear-gradient(90deg, #fbfdff, #f9fbff);
+}
+.address-stat.work {
+  background: linear-gradient(90deg, #fffdf7, #fffaf0);
+}
+.address-stat.other {
+  background: linear-gradient(90deg, #fdfaff, #fffaff);
+}
+
+.address-stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+}
+
+.total .address-stat-icon {
+  background: #e8f8ed;
+  color: #139a56;
+}
+.home .address-stat-icon {
+  background: #e7f0ff;
+  color: #1870e8;
+}
+.work .address-stat-icon {
+  background: #fff0d4;
+  color: #ef9d00;
+}
+.other .address-stat-icon {
+  background: #f1e7ff;
+  color: #7125df;
+}
+
+.address-stat small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #26364e;
+}
+
+.address-stat strong {
+  display: block;
+  font-size: 22px;
+  margin-top: 3px;
+  color: #17212d;
+}
+
+.address-stat span {
+  display: block;
+  font-size: 10px;
+  color: #56625e;
+  margin-top: 1px;
+}
+
+.address-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.address-card {
+  min-height: 164px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 250px;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 22px;
+  border: 1px solid #e1e8e5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(30, 50, 40, 0.035);
+}
+
+.address-card:hover {
+  box-shadow: 0 4px 16px rgba(30, 50, 40, 0.07);
+}
+
+.address-type-icon {
+  width: 72px;
+  height: 92px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.address-type-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.address-type-icon.home {
+  background: #e8f8ef;
+  color: #119657;
+}
+.address-type-icon.work {
+  background: #e8f1ff;
+  color: #1470e5;
+}
+.address-type-icon.other {
+  background: #f2e9ff;
+  color: #6d2adf;
+}
+
+.address-name-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.address-name-row h2 {
+  margin: 0;
+  font-size: 17px;
+  color: #14243a;
+}
+
+.default-pill {
+  background: #e3f5e9;
+  color: #138b4e;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.address-lines {
+  max-width: 600px;
+  margin: 8px 0 12px;
+  color: #263b56;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.address-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  color: #526273;
+  font-size: 12px;
+}
+
+.address-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.address-meta svg {
+  color: #273b56;
+}
+
+.address-added {
+  display: block;
+  color: #8a9590;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.address-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 22px;
+}
+
+.default-status,
+.make-default {
+  border: 0;
+  background: transparent;
+  color: #0d8b4e;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.make-default {
+  color: #536273;
+  text-decoration: underline;
+}
+
+.address-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.address-actions button {
+  height: 38px;
+  border: 1px solid #dce4e0;
+  background: #fff;
+  border-radius: 7px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #21344f;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.address-actions button:hover {
+  background: #f5f9f7;
+}
+
+.address-actions button.delete {
+  color: #263b56;
+}
+
+.address-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.address-more {
+  position: absolute;
+  right: 15px;
+  top: 17px;
+  border: 0;
+  background: transparent;
+  color: #142d4d;
+  cursor: pointer;
+}
+
+.addr-state {
+  min-height: 180px;
+  margin-top: 20px;
+  border: 1px solid #e1e8e5;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #66736d;
+  font-size: 13px;
+}
+
+.addr-state.error {
+  gap: 12px;
+  align-content: center;
+}
+
+.addr-state.error button,
+.addr-empty button {
+  border: 0;
+  background: #0da05a;
+  color: #fff;
+  border-radius: 7px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.addr-empty {
+  min-height: 280px;
+  margin-top: 20px;
+  border: 1px solid #e1e8e5;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.addr-empty > svg {
+  width: 38px;
+  height: 38px;
+  color: #0ca05a;
+  margin-bottom: 10px;
+}
+
+.addr-empty h2 {
+  margin: 0;
+  font-size: 17px;
+  color: #1a2822;
+}
+.addr-empty p {
+  color: #718079;
+  font-size: 12px;
+  margin: 7px 0 15px;
+}
+.addr-empty button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.address-security {
+  margin-top: 18px;
+  min-height: 66px;
+  background: #f3fbf6;
+  border: 1px solid #e0f0e6;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #1c4b34;
+}
+
+.address-security > div:first-child {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e4f6eb;
+  color: #0b9a56;
+}
+
+.address-security strong {
+  font-size: 11px;
+}
+.address-security p {
+  margin: 3px 0 0;
+  font-size: 10px;
+  color: #587064;
+}
+
+.address-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 24, 17, 0.35);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.address-modal {
+  width: min(650px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 13px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.address-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.address-modal-head h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #14243a;
+}
+.address-modal-head p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: #69766f;
+}
+
+.address-modal-head button {
+  border: 0;
+  background: #f3f6f4;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.address-modal form {
+  padding: 20px 22px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #354a43;
+}
+
+.form-grid label.full {
+  grid-column: 1 / -1;
+}
+
+.form-grid input,
+.form-grid select {
+  height: 40px;
+  border: 1px solid #dce4e0;
+  border-radius: 7px;
+  padding: 0 11px;
+  outline: 0;
+  font-size: 12px;
+  color: #23364e;
+  background: #fff;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+  border-color: #0da05a;
+}
+
+.default-check {
+  flex-direction: row !important;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.default-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #0da05a;
+}
+
+.address-modal-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.address-modal-actions button {
+  height: 38px;
+  border-radius: 7px;
+  padding: 0 15px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.address-modal-actions .cancel {
+  border: 1px solid #dce4e0;
+  background: #fff;
+  color: #34485e;
+}
+
+.address-modal-actions .save {
+  border: 0;
+  background: #0da05a;
+  color: #fff;
+}
+
+.address-modal-actions .save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+  .addresses-sidebar {
+    width: 195px;
+    min-width: 195px;
+  }
+  .address-stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .address-card {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+  .address-card-side {
+    grid-column: 2;
+    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 800px) {
+  .addresses-sidebar {
+    width: 185px;
+    min-width: 185px;
+  }
+  .addresses-header {
+    padding: 0 16px;
+  }
+  .addresses-content {
+    padding: 18px 16px;
+  }
+  .addr-search-global {
+    width: 36vw;
+  }
+  .addr-header-user {
+    min-width: 130px;
+  }
+  .addr-header-user div:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .addresses-page {
+    display: block;
+  }
+  .addresses-sidebar {
+    display: none;
+  }
+  .addresses-header {
+    height: 62px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .addr-search-global {
+    width: auto;
+    flex: 1;
+  }
+  .addr-location {
+    display: none;
+  }
+  .addr-header-icon {
+    margin-left: 0;
+  }
+  .addr-header-user {
+    min-width: auto;
+    margin-left: 0;
+  }
+  .addr-header-user svg {
+    display: none;
+  }
+  .addresses-content {
+    padding: 15px 12px;
+  }
+  .addr-title-row {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .addr-title-row h1 {
+    font-size: 22px;
+  }
+  .add-address-btn {
+    padding: 0 11px;
+  }
+  .address-stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .address-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .address-type-icon {
+    width: 70px;
+    height: 70px;
+  }
+  .address-card-side {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .address-lines {
+    font-size: 12px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-grid label.full {
+    grid-column: auto;
+  }
+}

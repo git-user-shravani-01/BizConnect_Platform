@@ -1,0 +1,133 @@
+.team-section{
+    max-width:1400px;
+    margin:80px auto;
+    padding:0 20px;
+    text-align:center;
+}
+
+.team-section h2{
+    font-size:42px;
+    margin:15px 0 45px;
+    font-weight:800;
+}
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:24px;
+}
+
+.team-card{
+    background:#fff;
+    border:1px solid #E8E8E8;
+    border-radius:18px;
+    padding:28px 20px;
+    text-align:center;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    min-height:420px;
+}
+
+.team-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.team-card img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+.team-card h3{
+    margin-top:22px;
+    font-size:18px;
+    font-weight:700;
+    line-height:28px;
+
+    min-height:56px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.team-card p{
+    color:#6b7280;
+    font-size:18px;
+    min-height:60px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.team-social{
+    margin-top:auto;
+
+    display:flex;
+    gap:14px;
+}
+
+.team-image{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+.team-social svg{
+    width:36px;
+    height:36px;
+    padding:8px;
+    border-radius:50%;
+    background:#F5F7F9;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.team-social svg:hover{
+    background:#0b7a43;
+    color:#fff;
+}
+
+.join-btn{
+    margin-top:45px;
+    border:2px solid #0b7a43;
+    background:#fff;
+    color:#0b7a43;
+    padding:14px 40px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.join-btn:hover{
+    background:#0b7a43;
+    color:#fff;
+}
+
+@media(max-width:1200px){
+
+.team-grid{
+    grid-template-columns:repeat(3,1fr);
+}
+
+}
+
+@media(max-width:768px){
+
+.team-grid{
+    grid-template-columns:1fr;
+}
+
+.team-section h2{
+    font-size:32px;
+}
+
+}

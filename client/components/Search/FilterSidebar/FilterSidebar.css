@@ -1,0 +1,106 @@
+.filter-sidebar{
+
+display:flex;
+flex-direction:column;
+gap:20px;
+
+position:sticky;
+top:20px;
+
+}
+
+.filter-header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+.filter-header h2{
+
+display:flex;
+align-items:center;
+gap:10px;
+
+font-size:32px;
+font-weight:700;
+
+}
+
+.filter-header button{
+
+border:none;
+background:none;
+
+color:#0B6B3A;
+
+font-weight:600;
+cursor:pointer;
+
+}
+
+.filter-card{
+
+background:#fff;
+
+padding:22px;
+
+border-radius:18px;
+
+border:1px solid #ececec;
+
+display:flex;
+flex-direction:column;
+gap:15px;
+
+}
+
+.filter-card label{
+
+font-size:17px;
+font-weight:600;
+
+color:#222;
+
+}
+
+.filter-card select{
+
+height:48px;
+
+border-radius:10px;
+
+border:1px solid #ddd;
+
+padding:0 14px;
+
+font-size:15px;
+
+background:#fff;
+
+outline:none;
+
+}
+
+.checkbox{
+
+display:flex;
+align-items:center;
+gap:12px;
+
+cursor:pointer;
+
+font-size:15px !important;
+font-weight:500 !important;
+
+}
+
+.checkbox input{
+
+width:18px;
+height:18px;
+
+accent-color:#0B6B3A;
+
+}

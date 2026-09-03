@@ -1,0 +1,54 @@
+/* ===========================
+   Address Section
+=========================== */
+
+.address-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  margin-bottom: 36px;
+}
+
+/* ===========================
+   Title
+=========================== */
+
+.address-section .section-title {
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #0f8a43;
+
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid #e8ecef;
+}
+
+/* ===========================
+   Form
+=========================== */
+
+.address-section .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.address-section label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 992px) {
+
+  .address-section .two-column {
+    grid-template-columns: 1fr;
+  }
+
+}

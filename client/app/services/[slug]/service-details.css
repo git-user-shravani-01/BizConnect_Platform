@@ -1,0 +1,41 @@
+.service-details-page {
+  background: #f8f9fb;
+  min-height: 100vh;
+}
+
+.service-layout {
+  max-width: 1400px;
+  margin: 40px auto;
+  padding: 0 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 360px;
+  gap: 30px;
+
+  align-items: start;
+}
+
+.service-main {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.service-sidebar {
+  position: sticky;
+  top: 90px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .service-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .service-sidebar {
+    position: static;
+  }
+}

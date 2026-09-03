@@ -1,0 +1,11 @@
+.refund-page {
+  width: 100%;
+  background: #f8faf9;
+  padding-bottom: 80px;
+}
+
+.refund-page .breadcrumb {
+  max-width: 1400px;
+  margin: 20px auto;
+  padding: 0 20px;
+}

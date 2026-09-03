@@ -1,0 +1,143 @@
+/* ===========================
+   Section
+=========================== */
+
+.business-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  margin-bottom: 36px;
+}
+
+/* ===========================
+   Title
+=========================== */
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f8a43;
+
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid #e7ecef;
+}
+
+/* ===========================
+   Form Group
+=========================== */
+
+.business-section .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.business-section label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* ===========================
+   Two Column Layout
+=========================== */
+
+.two-column {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+/* ===========================
+   Radio Buttons
+=========================== */
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+
+  padding-top: 6px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+
+  cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+  width: 16px;
+  height: 16px;
+
+  accent-color: #0f8a43;
+}
+
+/* ===========================
+   Textarea
+=========================== */
+
+.business-section textarea {
+  width: 100%;
+  min-height: 140px;
+
+  padding: 16px;
+
+  border: 1px solid #dfe5eb;
+  border-radius: 14px;
+
+  resize: vertical;
+
+  outline: none;
+
+  font-size: 15px;
+  font-family: inherit;
+
+  transition: .25s;
+}
+
+.business-section textarea:focus {
+  border-color: #0f8a43;
+  box-shadow: 0 0 0 3px rgba(15,138,67,.08);
+}
+
+.business-section textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 992px) {
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .radio-group {
+    gap: 18px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .section-title {
+    font-size: 17px;
+  }
+
+  .radio-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+}

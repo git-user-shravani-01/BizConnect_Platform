@@ -1,0 +1,226 @@
+/* ==========================
+   Terms Content
+========================== */
+
+.terms-content {
+    max-width: 1400px;
+    margin: 30px auto 60px;
+    padding: 0 20px;
+}
+
+.terms-card {
+    background: #ffffff;
+    border: 1px solid #e8ecef;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.intro {
+    padding: 34px 42px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #4b5563;
+    border-bottom: 1px solid #ececec;
+}
+
+/* ==========================
+   Each Row
+========================== */
+
+.term-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+    padding: 30px 42px;
+    border-bottom: 1px solid #ececec;
+    transition: .25s;
+}
+
+.term-item:last-of-type {
+    border-bottom: none;
+}
+
+.term-item:hover {
+    background: #fcfdfd;
+}
+
+/* ==========================
+   Icon Box
+========================== */
+
+.term-icon {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eef9f2;
+    border-radius: 14px;
+}
+
+.term-icon svg {
+    font-size: 31px;
+    color: #0b7a44;
+}
+
+/* ==========================
+   Content
+========================== */
+
+.term-content {
+    flex: 1;
+}
+
+.term-content h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.term-content p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #5f6774;
+    margin: 0;
+}
+
+/* ==========================
+   Contact Box
+========================== */
+
+.contact-box {
+    padding: 36px 42px;
+    background: #fafcfc;
+}
+
+.contact-box h3 {
+    font-size: 31px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 14px;
+}
+
+.contact-box p {
+    font-size: 17px;
+    color: #5f6774;
+    margin-bottom: 30px;
+}
+
+.contact-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.contact-grid div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #374151;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.contact-grid svg {
+    color: #0b7a44;
+    font-size: 23px;
+}
+
+/* ==========================
+   Divider
+========================== */
+
+.term-item + .term-item {
+    margin-top: 0;
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media (max-width:1200px){
+
+.term-content h3{
+font-size:28px;
+}
+
+}
+
+@media (max-width:992px){
+
+.term-item{
+flex-direction:column;
+gap:18px;
+padding:28px;
+}
+
+.intro{
+padding:28px;
+}
+
+.contact-box{
+padding:28px;
+}
+
+.contact-grid{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.term-content h3{
+font-size:26px;
+}
+
+}
+
+@media(max-width:576px){
+
+.terms-content{
+padding:0 15px;
+}
+
+.term-item{
+padding:22px;
+}
+
+.intro{
+padding:22px;
+}
+
+.contact-box{
+padding:22px;
+}
+
+.term-icon{
+width:56px;
+height:56px;
+min-width:56px;
+}
+
+.term-icon svg{
+font-size:26px;
+}
+
+.term-content h3{
+font-size:22px;
+}
+
+.term-content p{
+font-size:15px;
+}
+
+.contact-box h3{
+font-size:22px;
+}
+
+.contact-grid div{
+font-size:15px;
+}
+
+}

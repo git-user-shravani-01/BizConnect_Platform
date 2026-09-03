@@ -1,0 +1,124 @@
+/* ===========================
+   Upload Section
+=========================== */
+
+.upload-section{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    margin-bottom:36px;
+}
+
+.upload-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+}
+
+.upload-card{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.upload-card label{
+    font-size:14px;
+    font-weight:600;
+    color:#222;
+}
+
+.upload-box{
+
+    border:2px dashed #d7dee5;
+
+    border-radius:16px;
+
+    background:#fafcfd;
+
+    padding:32px 20px;
+
+    text-align:center;
+
+    transition:.3s;
+}
+
+.upload-box:hover{
+
+    border-color:#0f8a43;
+
+    background:#f4fbf6;
+
+}
+
+.upload-icon{
+
+    font-size:42px;
+
+    color:#0f8a43;
+
+    margin-bottom:14px;
+
+}
+
+.upload-box h4{
+
+    font-size:17px;
+
+    color:#111827;
+
+    margin-bottom:8px;
+
+}
+
+.upload-box p{
+
+    color:#6b7280;
+
+    font-size:14px;
+
+    margin-bottom:20px;
+
+}
+
+.upload-box button{
+
+    border:none;
+
+    background:#0f8a43;
+
+    color:#fff;
+
+    height:46px;
+
+    padding:0 24px;
+
+    border-radius:12px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.upload-box button:hover{
+
+    background:#0c7639;
+
+}
+
+@media(max-width:992px){
+
+.upload-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}

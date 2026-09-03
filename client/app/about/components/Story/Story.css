@@ -1,0 +1,127 @@
+.story-section{
+    max-width:1400px;
+    margin:70px auto;
+    padding:0 20px;
+}
+
+.story-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.story-image img{
+    width:100%;
+    border-radius:18px;
+}
+
+.section-tag{
+    color:#0b7a43;
+    font-size:14px;
+    font-weight:700;
+}
+
+.story-content h2{
+    font-size:48px;
+    margin:12px 0 20px;
+    font-weight:800;
+}
+
+.story-content p{
+    color:#555;
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+.story-features{
+    display:flex;
+    gap:18px;
+    margin-top:30px;
+}
+
+.feature-card{
+    flex:1;
+    background:#f8faf8;
+    border-radius:16px;
+    padding:20px;
+    display:flex;
+    gap:15px;
+}
+
+.feature-card svg{
+    color:#0b7a43;
+    font-size:30px;
+}
+
+.feature-card h4{
+    margin-bottom:6px;
+}
+
+.feature-card p{
+    font-size:14px;
+    margin:0;
+}
+
+.mission-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-top:45px;
+}
+
+.mission-card{
+    background:#f8faf8;
+    border-radius:18px;
+    padding:28px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+}
+
+.mission-icon{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#e8f7ef;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.mission-icon svg{
+    font-size:32px;
+    color:#0b7a43;
+}
+
+.mission-card span{
+    color:#0b7a43;
+    font-size:13px;
+    font-weight:700;
+}
+
+.mission-card p{
+    margin-top:8px;
+    color:#555;
+    line-height:1.7;
+}
+
+@media(max-width:992px){
+
+.story-grid{
+    grid-template-columns:1fr;
+}
+
+.story-features{
+    flex-direction:column;
+}
+
+.mission-wrapper{
+    grid-template-columns:1fr;
+}
+
+.story-content h2{
+    font-size:34px;
+}
+
+}

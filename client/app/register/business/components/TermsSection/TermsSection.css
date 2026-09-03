@@ -1,0 +1,54 @@
+/* ===========================
+   Terms Section
+=========================== */
+
+.terms-section{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:24px;
+
+    margin-top:8px;
+
+    margin-bottom:28px;
+
+}
+
+.terms-section .agree{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    font-size:14px;
+
+    color:#6b7280;
+
+}
+
+.terms-section .agree input{
+
+    margin-top:4px;
+
+    accent-color:#0f8a43;
+
+}
+
+.terms-section .agree a{
+
+    color:#0f8a43;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.terms-section .agree a:hover{
+
+    text-decoration:underline;
+
+}

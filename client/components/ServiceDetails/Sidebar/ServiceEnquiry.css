@@ -1,0 +1,123 @@
+.service-enquiry{
+
+background:#fff;
+
+border-radius:20px;
+
+padding:28px;
+
+border:1px solid #e7e7e7;
+
+box-shadow:0 5px 18px rgba(0,0,0,.05);
+
+}
+
+.service-enquiry h3{
+
+font-size:24px;
+
+font-weight:700;
+
+margin-bottom:8px;
+
+color:#222;
+
+}
+
+.service-enquiry p{
+
+font-size:14px;
+
+color:#666;
+
+margin-bottom:24px;
+
+line-height:1.6;
+
+}
+
+.service-enquiry form{
+
+display:flex;
+
+flex-direction:column;
+
+gap:16px;
+
+}
+
+.service-enquiry input,
+.service-enquiry textarea{
+
+width:100%;
+
+padding:14px 16px;
+
+border:1px solid #ddd;
+
+border-radius:10px;
+
+font-size:15px;
+
+outline:none;
+
+transition:.3s;
+
+font-family:inherit;
+
+}
+
+.service-enquiry input:focus,
+.service-enquiry textarea:focus{
+
+border-color:#0B6B3A;
+
+box-shadow:0 0 0 3px rgba(11,107,58,.12);
+
+}
+
+.service-enquiry textarea{
+
+resize:none;
+
+min-height:120px;
+
+}
+
+.service-enquiry button{
+
+height:50px;
+
+background:#0B6B3A;
+
+color:#fff;
+
+font-size:16px;
+
+font-weight:600;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.service-enquiry button:hover{
+
+background:#09572f;
+
+}
+
+@media(max-width:768px){
+
+.service-enquiry{
+
+padding:22px;
+
+}
+
+}

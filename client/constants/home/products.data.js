@@ -1,0 +1,68 @@
+const products = [
+  {
+    id: 1,
+    name: "Engine Oil",
+    category: "Automobile",
+    price: 1349,
+    rating: 4.8,
+    image: "/images/products/engine-oil.jpg",
+  },
+  {
+    id: 2,
+    name: "Car Tyre",
+    category: "Automobile",
+    price: 6899,
+    rating: 4.7,
+    image: "/images/products/car-tyre.avif",
+  },
+  {
+    id: 3,
+    name: "Smart Watch",
+    category: "Electronics",
+    price: 2799,
+    rating: 4.8,
+    image: "/images/products/smartwatch.jpg",
+  },
+  {
+    id: 4,
+    name: "Wireless Earbuds",
+    category: "Electronics",
+    price: 1249,
+    rating: 4.6,
+    image: "/images/products/earbuds.avif",
+  },
+  {
+    id: 5,
+    name: "Mixer Grinder",
+    category: "Home Appliances",
+    price: 2199,
+    rating: 4.7,
+    image: "/images/products/mixer.jpg",
+  },
+  {
+    id: 6,
+    name: "Protein Powder",
+    category: "Health",
+    price: 1499,
+    rating: 4.9,
+    image: "/images/products/protein.jpg",
+  },
+  {
+    id: 7,
+    name: "Vacuum Cleaner",
+    category: "Home",
+    price: 4899,
+    rating: 4.8,
+    image: "/images/products/vacuum.jpg",
+  },
+  {
+    id: 8,
+    name: "Gaming Laptop",
+    category: "Electronics",
+    price: 75999,
+    rating: 4.9,
+    image: "/images/products/laptop.jpg",
+  },
+];
+
+export default products;

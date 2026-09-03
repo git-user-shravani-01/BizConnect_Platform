@@ -1,0 +1,32 @@
+.fp-header{
+    text-align:center;
+    padding:60px 20px 40px;
+}
+
+.fp-header h1{
+    font-size:52px;
+    font-weight:800;
+    color:#111827;
+    margin-bottom:14px;
+    letter-spacing:-1px;
+}
+
+.fp-header p{
+    max-width:700px;
+    margin:auto;
+    color:#6b7280;
+    font-size:18px;
+    line-height:1.8;
+}
+
+@media(max-width:768px){
+
+.fp-header h1{
+    font-size:36px;
+}
+
+.fp-header p{
+    font-size:15px;
+}
+
+}

@@ -1,0 +1,10 @@
+.forgot-page{
+    min-height:100vh;
+    background:#F8FBF9;
+}
+
+.forgot-container{
+    max-width:1400px;
+    margin:auto;
+    padding:40px 20px 70px;
+}

@@ -1,0 +1,150 @@
+.search-hero {
+  padding: 40px 0 30px;
+  background: #fff;
+}
+
+.hero-container {
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+/* Hero */
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.hero-left h1 {
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+  color: #111;
+}
+
+.hero-left h1 span {
+  color: #0b6b3a;
+}
+
+.location-icon {
+  margin-left: 8px;
+  font-size: 24px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.hero-left p {
+  margin-top: 18px;
+  font-size: 18px;
+  color: #666;
+}
+
+.hero-left p strong {
+  color: #0b6b3a;
+}
+
+/* Right */
+
+.hero-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.results {
+  text-align: center;
+}
+
+.results strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  color: #111;
+}
+
+.results span {
+  font-size: 15px;
+  color: #777;
+}
+
+.hero-right select {
+  height: 54px;
+  padding: 0 18px;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  font-size: 15px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* View buttons */
+
+.view-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.view-buttons button {
+  height: 54px;
+  padding: 0 24px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-buttons button.active {
+  background: #0b6b3a;
+  color: #fff;
+  border: none;
+}
+
+.view-buttons button:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 992px) {
+  .hero-top {
+    flex-direction: column;
+  }
+
+  .hero-left h1 {
+    font-size: 40px;
+  }
+
+  .hero-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .view-buttons {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-right {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .view-buttons {
+    flex-wrap: wrap;
+  }
+
+  .hero-left h1 {
+    font-size: 34px;
+  }
+}

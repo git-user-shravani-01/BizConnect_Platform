@@ -1,0 +1,39 @@
+.breadcrumb{
+    width:100%;
+}
+
+.breadcrumb-container{
+    max-width:1400px;
+    margin:24px auto 12px;
+    padding:0 20px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:14px;
+}
+
+.breadcrumb-container a{
+    color:#6b7280;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.breadcrumb-container a:hover{
+    color:#0b6b3a;
+}
+
+.breadcrumb-container svg{
+    color:#bdbdbd;
+    font-size:10px;
+}
+
+.breadcrumb-container span{
+    color:#6b7280;
+}
+
+.breadcrumb-container .active{
+    color:#0b6b3a;
+    font-weight:600;
+}
