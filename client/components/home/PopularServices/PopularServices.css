@@ -1,96 +1,283 @@
-.view-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* =========================================================
+   POPULAR SERVICES
+   Same sizing/alignment language as Popular Categories
+========================================================= */
 
-  background: #0b6b3a;
-  color: white;
+.popular-services {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 70px 5% 40px;
+  margin: 0;
+}
+
+.popular-services-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.popular-services-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 38px;
+}
+
+.popular-services-heading {
+  margin: 0;
+}
+
+.popular-services-subtitle {
+  margin: 0 0 8px;
+  color: #087f4b;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.popular-services-title {
+  margin: 0;
+  color: #17241e;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* =========================================================
+   VIEW ALL BUTTON
+========================================================= */
+
+.popular-services-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-width: 182px;
+  height: 66px;
+
+  padding: 0 28px;
 
   border: none;
-  padding: 14px 24px;
+  border-radius: 20px;
 
-  border-radius: 30px;
+  background: #087f4b;
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 700;
 
   cursor: pointer;
-  transition: .3s;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
-.view-btn:hover{
-  background:#08542e;
+.popular-services-view-all:hover {
+  background: #066b40;
+  transform: translateY(-1px);
 }
 
-.section-subtitle{
-  color:#0b6b3a;
-  font-weight:600;
-  margin-bottom:8px;
-}
-.popular-services{
-max-width:1300px;
-margin:80px auto;
-padding:0 clamp(20px,5vw,60px);
-}
+/* =========================================================
+   SERVICES ROW
+========================================================= */
 
-.services-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:40px;
+.popular-services-grid {
+  display: grid;
+
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+
+  gap: 18px;
+
+  width: 100%;
 }
 
-.services-header h2{
-font-size:40px;
-color:#222;
+/* =========================================================
+   SERVICE CARD
+========================================================= */
+
+.popular-service-card {
+  width: 100%;
+  height: 178px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px 10px;
+
+  border: 1px solid #dce5e1;
+  border-radius: 15px;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.services-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:25px;
+.popular-service-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #b9d9ca;
+
+  box-shadow: 0 8px 22px rgba(20, 60, 45, 0.08);
 }
 
-@media(max-width:1200px){
+/* =========================================================
+   ICON
+========================================================= */
 
-.services-grid{
-grid-template-columns:repeat(3,1fr);
+.popular-service-icon {
+  width: 68px;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 13px;
+
+  border-radius: 50%;
+
+  background: #eaf7f1;
+
+  color: #087f4b;
+
+  font-size: 32px;
 }
 
+/* =========================================================
+   SERVICE NAME
+========================================================= */
+
+.popular-service-name {
+  width: 100%;
+
+  margin: 0;
+
+  color: #17241e;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  text-align: center;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-@media(max-width:992px){
+/* =========================================================
+   BUSINESS COUNT
+========================================================= */
 
-.services-grid{
-grid-template-columns:repeat(2,1fr);
+.popular-service-count {
+  margin: 8px 0 0;
+
+  color: #64736c;
+
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.2;
+
+  text-align: center;
 }
 
-.services-header h2{
-font-size:34px;
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1400px) {
+  .popular-services {
+    padding-left: 4.5%;
+    padding-right: 4.5%;
+  }
+
+  .popular-services-grid {
+    gap: 16px;
+  }
+
+  .popular-service-card {
+    height: 175px;
+  }
+
+  .popular-services-title {
+    font-size: 44px;
+  }
 }
 
+@media (max-width: 1100px) {
+  .popular-services-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .popular-services-header {
+    align-items: flex-start;
+  }
 }
 
-@media(max-width:768px){
+@media (max-width: 700px) {
+  .popular-services {
+    padding: 50px 20px 30px;
+  }
 
-.services-header{
-flex-direction:column;
-align-items:flex-start;
-gap:20px;
-}
+  .popular-services-header {
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 28px;
+  }
 
-.services-grid{
-grid-template-columns:1fr;
-}
+  .popular-services-title {
+    font-size: 36px;
+  }
 
-.view-btn{
-width:100%;
-justify-content:center;
-}
+  .popular-services-subtitle {
+    font-size: 17px;
+  }
 
-}
+  .popular-services-view-all {
+    min-width: 150px;
+    height: 52px;
+    border-radius: 15px;
+    font-size: 16px;
+  }
 
-@media(max-width:480px){
+  .popular-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 
-.services-header h2{
-font-size:28px;
-}
+  .popular-service-card {
+    height: 165px;
+  }
 
+  .popular-service-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 27px;
+  }
+
+  .popular-service-name {
+    font-size: 15px;
+  }
+
+  .popular-service-count {
+    font-size: 13px;
+  }
 }

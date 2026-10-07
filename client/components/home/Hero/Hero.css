@@ -1,10 +1,211 @@
-/* ===========================
-   Large Tablets
-=========================== */
+/* =========================================
+   HERO SECTION
+   ========================================= */
+
+.hero {
+  width: 100%;
+  max-width: 1300px;
+  margin: 40px auto 0;
+  padding: 0 70px 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+
+  box-sizing: border-box;
+  position: relative;
+
+  /* IMPORTANT:
+     Hero must not create a clipping/overlay layer */
+  overflow: visible;
+}
+
+.hero-left {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #eef8f1;
+  color: #0b6b3a;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.hero-left h1 {
+  margin: 0;
+  font-size: 62px;
+  line-height: 1.1;
+  color: #1d1d1d;
+  font-weight: 800;
+}
+
+.hero-left p {
+  margin: 25px 0 0;
+  color: #666;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+/* =========================================
+   HERO RIGHT
+   ========================================= */
+
+.hero-right {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  z-index: 1;
+
+  /* Do NOT allow the right side to cover
+     anything below the hero */
+  pointer-events: none;
+}
+
+.hero-image {
+  display: block;
+  width: 520px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* =========================================
+   FLOATING CARDS
+   ========================================= */
+
+.floating-card {
+  position: absolute;
+  width: 220px;
+
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 15px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+
+  /* Floating cards are decorative.
+     They must NEVER block the search input. */
+  pointer-events: none;
+}
+
+.icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #eef8f1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #0b6b3a;
+  font-size: 24px;
+}
+
+.floating-card h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #222;
+}
+
+.floating-card p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #777;
+}
+
+/* =========================================
+   CARD POSITIONS
+   ========================================= */
+
+.restaurant {
+  top: 30px;
+  left: -40px;
+}
+
+.salon {
+  bottom: 60px;
+  left: -10px;
+}
+
+.oil {
+  top: 120px;
+  right: -40px;
+}
+
+/* =========================================
+   SEARCH SECTION SAFETY
+   ========================================= */
+
+/*
+   SearchSection comes AFTER Hero in HomeDynamic.
+   Keep it in normal document flow and above
+   any decorative Hero elements.
+*/
+
+.hero + .search-section {
+  position: relative !important;
+  z-index: 100 !important;
+  clear: both;
+}
+@media (max-width: 1200px) {
+  .hero-image {
+    width: 460px;
+    height: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-image {
+    width: 460px;
+    height: auto;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-image {
+    width: 100%;
+    height: auto;
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-image {
+    width: 100%;
+    height: auto;
+    max-width: 300px;
+  }
+}
+/* =========================================
+   LARGE TABLET
+   ========================================= */
 
 @media (max-width: 1200px) {
   .hero {
-    padding: 0 40px;
+    padding-left: 40px;
+    padding-right: 40px;
     gap: 40px;
   }
 
@@ -17,14 +218,15 @@
   }
 }
 
-/* ===========================
-   Tablets
-=========================== */
+/* =========================================
+   TABLET
+   ========================================= */
 
 @media (max-width: 992px) {
   .hero {
     flex-direction: column;
     text-align: center;
+
     padding: 40px 30px;
     gap: 50px;
   }
@@ -62,13 +264,13 @@
   }
 }
 
-/* ===========================
-   Mobile
-=========================== */
+/* =========================================
+   MOBILE
+   ========================================= */
 
 @media (max-width: 768px) {
   .hero {
-    padding: 30px 20px;
+    padding: 30px 20px 40px;
     margin-top: 20px;
   }
 
@@ -91,19 +293,18 @@
     max-width: 380px;
   }
 
-  /* Hide floating cards on mobile */
   .floating-card {
     display: none;
   }
 }
 
-/* ===========================
-   Small Mobile
-=========================== */
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
 
 @media (max-width: 480px) {
   .hero {
-    padding: 20px 15px;
+    padding: 20px 15px 30px;
   }
 
   .hero-left h1 {
@@ -123,122 +324,4 @@
   .hero-image {
     max-width: 300px;
   }
-}
-
-.hero {
-  max-width: 1300px;
-  margin: 40px auto 0;
-  padding: 0 70px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 60px;
-}
-
-.hero-left {
-  flex: 1;
-}
-
-.hero-tag {
-  display: inline-block;
-  background: #eef8f1;
-  color: #0b6b3a;
-  padding: 10px 18px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 25px;
-}
-
-.hero-left h1 {
-  font-size: 62px;
-  line-height: 1.1;
-  color: #1d1d1d;
-  font-weight: 800;
-}
-
-.hero-left p {
-  margin-top: 25px;
-  color: #666;
-  font-size: 18px;
-  line-height: 1.8;
-  max-width: 550px;
-}
-
-.hero-right {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.hero-image {
-  width: 520px;
-  max-width: 100%;
-}
-
-/* Hero Right */
-.hero-right {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  position: relative;
-}
-
-/* Floating Card */
-.floating-card {
-  position: absolute;
-  width: 220px;
-  background: white;
-  border-radius: 18px;
-  padding: 15px;
-
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
-}
-
-/* Icon Circle */
-.icon {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: #eef8f1;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  color: #0b6b3a;
-  font-size: 24px;
-}
-
-.floating-card h4 {
-  margin: 0;
-  font-size: 16px;
-  color: #222;
-}
-
-.floating-card p {
-  margin-top: 4px;
-  font-size: 13px;
-  color: #777;
-}
-
-/* Card Positions */
-.restaurant {
-  top: 30px;
-  left: -40px;
-}
-
-.salon {
-  bottom: 60px;
-  left: -10px;
-}
-
-.oil {
-  top: 120px;
-  right: -40px;
 }

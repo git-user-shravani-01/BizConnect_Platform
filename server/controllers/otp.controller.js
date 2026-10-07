@@ -1,120 +1,112 @@
 const User = require("../models/User");
-const generateToken = require("../utils/generateToken");
+const { sendOTP, verifyOTP } = require("../services/msg91.service");
 
-const { sendOTP, verifyOTP } = require("../services/msg91Otp.service");
-
-// ======================================
-// Send OTP
-// ======================================
+// ============================================================
+// SEND USER OTP
+// ============================================================
 
 exports.sendUserOTP = async (req, res) => {
   try {
-    if (!req.body) {
+    const mobile = String(req.body.mobile || "").replace(/\D/g, "");
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
       return res.status(400).json({
         success: false,
-        message: "Request body is missing",
+        message: "Please enter a valid 10 digit mobile number",
       });
     }
 
-    const { mobile } = req.body;
-
-    if (!mobile) {
-      return res.status(400).json({
-        success: false,
-        message: "Mobile number is required",
-      });
-    }
-
-    const user = await User.findOne({ mobile });
+    const user = await User.findOne({
+      mobile,
+    });
 
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: "User not found",
+        message: "No user found with this mobile number",
       });
     }
 
     await sendOTP(mobile);
 
-    return res.status(200).json({
+    return res.json({
       success: true,
-      message: "OTP Sent Successfully",
+      message: "OTP sent successfully",
     });
   } catch (error) {
-    console.error("Send OTP Error:", error.response?.data || error.message);
+    console.error(
+      "SEND USER OTP ERROR:",
+      error.response?.data || error.message,
+    );
 
     return res.status(500).json({
       success: false,
-      message: error.response?.data?.message || "Failed to send OTP",
+      message: "Unable to send OTP",
+      error: error.response?.data || error.message,
     });
   }
 };
 
-// ======================================
-// Verify OTP
-// ======================================
+// ============================================================
+// VERIFY USER OTP
+// ============================================================
 
 exports.verifyUserOTP = async (req, res) => {
   try {
-    const { mobile, otp } = req.body;
+    const mobile = String(req.body.mobile || "").replace(/\D/g, "");
 
-    if (!mobile || !otp) {
+    const otp = String(req.body.otp || "").trim();
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
       return res.status(400).json({
         success: false,
-        message: "Mobile number and OTP are required",
+        message: "Please enter a valid 10 digit mobile number",
       });
     }
 
-    // Verify OTP with MSG91
-    const verification = await verifyOTP(mobile, otp);
-
-    console.log("MSG91 Verify Response:", verification);
-
-    if (verification.type !== "success") {
+    if (!/^[0-9]{4,6}$/.test(otp)) {
       return res.status(400).json({
         success: false,
-        message: verification.message || "Invalid OTP",
+        message: "Please enter a valid OTP",
       });
     }
 
-    const user = await User.findOne({ mobile });
+    const user = await User.findOne({
+      mobile,
+    });
 
     if (!user) {
       return res.status(404).json({
         success: false,
         message: "User not found",
+      });
+    }
+
+    const result = await verifyOTP(mobile, otp);
+
+    if (result?.type && String(result.type).toLowerCase() === "error") {
+      return res.status(400).json({
+        success: false,
+        message: result.message || "Invalid OTP",
       });
     }
 
     user.isMobileVerified = true;
     await user.save();
 
-    const token = generateToken(user._id);
-
-    return res.status(200).json({
+    return res.json({
       success: true,
-      message: "OTP Verified Successfully",
-      token,
-      user: {
-        _id: user._id,
-        fullName: user.fullName,
-        email: user.email,
-        mobile: user.mobile,
-        role: user.role,
-        profileImage: user.profileImage,
-      },
+      message: "Mobile number verified successfully",
     });
-
   } catch (error) {
     console.error(
-      "Verify OTP Error:",
-      error.response?.data || error.message
+      "VERIFY USER OTP ERROR:",
+      error.response?.data || error.message,
     );
 
-    return res.status(500).json({
+    return res.status(400).json({
       success: false,
-      message:
-        error.response?.data?.message || "OTP Verification Failed",
+      message: error.response?.data?.message || "Invalid or expired OTP",
     });
   }
 };

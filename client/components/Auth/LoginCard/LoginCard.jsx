@@ -1,9 +1,11 @@
 "use client";
 
 import "./LoginCard.css";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+
 import { login } from "@/services/authService";
 
 import {
@@ -20,65 +22,115 @@ import { FcGoogle } from "react-icons/fc";
 import { FaFacebookF, FaApple } from "react-icons/fa";
 
 export default function LoginCard() {
+  const router = useRouter();
+
   const [activeTab, setActiveTab] = useState("user");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-
-  const router = useRouter();
 
   const [formData, setFormData] = useState({
     login: "",
     password: "",
   });
 
-  // =====================================================
-  // CHANGE INPUT
-  // =====================================================
-
   const handleChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
+    setFormData((previous) => ({
+      ...previous,
       [e.target.name]: e.target.value,
     }));
   };
 
-  // =====================================================
-  // DETERMINE LOGIN ROLE
-  // =====================================================
-
   const getLoginRole = () => {
     const loginValue = formData.login.trim().toLowerCase();
 
-    /*
-     * BizConnect has ONE ADMIN ACCOUNT.
-     *
-     * Admin logs in through the normal User Login tab.
-     *
-     * IMPORTANT:
-     * The password is NOT checked here.
-     * The backend/MongoDB remains responsible for password
-     * verification.
-     */
-
+    // Admin logs in through User Login
     if (activeTab === "user" && loginValue === "admin@bizconnect.com") {
       return "admin";
     }
 
+    // Business login
     if (activeTab === "business") {
       return "business";
     }
 
+    // Normal user
     return "customer";
   };
 
-  // =====================================================
-  // LOGIN
-  // =====================================================
+  /*
+   * Save ALL possible authentication response formats.
+   *
+   * Business backend may return:
+   * result.user
+   * result.business
+   * result.data.user
+   * result.data.business
+   *
+   * We normalize everything into localStorage "user".
+   */
+  const saveAuthentication = (result, requestedRole) => {
+    if (typeof window === "undefined") {
+      return null;
+    }
+
+    const token =
+      result?.token ||
+      result?.accessToken ||
+      result?.data?.token ||
+      result?.data?.accessToken ||
+      null;
+
+    const rawUser =
+      result?.user ||
+      result?.business ||
+      result?.data?.user ||
+      result?.data?.business ||
+      result?.data ||
+      null;
+
+    if (token) {
+      localStorage.setItem("token", token);
+      localStorage.setItem("accessToken", token);
+
+      if (requestedRole === "business") {
+        localStorage.setItem("businessToken", token);
+      }
+    }
+
+    if (!rawUser) {
+      console.error("LOGIN: No user/business object returned:", result);
+      return null;
+    }
+
+    /*
+     * Make sure role always exists.
+     */
+    const normalizedUser = {
+      ...rawUser,
+      role:
+        rawUser?.role || result?.role || result?.data?.role || requestedRole,
+    };
+
+    localStorage.setItem("user", JSON.stringify(normalizedUser));
+
+    localStorage.setItem("currentUser", JSON.stringify(normalizedUser));
+
+    /*
+     * Tell Navbar immediately that authentication changed.
+     */
+    window.dispatchEvent(new Event("bizconnect:auth-changed"));
+
+    console.log("AUTHENTICATION SAVED:", normalizedUser);
+
+    return normalizedUser;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!formData.login.trim() || !formData.password) {
+    const loginValue = formData.login.trim();
+
+    if (!loginValue || !formData.password) {
       alert("Please enter your email/phone and password.");
       return;
     }
@@ -90,113 +142,55 @@ export default function LoginCard() {
 
       console.log("=================================");
       console.log("BIZCONNECT LOGIN");
-      console.log("Login:", formData.login.trim());
-      console.log("Login Role:", loginRole);
+      console.log("Login:", loginValue);
+      console.log("Requested Role:", loginRole);
       console.log("=================================");
 
-      // =================================================
-      // CALL BACKEND LOGIN API
-      // =================================================
-
       const result = await login({
-        login: formData.login.trim(),
+        login: loginValue,
         password: formData.password,
         role: loginRole,
       });
 
-      console.log("Login API Response:", result);
-
-      // =================================================
-      // LOGIN FAILED
-      // =================================================
+      console.log("LOGIN API RESPONSE:", result);
 
       if (!result?.success) {
         alert(result?.message || "Login failed.");
         return;
       }
 
-      // =================================================
-      // SAVE TOKEN
-      // =================================================
+      /*
+       * Save authentication FIRST.
+       */
+      const loggedInUser = saveAuthentication(result, loginRole);
 
-      if (result.token) {
-        localStorage.setItem("token", result.token);
-      }
-
-      // =================================================
-      // SAVE USER
-      // =================================================
-
-      if (result.user) {
-        localStorage.setItem("user", JSON.stringify(result.user));
-      }
-
-      // =================================================
-      // GET ACTUAL ROLE FROM BACKEND
-      // =================================================
-
+      /*
+       * Determine final role.
+       */
       const userRole = String(
-        result?.user?.role || loginRole || "",
+        loggedInUser?.role ||
+          result?.user?.role ||
+          result?.business?.role ||
+          result?.role ||
+          loginRole ||
+          "",
       ).toLowerCase();
 
-      console.log("Authenticated User Role:", userRole);
+      console.log("AUTHENTICATED ROLE:", userRole);
 
-      // =================================================
-      // ADMIN LOGIN
-      // =================================================
+      /*
+       * IMPORTANT:
+       *
+       * EVERY LOGIN GOES TO HOMEPAGE FIRST.
+       *
+       * The Navbar will then show the correct
+       * Dashboard button.
+       */
+      console.log("LOGIN SUCCESS → REDIRECTING TO HOMEPAGE");
 
-      if (userRole === "admin") {
-        console.log("ADMIN LOGIN SUCCESS");
-        console.log("Redirecting to /admin/dashboard");
-
-        router.replace("/admin/dashboard");
-        return;
-      }
-
-      // =================================================
-      // BUSINESS LOGIN
-      // =================================================
-
-      if (userRole === "business") {
-        console.log("BUSINESS LOGIN SUCCESS");
-        console.log("Redirecting to /business/dashboard");
-
-        router.replace("/business/dashboard");
-        return;
-      }
-
-      // =================================================
-      // CUSTOMER LOGIN
-      // =================================================
-
-      if (userRole === "customer") {
-        console.log("CUSTOMER LOGIN SUCCESS");
-        console.log("Redirecting to /user/profile");
-
-        router.replace("/user/profile");
-        return;
-      }
-
-      // =================================================
-      // INTERNAL USER
-      // =================================================
-
-      if (userRole === "internal") {
-        console.log("INTERNAL USER LOGIN SUCCESS");
-
-        router.replace("/internal/dashboard");
-        return;
-      }
-
-      // =================================================
-      // UNKNOWN ROLE
-      // =================================================
-
-      console.error("Unknown user role:", userRole);
-
-      alert("Login successful, but your account role is not recognized.");
+      router.replace("/");
     } catch (error) {
-      console.error("Login submit error:", error);
+      console.error("LOGIN SUBMIT ERROR:", error);
 
       alert(
         error?.message ||
@@ -207,16 +201,8 @@ export default function LoginCard() {
     }
   };
 
-  // =====================================================
-  // RENDER
-  // =====================================================
-
   return (
     <form className="login-card" onSubmit={handleSubmit}>
-      {/* =================================================
-          HEADER
-      ================================================= */}
-
       <div className="login-header">
         <h2>{activeTab === "user" ? "Welcome Back!" : "Business Login"}</h2>
 
@@ -226,10 +212,6 @@ export default function LoginCard() {
             : "Login to manage your business account"}
         </p>
       </div>
-
-      {/* =================================================
-          LOGIN TABS
-      ================================================= */}
 
       <div className="login-tabs">
         <button
@@ -251,10 +233,6 @@ export default function LoginCard() {
         </button>
       </div>
 
-      {/* =================================================
-          EMAIL / PHONE
-      ================================================= */}
-
       <div className="form-group">
         <label>Phone Number / Email</label>
 
@@ -266,15 +244,11 @@ export default function LoginCard() {
             name="login"
             value={formData.login}
             onChange={handleChange}
-            placeholder="Enter phone number or email"
+            placeholder="Enter your Email Id"
             autoComplete="username"
           />
         </div>
       </div>
-
-      {/* =================================================
-          PASSWORD
-      ================================================= */}
 
       <div className="form-group">
         <div className="password-head">
@@ -306,17 +280,13 @@ export default function LoginCard() {
           <button
             type="button"
             className="eye-btn"
-            onClick={() => setShowPassword((prev) => !prev)}
+            onClick={() => setShowPassword((previous) => !previous)}
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? <FiEyeOff /> : <FiEye />}
           </button>
         </div>
       </div>
-
-      {/* =================================================
-          REMEMBER / OTP
-      ================================================= */}
 
       <div className="login-options">
         <label className="remember">
@@ -336,10 +306,6 @@ export default function LoginCard() {
         </Link>
       </div>
 
-      {/* =================================================
-          LOGIN BUTTON
-      ================================================= */}
-
       <button className="login-btn" type="submit" disabled={loading}>
         <span>
           {loading
@@ -352,17 +318,9 @@ export default function LoginCard() {
         <FiArrowRight />
       </button>
 
-      {/* =================================================
-          DIVIDER
-      ================================================= */}
-
       <div className="divider">
         <span>or continue with</span>
       </div>
-
-      {/* =================================================
-          SOCIAL LOGIN
-      ================================================= */}
 
       <div className="social-login">
         <button type="button">
@@ -381,10 +339,6 @@ export default function LoginCard() {
         </button>
       </div>
 
-      {/* =================================================
-          REGISTER
-      ================================================= */}
-
       <div className="signup-card">
         <h4>
           {activeTab === "user"
@@ -398,21 +352,25 @@ export default function LoginCard() {
             : "Register your business and start reaching thousands of customers."}
         </p>
 
-        <button type="button" className="signup-btn">
+        <button
+          type="button"
+          className="signup-btn"
+          onClick={() =>
+            router.push(
+              activeTab === "user" ? "/register/user" : "/register/business",
+            )
+          }
+        >
           <FiUserPlus />
 
           {activeTab === "user" ? "Create New Account" : "Register Business"}
         </button>
       </div>
 
-      {/* =================================================
-          TERMS
-      ================================================= */}
-
       <div className="terms">
         By continuing, you agree to our
         <br />
-        <Link href="/terms">Terms of Service</Link> and{" "}
+        <Link href="/terms-conditions">Terms of Service</Link> and{" "}
         <Link href="/privacy-policy">Privacy Policy</Link>
       </div>
     </form>

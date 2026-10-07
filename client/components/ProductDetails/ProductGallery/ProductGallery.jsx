@@ -1,59 +1,79 @@
 "use client";
 
-import "./ProductGallery.css";
-import Image from "next/image";
-import { useState, useEffect } from "react";
-import { FiHeart } from "react-icons/fi";
+const BACKEND_URL = "http://localhost:5000";
+
+function normalizeProductImage(value, generatedName = "") {
+  if (!value || typeof value !== "string") {
+    if (generatedName) {
+      return `${BACKEND_ORIGIN}/uploads/products/${generatedName}.jpg`;
+    }
+
+    return "/images/placeholder-product.jpg";
+  }
+
+  const image = value.trim();
+
+  // Full URL
+  if (image.startsWith("http://") || image.startsWith("https://")) {
+    return image;
+  }
+
+  // Client public images
+  if (image.startsWith("/images/")) {
+    return image;
+  }
+
+  // Backend uploads
+  if (image.startsWith("/uploads/")) {
+    return `${BACKEND_ORIGIN}${image}`;
+  }
+
+  if (image.startsWith("/updates/")) {
+    return `${BACKEND_ORIGIN}${image}`;
+  }
+
+  // Plain filename
+  return `${BACKEND_ORIGIN}/uploads/products/${image.replace(/^\/+/, "")}`;
+}
 
 export default function ProductGallery({ product }) {
   const images =
-    product?.images?.length > 0
-      ? product.images.map(
-          (image) => `http://localhost:5000/uploads/products/${image}`,
-        )
-      : ["/images/placeholder-product.png"];
-
-  const [selectedImage, setSelectedImage] = useState(images[0]);
-
-  useEffect(() => {
-    setSelectedImage(images[0]);
-  }, [product]);
+    Array.isArray(product?.images) && product.images.length > 0
+      ? product.images.map(normalizeProductImage)
+      : product?.image
+        ? [normalizeProductImage(product.image)]
+        : ["/images/placeholder-product.png"];
 
   return (
     <div className="product-gallery">
-      <div className="gallery-thumbnails">
-        {images.map((image, index) => (
-          <button
-            key={index}
-            className={`thumb ${selectedImage === image ? "active-thumb" : ""}`}
-            onClick={() => setSelectedImage(image)}
-          >
-            <Image
+      <div className="product-gallery-main">
+        <img
+          src={images[0]}
+          alt={product?.productName || product?.name || "Product"}
+          className="product-gallery-main-image"
+          onError={(e) => {
+            if (e.currentTarget.src.includes("placeholder-product")) return;
+
+            e.currentTarget.src = "/images/placeholder-product.png";
+          }}
+        />
+      </div>
+
+      {images.length > 1 && (
+        <div className="product-gallery-thumbnails">
+          {images.map((image, index) => (
+            <img
+              key={`${image}-${index}`}
               src={image}
-              alt={product?.productName || "Product"}
-              width={70}
-              height={70}
+              alt={`${product?.productName || "Product"} ${index + 1}`}
+              className="product-gallery-thumbnail"
+              onError={(e) => {
+                e.currentTarget.src = "/images/placeholder-product.png";
+              }}
             />
-          </button>
-        ))}
-      </div>
-
-      <div className="gallery-main">
-        <button className="wishlist-btn">
-          <FiHeart />
-        </button>
-
-        <div className="image-wrapper">
-          <Image
-            src={selectedImage}
-            alt={product?.productName || "Product"}
-            fill
-            sizes="(max-width:768px) 100vw, 50vw"
-            className="main-product-image"
-            priority
-          />
+          ))}
         </div>
-      </div>
+      )}
     </div>
   );
 }

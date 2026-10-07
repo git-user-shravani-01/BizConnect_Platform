@@ -26,18 +26,158 @@ exports.createBusiness = async (req, res) => {
 };
 
 // Get All Businesses
+// ==========================================
+// Get Businesses / Live Search
+// ==========================================
 exports.getBusinesses = async (req, res) => {
   try {
-    const businesses = await Business.find({});
+    const {
+      search = "",
+      q = "",
+      city = "",
+      category = "",
+      page = 1,
+      limit = 20,
+      sort = "relevance",
+    } = req.query;
+
+    // Support both ?search= and ?q=
+    const keyword = String(search || q).trim();
+
+    const currentPage = Math.max(parseInt(page, 10) || 1, 1);
+    const perPage = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 100);
+
+    const skip = (currentPage - 1) * perPage;
+
+    const query = {};
+
+    // ------------------------------------------
+    // LIVE SEARCH
+    // ------------------------------------------
+    if (keyword) {
+      // Escape regex special characters
+      const safeKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      const searchRegex = new RegExp(safeKeyword, "i");
+
+      query.$or = [
+        { businessName: searchRegex },
+        { description: searchRegex },
+        { subCategory: searchRegex },
+        { businessType: searchRegex },
+        { addressLine1: searchRegex },
+        { addressLine2: searchRegex },
+        { city: searchRegex },
+        { state: searchRegex },
+        { pincode: searchRegex },
+        { additionalCategories: searchRegex },
+      ];
+    }
+
+    // ------------------------------------------
+    // CITY FILTER
+    // ------------------------------------------
+    if (city && city.trim() && city !== "Current Location") {
+      query.city = {
+        $regex: `^${city.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
+        $options: "i",
+      };
+    }
+
+    // ------------------------------------------
+    // CATEGORY / SUBCATEGORY FILTER
+    // ------------------------------------------
+    if (category && category.trim()) {
+      const safeCategory = category
+        .trim()
+        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      const categoryRegex = new RegExp(safeCategory, "i");
+
+      if (query.$or) {
+        query.$and = [
+          { $or: query.$or },
+          {
+            $or: [
+              { subCategory: categoryRegex },
+              { businessType: categoryRegex },
+              { additionalCategories: categoryRegex },
+            ],
+          },
+        ];
+
+        delete query.$or;
+      } else {
+        query.$or = [
+          { subCategory: categoryRegex },
+          { businessType: categoryRegex },
+          { additionalCategories: categoryRegex },
+        ];
+      }
+    }
+
+    // ------------------------------------------
+    // TOTAL COUNT
+    // ------------------------------------------
+    const total = await Business.countDocuments(query);
+
+    // ------------------------------------------
+    // SORTING
+    // ------------------------------------------
+    let sortQuery = { updatedAt: -1 };
+
+    if (sort === "rating") {
+      sortQuery = {
+        rating: -1,
+        updatedAt: -1,
+      };
+    } else if (sort === "newest") {
+      sortQuery = {
+        createdAt: -1,
+      };
+    } else if (sort === "relevance") {
+      sortQuery = {
+        verified: -1,
+        updatedAt: -1,
+      };
+    }
+
+    // ------------------------------------------
+    // FETCH ONLY MATCHING BUSINESSES
+    // ------------------------------------------
+    const businesses = await Business.find(query)
+      .populate("category")
+      .sort(sortQuery)
+      .skip(skip)
+      .limit(perPage)
+      .lean();
 
     res.status(200).json({
       success: true,
+
+      count: total,
+
       data: businesses,
+
+      pagination: {
+        page: currentPage,
+        limit: perPage,
+        total,
+        totalPages: Math.ceil(total / perPage),
+        hasNextPage: currentPage * perPage < total,
+        hasPreviousPage: currentPage > 1,
+      },
+
+      search: keyword,
+      city: city || "",
     });
   } catch (error) {
+    console.error("Get Businesses / Search Error:", error);
+
     res.status(500).json({
       success: false,
-      message: error.message,
+      message: error.message || "Failed to load businesses",
+      data: [],
     });
   }
 };
@@ -133,8 +273,8 @@ exports.getBusinessesByCategory = async (req, res) => {
         data.filter(
           (business) =>
             business.category &&
-            business.category.slug.toLowerCase() === category.toLowerCase()
-        )
+            business.category.slug.toLowerCase() === category.toLowerCase(),
+        ),
       );
 
     res.status(200).json({
@@ -272,7 +412,6 @@ exports.getRecentlyUpdatedBusinesses = async (req, res) => {
   }
 };
 
-
 // ==========================================
 // Update Logged-in Business Profile
 // ==========================================
@@ -319,14 +458,10 @@ exports.updateBusinessProfile = async (req, res) => {
       });
     }
 
-    const business = await Business.findByIdAndUpdate(
-      businessId,
-      updateData,
-      {
-        new: true,
-        runValidators: true,
-      },
-    ).select("-password -mobileOtp -mobileOtpExpiry");
+    const business = await Business.findByIdAndUpdate(businessId, updateData, {
+      new: true,
+      runValidators: true,
+    }).select("-password -mobileOtp -mobileOtpExpiry");
 
     if (!business) {
       return res.status(404).json({

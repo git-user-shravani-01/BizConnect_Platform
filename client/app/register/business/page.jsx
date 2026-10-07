@@ -11,6 +11,7 @@ export default function BusinessRegistrationPage() {
         <RegisterLeft />
         <RegisterCard />
       </div>
+
       <StatsBar />
     </main>
   );

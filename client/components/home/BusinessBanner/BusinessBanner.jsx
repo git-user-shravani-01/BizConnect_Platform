@@ -1,5 +1,7 @@
 import "./BusinessBanner.css";
 import Image from "next/image";
+import Link from "next/link";
+
 import {
   FaSearch,
   FaPhoneAlt,
@@ -53,7 +55,9 @@ export default function BusinessBanner() {
 
           <div className="avatar-group">
             <Image src="/images/user1.jpeg" width={30} height={30} alt="" />
+
             <Image src="/images/user2.jpeg" width={30} height={30} alt="" />
+
             <Image src="/images/user3.jpeg" width={30} height={30} alt="" />
           </div>
         </div>
@@ -86,8 +90,12 @@ export default function BusinessBanner() {
         </div>
 
         <div className="banner-buttons">
-          <button className="primary-btn">Register Your Business</button>
+          {/* BUSINESS REGISTRATION */}
+          <Link href="/register/business" className="primary-btn">
+            Register Your Business
+          </Link>
 
+          {/* KEEPING THIS UNCHANGED */}
           <button className="secondary-btn">View Plans & Pricing</button>
         </div>
       </div>

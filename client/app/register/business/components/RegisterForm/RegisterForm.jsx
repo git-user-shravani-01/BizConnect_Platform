@@ -40,6 +40,7 @@ export default function RegisterForm() {
     banner: null,
     password: "",
     confirmPassword: "",
+    termsAccepted: false,
   };
 
   const [formData, setFormData] = useState(initialForm);
@@ -53,6 +54,13 @@ export default function RegisterForm() {
     }));
   };
 
+  const setTermsAccepted = (accepted) => {
+    setFormData((prev) => ({
+      ...prev,
+      termsAccepted: accepted,
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -61,18 +69,23 @@ export default function RegisterForm() {
       return;
     }
 
+    if (!formData.termsAccepted) {
+      alert("Please agree to the Terms of Service and Privacy Policy.");
+      return;
+    }
+
     console.log("Submitting Business:", formData);
 
     const result = await registerBusiness(formData);
 
-    console.log(result);
+    console.log("Business registration response:", result);
 
     if (result.success) {
       alert("Business Registered Successfully!");
 
       setFormData(initialForm);
 
-     router.push("/auth/login");
+      router.push("/login");
     } else {
       alert(
         result.message ||
@@ -92,7 +105,10 @@ export default function RegisterForm() {
 
       <UploadSection formData={formData} handleChange={handleChange} />
 
-      <TermsSection />
+      <TermsSection
+        termsAccepted={formData.termsAccepted}
+        setTermsAccepted={setTermsAccepted}
+      />
 
       <SocialLogin />
     </form>

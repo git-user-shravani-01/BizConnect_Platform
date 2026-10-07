@@ -33,26 +33,39 @@ export const registerUser = async (userData) => {
 // Business Registration
 // ======================================
 
-export const registerBusiness = async (businessData) => {
+export const registerBusiness = async (formData) => {
   try {
-    const response = await fetch(`${BUSINESS_API_URL}/register`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        ...businessData,
-        role: "business",
-      }),
+    const data = new FormData();
+
+    Object.keys(formData).forEach((key) => {
+      if (
+        formData[key] !== null &&
+        formData[key] !== undefined &&
+        formData[key] !== ""
+      ) {
+        data.append(key, formData[key]);
+      }
     });
 
-    return await response.json();
+    const response = await fetch(
+      "http://localhost:5000/api/business-auth/register",
+      {
+        method: "POST",
+        body: data,
+      },
+    );
+
+    const result = await response.json();
+
+    console.log("Business registration response:", result);
+
+    return result;
   } catch (error) {
-    console.error("Register Business Error:", error);
+    console.error("Business registration error:", error);
 
     return {
       success: false,
-      message: "Something went wrong",
+      message: error.message || "Registration failed",
     };
   }
 };

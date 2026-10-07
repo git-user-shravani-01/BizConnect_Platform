@@ -1,13 +1,18 @@
 // ==========================================
-// Imports
+// IMPORTS
 // ==========================================
 
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
+const path = require("path");
 require("dotenv").config();
 
 const connectDatabase = require("./config/db");
+
+// ==========================================
+// ROUTES
+// ==========================================
 
 const categoryRoutes = require("./routes/category.routes");
 const businessRoutes = require("./routes/business.routes");
@@ -17,6 +22,7 @@ const reviewRoutes = require("./routes/review.routes");
 const homeRoutes = require("./routes/home.routes");
 const authRoutes = require("./routes/auth.routes");
 const enquiryRoutes = require("./routes/enquiry.routes");
+const orderRoutes = require("./routes/order.routes");
 const businessAuthRoutes = require("./routes/businessAuth.routes");
 const otpRoutes = require("./routes/otp.routes");
 
@@ -59,29 +65,20 @@ const adminPaymentSubscriptionRoutes = require("./routes/adminPaymentSubscriptio
 const adminSettingsRoutes = require("./routes/adminSettings.routes");
 const adminSupportRoutes = require("./routes/adminSupport.routes");
 
-
 // ==========================================
-// Console 
-// ==========================================
-
-console.log("Admin Dashboard Routes:", typeof adminDashboardRoutes);
-console.log("Admin Management Routes:", typeof adminManagementRoutes);
-
-
-// ==========================================
-// Connect Database
+// DATABASE
 // ==========================================
 
 connectDatabase();
 
 // ==========================================
-// App Configuration
+// EXPRESS APP
 // ==========================================
 
 const app = express();
 
 // ==========================================
-// Middleware
+// CORS
 // ==========================================
 
 app.use(
@@ -91,12 +88,59 @@ app.use(
   }),
 );
 
+// ==========================================
+// BODY PARSERS
+// ==========================================
+
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ extended: true, limit: "20mb" }));
 app.use(cookieParser());
 
 // ==========================================
-// Routes
+// STATIC FILES
+// ==========================================
+//
+// Actual folder:
+//
+// server/
+// └── uploads/
+//     └── products/
+//         ├── chicken-biryani.jpg
+//         ├── car-perfume.jpg
+//         ├── interior-cleaner.jpg
+//         ├── wheel-brush.jpg
+//         └── glass-cleaner.jpg
+//
+// Primary URL:
+// http://localhost:5000/uploads/products/chicken-biryani.jpg
+//
+// Compatibility URL:
+// http://localhost:5000/updates/products/chicken-biryani.jpg
+//
+// Both point to the SAME physical uploads folder.
+// ==========================================
+
+const uploadsPath = path.join(__dirname, "uploads");
+
+// Correct route
+app.use(
+  "/uploads",
+  express.static(uploadsPath, {
+    fallthrough: true,
+  }),
+);
+
+// Compatibility route because some existing product data/frontend
+// is currently requesting /updates/...
+app.use(
+  "/updates",
+  express.static(uploadsPath, {
+    fallthrough: true,
+  }),
+);
+
+// ==========================================
+// MAIN PUBLIC API ROUTES
 // ==========================================
 
 app.use("/api/home", homeRoutes);
@@ -111,9 +155,10 @@ app.use("/api/services", serviceRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/orders", orderRoutes);
 
 // ==========================================
-// Business Routes
+// BUSINESS ROUTES
 // ==========================================
 
 app.use("/api/business-dashboard", businessDashboardRoutes);
@@ -127,7 +172,7 @@ app.use("/api/reports", reportsRoutes);
 app.use("/api/subscription", subscriptionRoutes);
 
 // ==========================================
-// Settings & Permissions
+// SETTINGS & PERMISSIONS
 // ==========================================
 
 app.use("/api/settings", settingsRoutes);
@@ -136,7 +181,7 @@ app.use("/api/user/settings", settingsRoutes);
 app.use("/api/team-permissions", teamPermissionsRoutes);
 
 // ==========================================
-// User Routes
+// USER ROUTES
 // ==========================================
 
 app.use("/api/user-dashboard", userDashboardRoutes);
@@ -149,7 +194,7 @@ app.use("/api/help", helpRoutes);
 app.use("/api/faqs", faqRoutes);
 
 // ==========================================
-// Admin Routes
+// ADMIN ROUTES
 // ==========================================
 
 app.use("/api/admin/dashboard", adminDashboardRoutes);
@@ -163,15 +208,13 @@ app.use("/api/admin/reviews", adminReviewRoutes);
 app.use("/api/admin/categories", adminCategoryRoutes);
 app.use("/api/admin/cms", adminCMSRoutes);
 app.use("/api/admin/promotions", adminPromotionRoutes);
-app.use("/api/notifications", notificationRoutes);
 app.use("/api/admin/notifications", adminNotificationRoutes);
 app.use("/api/admin/payments-subscriptions", adminPaymentSubscriptionRoutes);
 app.use("/api/admin/settings", adminSettingsRoutes);
-app.use("/api/admin/management", adminManagementRoutes);
 app.use("/api/admin/support", adminSupportRoutes);
 
 // ==========================================
-// Health Check
+// HEALTH CHECK
 // ==========================================
 
 app.get("/", (req, res) => {
@@ -182,18 +225,34 @@ app.get("/", (req, res) => {
 });
 
 // ==========================================
-// 404 Route
+// STATIC FILE TEST
+// ==========================================
+
+app.get("/api/test-image", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Static image server is working",
+    images: {
+      uploads: "http://localhost:5000/uploads/products/chicken-biryani.jpg",
+      updates: "http://localhost:5000/updates/products/chicken-biryani.jpg",
+    },
+  });
+});
+
+// ==========================================
+// 404
 // ==========================================
 
 app.use((req, res) => {
   res.status(404).json({
     success: false,
     message: "API Route Not Found",
+    path: req.originalUrl,
   });
 });
 
 // ==========================================
-// Global Error Handler
+// GLOBAL ERROR HANDLER
 // ==========================================
 
 app.use((err, req, res, next) => {
@@ -207,11 +266,18 @@ app.use((err, req, res, next) => {
 });
 
 // ==========================================
-// Start Server
+// START SERVER
 // ==========================================
 
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server Running on http://localhost:${PORT}`);
+  console.log("");
+  console.log("==========================================");
+  console.log("🚀 BizConnect Server Started");
+  console.log(`📡 API: http://localhost:${PORT}`);
+  console.log(`📁 Uploads: http://localhost:${PORT}/uploads`);
+  console.log(`📁 Legacy uploads: http://localhost:${PORT}/updates`);
+  console.log("==========================================");
+  console.log("");
 });

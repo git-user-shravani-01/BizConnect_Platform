@@ -427,11 +427,7 @@ export default function SettingsPage() {
         </div>
 
         <div className="settings-grid">
-          <SettingsCard
-            icon={<Shield />}
-            title="Privacy & Security"
-            tone="blue"
-          >
+          <SettingsCard icon={<Shield />} title="Security Settings" tone="red">
             <SettingRow
               icon={<Shield />}
               title="Two-Factor Authentication"
@@ -497,14 +493,6 @@ export default function SettingsPage() {
             </div>
           </div>
           <div className="support-grid">
-            <button className="support-item">
-              <Download />
-              <span>
-                <strong>Download My Data</strong>
-                <small>Get a copy of your account information</small>
-              </span>
-              <ChevronRight />
-            </button>
             <button
               className="support-item"
               onClick={() => go(router, "/user/help-center")}

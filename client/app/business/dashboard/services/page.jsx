@@ -1,6 +1,5 @@
 "use client";
 
-
 import { useEffect, useMemo, useState } from "react";
 import {
   FiSearch,
@@ -27,7 +26,7 @@ import DashboardLayout from "@/components/BusinessDashboard/Layout/DashboardLayo
 
 import { getBusinessServices, createService } from "@/services/serviceService";
 
-import { getCategories } from "@/app/services/categoryService";
+import { getCategories } from "@/services/categoryService";
 
 import "./ServicesPage.css";
 
@@ -625,7 +624,7 @@ export default function ServicesPage() {
                 </thead>
 
                 <tbody>
-                  {services.map((service) => (
+                  {services.map((service, index) => (
                     <tr key={service._id}>
                       <td>
                         <div className="service-name-cell">

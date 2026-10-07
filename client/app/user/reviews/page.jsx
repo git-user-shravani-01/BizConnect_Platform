@@ -44,7 +44,7 @@ const MAIN_NAV = [
   { label: "Explore", href: "/explore", icon: FiSearch },
   { label: "Businesses", href: "/businesses", icon: FiBriefcase },
   { label: "Services", href: "/services", icon: FiSettings },
-  { label: "Products", href: "/products", icon: FiPackage },
+  { label: "Products", href: "/user/products", icon: FiPackage },
   { label: "Deals & Offers", href: "/deals", icon: FiTag },
   { label: "Events", href: "/events", icon: FiCalendar },
   { label: "Blog", href: "/blog", icon: FiInfo },

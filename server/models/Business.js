@@ -2,6 +2,10 @@ const mongoose = require("mongoose");
 
 const businessSchema = new mongoose.Schema(
   {
+    // ==========================================
+    // BUSINESS DETAILS
+    // ==========================================
+
     businessName: {
       type: String,
       required: true,
@@ -32,74 +36,112 @@ const businessSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
+      trim: true,
     },
 
     subCategory: {
       type: String,
+      default: "",
+      trim: true,
     },
 
     businessType: {
       type: String,
       required: true,
+      trim: true,
     },
 
     yearEstablished: {
       type: String,
+      default: "",
+      trim: true,
     },
 
     employees: {
       type: String,
+      default: "",
+      trim: true,
     },
 
     gstNumber: {
       type: String,
       default: "",
+      trim: true,
+      uppercase: true,
     },
 
     panNumber: {
       type: String,
       default: "",
+      trim: true,
+      uppercase: true,
     },
 
     registrationNumber: {
       type: String,
       default: "",
+      trim: true,
     },
 
     description: {
       type: String,
+      default: "",
+      trim: true,
     },
+
+    // ==========================================
+    // ADDRESS
+    // ==========================================
 
     addressLine1: {
       type: String,
+      default: "",
+      trim: true,
     },
 
     addressLine2: {
       type: String,
+      default: "",
+      trim: true,
     },
 
     city: {
       type: String,
       required: true,
+      trim: true,
     },
 
     state: {
       type: String,
+      required: true,
+      trim: true,
     },
 
     pincode: {
       type: String,
+      default: "",
+      trim: true,
     },
+
+    // ==========================================
+    // BUSINESS IMAGES
+    // ==========================================
 
     logo: {
       type: String,
       default: "",
+      trim: true,
     },
 
     banner: {
       type: String,
       default: "",
+      trim: true,
     },
+
+    // ==========================================
+    // ADDITIONAL BUSINESS INFORMATION
+    // ==========================================
 
     alternateMobile: {
       type: String,
@@ -132,16 +174,26 @@ const businessSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
-    
+
+    // ==========================================
+    // AUTHENTICATION
+    // ==========================================
+
     password: {
       type: String,
       required: true,
+      minlength: 8,
     },
 
     role: {
       type: String,
       default: "business",
+      enum: ["business"],
     },
+
+    // ==========================================
+    // BUSINESS STATUS
+    // ==========================================
 
     isVerified: {
       type: Boolean,
@@ -153,9 +205,53 @@ const businessSchema = new mongoose.Schema(
       default: true,
     },
 
-    // ===========================
-    // Mobile OTP
-    // ===========================
+    // ==========================================
+    // LISTING / PROFILE STATUS
+    // ==========================================
+
+    verified: {
+      type: Boolean,
+      default: false,
+    },
+
+    status: {
+      type: Boolean,
+      default: true,
+    },
+
+    featured: {
+      type: Boolean,
+      default: false,
+    },
+
+    rating: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 5,
+    },
+
+    reviews: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    // ==========================================
+    // SLUG
+    // ==========================================
+
+    slug: {
+      type: String,
+      unique: true,
+      sparse: true,
+      lowercase: true,
+      trim: true,
+    },
+
+    // ==========================================
+    // MOBILE OTP
+    // ==========================================
 
     mobileOtp: {
       type: String,

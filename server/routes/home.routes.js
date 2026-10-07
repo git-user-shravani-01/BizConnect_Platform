@@ -2,11 +2,8 @@ const express = require("express");
 
 const router = express.Router();
 
-router.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Welcome to BizConnect Home API",
-  });
-});
+const { getHomeData } = require("../controllers/home.controller");
+
+router.get("/", getHomeData);
 
 module.exports = router;

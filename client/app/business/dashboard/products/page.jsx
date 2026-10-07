@@ -1,80 +1,85 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Search,
-  RefreshCw,
   Eye,
   Pencil,
+  Copy,
   Trash2,
-  X,
+  FolderOpen,
+  Plus,
+  Download,
+  SlidersHorizontal,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Package,
-  Power,
+  CheckCircle2,
+  PauseCircle,
+  EyeIcon,
+  RefreshCw,
 } from "lucide-react";
 
-import AdminShell from "@/components/AdminShell";
+import DashboardLayout from "@/components/BusinessDashboard/Layout/DashboardLayout";
+import { getBusinessProducts } from "@/services/businessProductService";
 
-import {
-  getAdminProducts,
-  getAdminProductById,
-  updateAdminProduct,
-  toggleAdminProductStatus,
-  deleteAdminProduct,
-} from "@/services/adminProductService";
+import "./ProductsPage.css";
 
-export default function AdminProductsPage() {
+export default function BusinessProductsPage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [actionLoading, setActionLoading] = useState(false);
-
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("all");
-
-  const [page, setPage] = useState(1);
-  const [limit] = useState(10);
-
-  const [pagination, setPagination] = useState({
-    total: 0,
-    page: 1,
-    limit: 10,
-    totalPages: 1,
-  });
-
   const [error, setError] = useState("");
 
-  const [selectedProduct, setSelectedProduct] = useState(null);
-  const [viewOpen, setViewOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [stockFilter, setStockFilter] = useState("all");
 
-  const [editProduct, setEditProduct] = useState(null);
-  const [editOpen, setEditOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const itemsPerPage = 7;
 
-  const [editForm, setEditForm] = useState({
-    productName: "",
-    price: "",
-    description: "",
-  });
+  const loadProducts = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-  const [searchInput, setSearchInput] = useState("");
+      const response = await getBusinessProducts();
 
-  const getBusinessName = (product) => {
-    if (!product?.business) return "—";
+      let data = [];
 
-    if (typeof product.business === "string") {
-      return product.business;
+      if (Array.isArray(response)) {
+        data = response;
+      } else if (Array.isArray(response?.data)) {
+        data = response.data;
+      } else if (Array.isArray(response?.products)) {
+        data = response.products;
+      } else if (Array.isArray(response?.data?.products)) {
+        data = response.data.products;
+      }
+
+      setProducts(data);
+    } catch (err) {
+      console.error("Business products loading error:", err);
+
+      setError(
+        err?.response?.data?.message ||
+          err?.message ||
+          "Unable to load products.",
+      );
+
+      setProducts([]);
+    } finally {
+      setLoading(false);
     }
-
-    return (
-      product.business.businessName ||
-      product.business.name ||
-      product.business.email ||
-      "—"
-    );
   };
 
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
   const getCategoryName = (product) => {
-    if (!product?.category) return "—";
+    if (!product?.category) return "Uncategorized";
 
     if (typeof product.category === "string") {
       return product.category;
@@ -84,1027 +89,697 @@ export default function AdminProductsPage() {
       product.category.categoryName ||
       product.category.name ||
       product.category.title ||
-      "—"
+      "Uncategorized"
     );
   };
 
-  const loadProducts = async () => {
-    try {
-      setLoading(true);
-      setError("");
+  const getProductImage = (value) => {
+    if (!value) return "/images/products/car-tyre.jpg";
 
-      const response = await getAdminProducts({
-        search,
-        status,
-        page,
-        limit,
-      });
+    const imagePath = String(value).trim();
 
-      setProducts(response?.data || []);
-
-      setPagination(
-        response?.pagination || {
-          total: 0,
-          page: 1,
-          limit,
-          totalPages: 1,
-        },
-      );
-    } catch (err) {
-      console.error("Products loading error:", err);
-      setError(err.message || "Failed to load products.");
-      setProducts([]);
-    } finally {
-      setLoading(false);
+    // Already a complete URL
+    if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+      return imagePath;
     }
+
+    // Images stored in client/public
+    if (imagePath.startsWith("/images/")) {
+      return imagePath;
+    }
+
+    // Server upload paths
+    if (imagePath.startsWith("/uploads/")) {
+      return `http://localhost:5000${imagePath}`;
+    }
+
+    if (imagePath.startsWith("/updates/")) {
+      return `http://localhost:5000${imagePath}`;
+    }
+
+    return `/images/products/${imagePath.replace(/^\/+/, "")}`;
   };
+  
+  const getProductName = (product) => {
+    return product?.productName || product?.name || "Unnamed Product";
+  };
+
+  const getPrice = (product) => {
+    const price = Number(product?.price || 0);
+
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    }).format(price);
+  };
+
+  const getOriginalPrice = (product) => {
+    const original = Number(product?.originalPrice || 0);
+
+    if (!original || original <= Number(product?.price || 0)) {
+      return null;
+    }
+
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    }).format(original);
+  };
+
+  const getDiscount = (product) => {
+    const price = Number(product?.price || 0);
+    const original = Number(product?.originalPrice || 0);
+
+    if (!original || original <= price || price <= 0) {
+      return Number(product?.discount || 0);
+    }
+
+    return Math.round(((original - price) / original) * 100);
+  };
+
+  const getStatus = (product) => {
+    if (product?.status === false) {
+      return "Inactive";
+    }
+
+    return "Active";
+  };
+
+  const getStockStatus = (product) => {
+    const stock = Number(product?.stock || 0);
+
+    if (stock <= 0) return "Out of Stock";
+    if (stock <= 10) return "Low Stock";
+
+    return "In Stock";
+  };
+
+  const formatUpdatedDate = (product) => {
+    const value = product?.updatedAt || product?.createdAt;
+
+    if (!value) {
+      return {
+        date: "—",
+        time: "",
+      };
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return {
+        date: "—",
+        time: "",
+      };
+    }
+
+    return {
+      date: date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }),
+      time: date.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    };
+  };
+
+  const categories = useMemo(() => {
+    const values = products.map((product) => getCategoryName(product));
+
+    return [...new Set(values)].sort();
+  }, [products]);
+
+  const filteredProducts = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    return products.filter((product) => {
+      const name = getProductName(product).toLowerCase();
+      const sku = String(product?.sku || "").toLowerCase();
+      const category = getCategoryName(product).toLowerCase();
+
+      const matchesSearch =
+        !query ||
+        name.includes(query) ||
+        sku.includes(query) ||
+        category.includes(query);
+
+      const matchesCategory =
+        categoryFilter === "all" || getCategoryName(product) === categoryFilter;
+
+      const matchesStatus =
+        statusFilter === "all" ||
+        getStatus(product).toLowerCase() === statusFilter.toLowerCase();
+
+      const stockStatus = getStockStatus(product);
+
+      const matchesStock =
+        stockFilter === "all" ||
+        stockStatus.toLowerCase() === stockFilter.toLowerCase();
+
+      return matchesSearch && matchesCategory && matchesStatus && matchesStock;
+    });
+  }, [products, search, categoryFilter, statusFilter, stockFilter]);
+
+  const totalProducts = products.length;
+
+  const activeProducts = products.filter(
+    (product) => product?.status !== false,
+  ).length;
+
+  const inactiveProducts = products.filter(
+    (product) => product?.status === false,
+  ).length;
+
+  const totalViews = products.reduce(
+    (total, product) => total + Number(product?.views || 0),
+    0,
+  );
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProducts.length / itemsPerPage),
+  );
+
+  const currentPage = Math.min(page, totalPages);
+
+  const visibleProducts = filteredProducts.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage,
+  );
 
   useEffect(() => {
-    loadProducts();
-  }, [search, status, page]);
-
-  const handleSearch = (e) => {
-    e.preventDefault();
     setPage(1);
-    setSearch(searchInput.trim());
-  };
+  }, [search, categoryFilter, statusFilter, stockFilter]);
 
-  const handleStatusChange = (e) => {
-    setStatus(e.target.value);
-    setPage(1);
-  };
+  const handleExport = () => {
+    if (!filteredProducts.length) return;
 
-  const handleRefresh = () => {
-    loadProducts();
-  };
+    const headers = [
+      "Product",
+      "SKU",
+      "Category",
+      "Price",
+      "Stock",
+      "Status",
+      "Views",
+    ];
 
-  const handleView = async (id) => {
-    try {
-      setActionLoading(true);
+    const rows = filteredProducts.map((product) => [
+      getProductName(product),
+      product?.sku || "",
+      getCategoryName(product),
+      product?.price || 0,
+      product?.stock || 0,
+      getStatus(product),
+      product?.views || 0,
+    ]);
 
-      const response = await getAdminProductById(id);
+    const csv = [
+      headers.join(","),
+      ...rows.map((row) =>
+        row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","),
+      ),
+    ].join("\n");
 
-      setSelectedProduct(response?.data || null);
-      setViewOpen(true);
-    } catch (err) {
-      alert(err.message || "Failed to load product.");
-    } finally {
-      setActionLoading(false);
-    }
-  };
-
-  const handleEditOpen = (product) => {
-    setEditProduct(product);
-
-    setEditForm({
-      productName: product?.productName || "",
-      price:
-        product?.price !== undefined && product?.price !== null
-          ? product.price
-          : "",
-      description: product?.description || "",
+    const blob = new Blob([csv], {
+      type: "text/csv;charset=utf-8;",
     });
 
-    setEditOpen(true);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "bizconnect-products.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
   };
 
-  const handleEditChange = (e) => {
-    const { name, value } = e.target;
-
-    setEditForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+  const handleAddProduct = () => {
+    window.location.href = "/business/dashboard/products/new";
   };
 
-  const handleEditSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!editProduct?._id) return;
-
-    try {
-      setActionLoading(true);
-
-      const payload = {
-        productName: editForm.productName,
-        price: editForm.price === "" ? undefined : Number(editForm.price),
-        description: editForm.description,
-      };
-
-      await updateAdminProduct(editProduct._id, payload);
-
-      setEditOpen(false);
-      setEditProduct(null);
-
-      await loadProducts();
-
-      alert("Product updated successfully.");
-    } catch (err) {
-      alert(err.message || "Failed to update product.");
-    } finally {
-      setActionLoading(false);
-    }
-  };
-
-  const handleToggleStatus = async (product) => {
-    if (!product?._id) return;
-
-    const newStatus = !Boolean(product.status);
-
-    const confirmed = window.confirm(
-      `Are you sure you want to ${
-        newStatus ? "activate" : "deactivate"
-      } this product?`,
-    );
-
-    if (!confirmed) return;
-
-    try {
-      setActionLoading(true);
-
-      await toggleAdminProductStatus(product._id, newStatus);
-
-      await loadProducts();
-    } catch (err) {
-      alert(err.message || "Failed to update product status.");
-    } finally {
-      setActionLoading(false);
-    }
-  };
-
-  const handleDelete = async (product) => {
-    if (!product?._id) return;
-
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${
-        product.productName || "this product"
-      }"?`,
-    );
-
-    if (!confirmed) return;
-
-    try {
-      setActionLoading(true);
-
-      await deleteAdminProduct(product._id);
-
-      await loadProducts();
-
-      alert("Product deleted successfully.");
-    } catch (err) {
-      alert(err.message || "Failed to delete product.");
-    } finally {
-      setActionLoading(false);
-    }
-  };
-
-  const closeView = () => {
-    setViewOpen(false);
-    setSelectedProduct(null);
-  };
-
-  const closeEdit = () => {
-    setEditOpen(false);
-    setEditProduct(null);
+  const handleManageCategories = () => {
+    window.location.href = "/business/dashboard/products/categories";
   };
 
   return (
-    <AdminShell>
-      <div className="products-page">
-        <div className="page-header">
-          <div>
-            <div className="title-row">
-              <Package size={28} />
-              <h1>Products</h1>
-            </div>
+    <DashboardLayout>
+      <div className="business-products-page">
+        {/* =========================================
+            PAGE HEADER
+        ========================================== */}
 
-            <p className="subtitle">
-              Manage products listed by businesses on BizConnect.
+        <div className="products-page-header">
+          <div>
+            <h1>Products</h1>
+            <p>
+              Manage your products, inventory and keep your catalog up to date.
             </p>
           </div>
 
-          <button
-            className="refresh-btn"
-            onClick={handleRefresh}
-            disabled={loading || actionLoading}
-          >
-            <RefreshCw size={17} className={loading ? "spin" : ""} />
-            Refresh
-          </button>
+          <div className="products-header-actions">
+            <button
+              type="button"
+              className="manage-categories-btn"
+              onClick={handleManageCategories}
+            >
+              <FolderOpen size={19} />
+              Manage Categories
+            </button>
+
+            <button
+              type="button"
+              className="add-product-btn"
+              onClick={handleAddProduct}
+            >
+              <Plus size={20} />
+              Add New Product
+            </button>
+          </div>
         </div>
 
-        <div className="filters-card">
-          <form onSubmit={handleSearch} className="search-form">
-            <div className="search-box">
-              <Search size={18} />
+        {/* =========================================
+            STAT CARDS
+        ========================================== */}
+
+        <div className="product-stat-grid">
+          <div className="product-stat-card total-card">
+            <div className="stat-icon total-icon">
+              <Package size={28} />
+            </div>
+
+            <div className="stat-content">
+              <span className="stat-label">Total Products</span>
+              <strong>{totalProducts}</strong>
+              <small>Across all categories</small>
+            </div>
+          </div>
+
+          <div className="product-stat-card active-card">
+            <div className="stat-icon active-icon">
+              <CheckCircle2 size={29} />
+            </div>
+
+            <div className="stat-content">
+              <span className="stat-label">Active Products</span>
+              <strong>{activeProducts}</strong>
+              <small>Visible to customers</small>
+            </div>
+          </div>
+
+          <div className="product-stat-card inactive-card">
+            <div className="stat-icon inactive-icon">
+              <PauseCircle size={29} />
+            </div>
+
+            <div className="stat-content">
+              <span className="stat-label">Inactive Products</span>
+              <strong>{inactiveProducts}</strong>
+              <small>Not visible to customers</small>
+            </div>
+          </div>
+
+          <div className="product-stat-card views-card">
+            <div className="stat-icon views-icon">
+              <EyeIcon size={29} />
+            </div>
+
+            <div className="stat-content">
+              <span className="stat-label">Total Views</span>
+              <strong>{totalViews.toLocaleString("en-IN")}</strong>
+              <small>This month</small>
+            </div>
+          </div>
+        </div>
+
+        {/* =========================================
+            PRODUCT PANEL
+        ========================================== */}
+
+        <div className="products-panel">
+          {/* FILTER TOOLBAR */}
+
+          <div className="products-toolbar">
+            <div className="products-search-box">
+              <Search size={20} />
 
               <input
                 type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search products..."
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
               />
             </div>
 
-            <button type="submit" className="search-btn">
-              Search
+            <div className="products-select">
+              <select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+              >
+                <option value="all">All Categories</option>
+
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+
+              <ChevronDown size={17} />
+            </div>
+
+            <div className="products-select">
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+              >
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+
+              <ChevronDown size={17} />
+            </div>
+
+            <div className="products-select">
+              <select
+                value={stockFilter}
+                onChange={(e) => setStockFilter(e.target.value)}
+              >
+                <option value="all">Stock Status</option>
+                <option value="in stock">In Stock</option>
+                <option value="low stock">Low Stock</option>
+                <option value="out of stock">Out of Stock</option>
+              </select>
+
+              <ChevronDown size={17} />
+            </div>
+
+            <button type="button" className="more-filters-btn">
+              <SlidersHorizontal size={17} />
+              More Filters
             </button>
-          </form>
 
-          <div className="filter-group">
-            <label>Status</label>
-
-            <select value={status} onChange={handleStatusChange}>
-              <option value="all">All</option>
-              <option value="active">Active</option>
-              <option value="inactive">Inactive</option>
-            </select>
-          </div>
-        </div>
-
-        {error && <div className="error-box">{error}</div>}
-
-        <div className="stats-row">
-          <div className="stat-card">
-            <span>Total Products</span>
-            <strong>{pagination.total || 0}</strong>
+            <button type="button" className="export-btn" onClick={handleExport}>
+              <Download size={17} />
+              Export
+            </button>
           </div>
 
-          <div className="stat-card">
-            <span>Current Page</span>
-            <strong>{pagination.page || page}</strong>
-          </div>
-
-          <div className="stat-card">
-            <span>Total Pages</span>
-            <strong>{pagination.totalPages || 1}</strong>
-          </div>
-        </div>
-
-        <div className="table-card">
-          <div className="table-header">
-            <h2>Product List</h2>
-
-            <span>{pagination.total || 0} products</span>
-          </div>
+          {/* =========================================
+              TABLE
+          ========================================== */}
 
           {loading ? (
-            <div className="loading-state">Loading products...</div>
-          ) : products.length === 0 ? (
-            <div className="empty-state">
-              <Package size={42} />
-              <h3>No products found</h3>
-              <p>There are no products matching your current filters.</p>
+            <div className="products-loading">
+              <RefreshCw size={28} className="products-spinner" />
+              <p>Loading products...</p>
+            </div>
+          ) : error ? (
+            <div className="products-error-state">
+              <Package size={40} />
+              <h3>Unable to load products</h3>
+              <p>{error}</p>
+
+              <button type="button" onClick={loadProducts}>
+                <RefreshCw size={17} />
+                Try Again
+              </button>
             </div>
           ) : (
-            <div className="table-wrapper">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Product</th>
-                    <th>Business</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Status</th>
-                    <th>Created</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {products.map((product) => (
-                    <tr key={product._id}>
-                      <td>
-                        <div className="product-name">
-                          {product.productName || "Unnamed Product"}
-                        </div>
-                      </td>
-
-                      <td>{getBusinessName(product)}</td>
-
-                      <td>{getCategoryName(product)}</td>
-
-                      <td>
-                        {product.price !== undefined && product.price !== null
-                          ? `₹${product.price}`
-                          : "—"}
-                      </td>
-
-                      <td>
-                        <span
-                          className={
-                            product.status ? "status active" : "status inactive"
-                          }
-                        >
-                          {product.status ? "Active" : "Inactive"}
-                        </span>
-                      </td>
-
-                      <td>
-                        {product.createdAt
-                          ? new Date(product.createdAt).toLocaleDateString()
-                          : "—"}
-                      </td>
-
-                      <td>
-                        <div className="actions">
-                          <button
-                            title="View"
-                            onClick={() => handleView(product._id)}
-                            disabled={actionLoading}
-                          >
-                            <Eye size={17} />
-                          </button>
-
-                          <button
-                            title="Edit"
-                            onClick={() => handleEditOpen(product)}
-                            disabled={actionLoading}
-                          >
-                            <Pencil size={17} />
-                          </button>
-
-                          <button
-                            title={product.status ? "Deactivate" : "Activate"}
-                            onClick={() => handleToggleStatus(product)}
-                            disabled={actionLoading}
-                          >
-                            <Power size={17} />
-                          </button>
-
-                          <button
-                            title="Delete"
-                            className="danger"
-                            onClick={() => handleDelete(product)}
-                            disabled={actionLoading}
-                          >
-                            <Trash2 size={17} />
-                          </button>
-                        </div>
-                      </td>
+            <>
+              <div className="products-table-wrapper">
+                <table className="products-table">
+                  <thead>
+                    <tr>
+                      <th>PRODUCT</th>
+                      <th>CATEGORY</th>
+                      <th>PRICE</th>
+                      <th>STOCK</th>
+                      <th>STATUS</th>
+                      <th>VIEWS</th>
+                      <th>UPDATED ON</th>
+                      <th>ACTIONS</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                  </thead>
 
-          {!loading && products.length > 0 && (
-            <div className="pagination">
-              <button
-                onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-                disabled={page <= 1 || actionLoading}
-              >
-                <ChevronLeft size={18} />
-                Previous
-              </button>
+                  <tbody>
+                    {visibleProducts.length === 0 ? (
+                      <tr>
+                        <td colSpan="8" className="empty-products">
+                          <Package size={42} />
+                          <strong>No products found</strong>
+                          <span>Try changing your search or filters.</span>
+                        </td>
+                      </tr>
+                    ) : (
+                      visibleProducts.map((product) => {
+                        const image = getProductImage(product);
+                        const name = getProductName(product);
+                        const category = getCategoryName(product);
+                        const price = getPrice(product);
+                        const originalPrice = getOriginalPrice(product);
+                        const discount = getDiscount(product);
+                        const stock = Number(product?.stock || 0);
+                        const stockStatus = getStockStatus(product);
+                        const status = getStatus(product);
+                        const updated = formatUpdatedDate(product);
 
-              <span>
-                Page {pagination.page || page} of {pagination.totalPages || 1}
-              </span>
+                        return (
+                          <tr key={product?._id || product?.id}>
+                            {/* PRODUCT */}
 
-              <button
-                onClick={() =>
-                  setPage((prev) =>
-                    Math.min(prev + 1, pagination.totalPages || 1),
-                  )
-                }
-                disabled={page >= (pagination.totalPages || 1) || actionLoading}
-              >
-                Next
-                <ChevronRight size={18} />
-              </button>
-            </div>
-          )}
-        </div>
+                            <td>
+                              <div className="product-info-cell">
+                                <div className="product-thumbnail">
+                                  {image ? (
+                                    <img src={image} alt={name} />
+                                  ) : (
+                                    <Package size={26} />
+                                  )}
+                                </div>
 
-        {viewOpen && selectedProduct && (
-          <div className="modal-overlay" onMouseDown={closeView}>
-            <div className="modal" onMouseDown={(e) => e.stopPropagation()}>
-              <div className="modal-header">
-                <h2>Product Details</h2>
+                                <div className="product-name-block">
+                                  <strong>{name}</strong>
 
-                <button onClick={closeView}>
-                  <X size={20} />
-                </button>
+                                  <span>SKU: {product?.sku || "—"}</span>
+                                </div>
+                              </div>
+                            </td>
+
+                            {/* CATEGORY */}
+
+                            <td>
+                              <span className="category-text">{category}</span>
+                            </td>
+
+                            {/* PRICE */}
+
+                            <td>
+                              <div className="price-cell">
+                                <div>
+                                  <strong>{price}</strong>
+
+                                  {originalPrice && <del>{originalPrice}</del>}
+                                </div>
+
+                                {discount > 0 && (
+                                  <span className="discount-badge">
+                                    {discount}% OFF
+                                  </span>
+                                )}
+                              </div>
+                            </td>
+
+                            {/* STOCK */}
+
+                            <td>
+                              <div className="stock-cell">
+                                <strong>{stock}</strong>
+
+                                <span
+                                  className={`stock-status ${stockStatus
+                                    .toLowerCase()
+                                    .replaceAll(" ", "-")}`}
+                                >
+                                  {stockStatus}
+                                </span>
+                              </div>
+                            </td>
+
+                            {/* STATUS */}
+
+                            <td>
+                              <span
+                                className={`product-status ${
+                                  status === "Active"
+                                    ? "status-active"
+                                    : "status-inactive"
+                                }`}
+                              >
+                                {status}
+                              </span>
+                            </td>
+
+                            {/* VIEWS */}
+
+                            <td>
+                              <span className="views-number">
+                                {Number(product?.views || 0).toLocaleString(
+                                  "en-IN",
+                                )}
+                              </span>
+                            </td>
+
+                            {/* UPDATED */}
+
+                            <td>
+                              <div className="updated-cell">
+                                <span>{updated.date}</span>
+
+                                <small>{updated.time}</small>
+                              </div>
+                            </td>
+
+                            {/* ACTIONS */}
+
+                            <td>
+                              <div className="product-actions">
+                                <button
+                                  type="button"
+                                  title="View Product"
+                                  className="action-btn"
+                                  onClick={() =>
+                                    console.log("View product:", product)
+                                  }
+                                >
+                                  <Eye size={18} />
+                                </button>
+
+                                <button
+                                  type="button"
+                                  title="Edit Product"
+                                  className="action-btn"
+                                  onClick={() =>
+                                    console.log("Edit product:", product)
+                                  }
+                                >
+                                  <Pencil size={18} />
+                                </button>
+
+                                <button
+                                  type="button"
+                                  title="Duplicate Product"
+                                  className="action-btn"
+                                  onClick={() =>
+                                    console.log("Duplicate product:", product)
+                                  }
+                                >
+                                  <Copy size={18} />
+                                </button>
+
+                                <button
+                                  type="button"
+                                  title="Delete Product"
+                                  className="action-btn delete-action"
+                                  onClick={() =>
+                                    console.log("Delete product:", product)
+                                  }
+                                >
+                                  <Trash2 size={18} />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
               </div>
 
-              <div className="details-grid">
-                <div>
-                  <label>Product Name</label>
-                  <p>{selectedProduct.productName || "—"}</p>
+              {/* =========================================
+                  PAGINATION
+              ========================================== */}
+
+              <div className="products-pagination">
+                <div className="pagination-summary">
+                  Showing{" "}
+                  {filteredProducts.length === 0
+                    ? 0
+                    : (currentPage - 1) * itemsPerPage + 1}{" "}
+                  to{" "}
+                  {Math.min(
+                    currentPage * itemsPerPage,
+                    filteredProducts.length,
+                  )}{" "}
+                  of {filteredProducts.length} products
                 </div>
 
-                <div>
-                  <label>Status</label>
-                  <p>{selectedProduct.status ? "Active" : "Inactive"}</p>
-                </div>
-
-                <div>
-                  <label>Business</label>
-                  <p>{getBusinessName(selectedProduct)}</p>
-                </div>
-
-                <div>
-                  <label>Category</label>
-                  <p>{getCategoryName(selectedProduct)}</p>
-                </div>
-
-                <div>
-                  <label>Price</label>
-                  <p>
-                    {selectedProduct.price !== undefined &&
-                    selectedProduct.price !== null
-                      ? `₹${selectedProduct.price}`
-                      : "—"}
-                  </p>
-                </div>
-
-                <div>
-                  <label>Created</label>
-                  <p>
-                    {selectedProduct.createdAt
-                      ? new Date(selectedProduct.createdAt).toLocaleString()
-                      : "—"}
-                  </p>
-                </div>
-
-                <div className="full-width">
-                  <label>Description</label>
-                  <p>
-                    {selectedProduct.description || "No description available."}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {editOpen && editProduct && (
-          <div className="modal-overlay" onMouseDown={closeEdit}>
-            <div className="modal" onMouseDown={(e) => e.stopPropagation()}>
-              <div className="modal-header">
-                <h2>Edit Product</h2>
-
-                <button onClick={closeEdit}>
-                  <X size={20} />
-                </button>
-              </div>
-
-              <form onSubmit={handleEditSubmit}>
-                <div className="form-group">
-                  <label>Product Name</label>
-
-                  <input
-                    type="text"
-                    name="productName"
-                    value={editForm.productName}
-                    onChange={handleEditChange}
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>Price</label>
-
-                  <input
-                    type="number"
-                    name="price"
-                    value={editForm.price}
-                    onChange={handleEditChange}
-                    min="0"
-                    step="0.01"
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>Description</label>
-
-                  <textarea
-                    name="description"
-                    value={editForm.description}
-                    onChange={handleEditChange}
-                    rows="5"
-                  />
-                </div>
-
-                <div className="modal-actions">
+                <div className="pagination-controls">
                   <button
                     type="button"
-                    className="cancel-btn"
-                    onClick={closeEdit}
-                    disabled={actionLoading}
+                    className="pagination-arrow"
+                    disabled={currentPage === 1}
+                    onClick={() => setPage((prev) => Math.max(1, prev - 1))}
                   >
-                    Cancel
+                    <ChevronLeft size={18} />
                   </button>
+
+                  {Array.from(
+                    {
+                      length: Math.min(totalPages, 5),
+                    },
+                    (_, index) => index + 1,
+                  ).map((number) => (
+                    <button
+                      type="button"
+                      key={number}
+                      className={`pagination-number ${
+                        currentPage === number ? "active" : ""
+                      }`}
+                      onClick={() => setPage(number)}
+                    >
+                      {number}
+                    </button>
+                  ))}
+
+                  {totalPages > 5 && (
+                    <>
+                      <span className="pagination-dots">...</span>
+
+                      <button
+                        type="button"
+                        className="pagination-number"
+                        onClick={() => setPage(totalPages)}
+                      >
+                        {totalPages}
+                      </button>
+                    </>
+                  )}
 
                   <button
-                    type="submit"
-                    className="save-btn"
-                    disabled={actionLoading}
+                    type="button"
+                    className="pagination-arrow"
+                    disabled={currentPage === totalPages}
+                    onClick={() =>
+                      setPage((prev) => Math.min(totalPages, prev + 1))
+                    }
                   >
-                    {actionLoading ? "Saving..." : "Save Changes"}
+                    <ChevronRight size={18} />
                   </button>
                 </div>
-              </form>
-            </div>
-          </div>
-        )}
+              </div>
+            </>
+          )}
+        </div>
       </div>
-
-      <style jsx>{`
-        .products-page {
-          padding: 28px;
-          min-height: 100vh;
-          background: #f8fafc;
-        }
-
-        .page-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-start;
-          gap: 20px;
-          margin-bottom: 24px;
-        }
-
-        .title-row {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        }
-
-        .title-row h1 {
-          margin: 0;
-          font-size: 28px;
-          font-weight: 700;
-          color: #111827;
-        }
-
-        .subtitle {
-          margin: 8px 0 0;
-          color: #6b7280;
-          font-size: 14px;
-        }
-
-        .refresh-btn {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 10px 16px;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
-          background: white;
-          cursor: pointer;
-          font-weight: 600;
-        }
-
-        .refresh-btn:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
-
-        .spin {
-          animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-          from {
-            transform: rotate(0deg);
-          }
-
-          to {
-            transform: rotate(360deg);
-          }
-        }
-
-        .filters-card {
-          background: white;
-          border: 1px solid #e5e7eb;
-          border-radius: 12px;
-          padding: 18px;
-          display: flex;
-          align-items: flex-end;
-          gap: 18px;
-          margin-bottom: 20px;
-        }
-
-        .search-form {
-          flex: 1;
-          display: flex;
-          gap: 10px;
-        }
-
-        .search-box {
-          flex: 1;
-          height: 42px;
-          display: flex;
-          align-items: center;
-          gap: 9px;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
-          padding: 0 12px;
-        }
-
-        .search-box input {
-          width: 100%;
-          border: 0;
-          outline: none;
-          font-size: 14px;
-        }
-
-        .search-btn {
-          height: 42px;
-          padding: 0 20px;
-          border: 0;
-          border-radius: 8px;
-          background: #2563eb;
-          color: white;
-          font-weight: 600;
-          cursor: pointer;
-        }
-
-        .filter-group {
-          min-width: 160px;
-        }
-
-        .filter-group label {
-          display: block;
-          margin-bottom: 6px;
-          font-size: 13px;
-          font-weight: 600;
-          color: #374151;
-        }
-
-        .filter-group select {
-          width: 100%;
-          height: 42px;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
-          padding: 0 10px;
-          background: white;
-          outline: none;
-        }
-
-        .error-box {
-          background: #fef2f2;
-          color: #b91c1c;
-          border: 1px solid #fecaca;
-          border-radius: 8px;
-          padding: 12px 15px;
-          margin-bottom: 18px;
-        }
-
-        .stats-row {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
-          margin-bottom: 20px;
-        }
-
-        .stat-card {
-          background: white;
-          border: 1px solid #e5e7eb;
-          border-radius: 12px;
-          padding: 18px;
-        }
-
-        .stat-card span {
-          display: block;
-          color: #6b7280;
-          font-size: 13px;
-          margin-bottom: 8px;
-        }
-
-        .stat-card strong {
-          font-size: 25px;
-          color: #111827;
-        }
-
-        .table-card {
-          background: white;
-          border: 1px solid #e5e7eb;
-          border-radius: 12px;
-          overflow: hidden;
-        }
-
-        .table-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 18px 20px;
-          border-bottom: 1px solid #e5e7eb;
-        }
-
-        .table-header h2 {
-          margin: 0;
-          font-size: 18px;
-          color: #111827;
-        }
-
-        .table-header span {
-          color: #6b7280;
-          font-size: 13px;
-        }
-
-        .table-wrapper {
-          width: 100%;
-          overflow-x: auto;
-        }
-
-        table {
-          width: 100%;
-          border-collapse: collapse;
-        }
-
-        th {
-          text-align: left;
-          padding: 13px 16px;
-          background: #f9fafb;
-          color: #6b7280;
-          font-size: 12px;
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
-          white-space: nowrap;
-        }
-
-        td {
-          padding: 15px 16px;
-          border-top: 1px solid #f1f5f9;
-          color: #374151;
-          font-size: 14px;
-          vertical-align: middle;
-        }
-
-        .product-name {
-          font-weight: 600;
-          color: #111827;
-        }
-
-        .status {
-          display: inline-flex;
-          padding: 5px 9px;
-          border-radius: 999px;
-          font-size: 12px;
-          font-weight: 600;
-        }
-
-        .status.active {
-          background: #dcfce7;
-          color: #166534;
-        }
-
-        .status.inactive {
-          background: #fee2e2;
-          color: #991b1b;
-        }
-
-        .actions {
-          display: flex;
-          gap: 6px;
-        }
-
-        .actions button {
-          width: 34px;
-          height: 34px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border: 1px solid #e5e7eb;
-          border-radius: 7px;
-          background: white;
-          cursor: pointer;
-        }
-
-        .actions button:hover {
-          background: #f3f4f6;
-        }
-
-        .actions button.danger {
-          color: #dc2626;
-        }
-
-        .actions button:disabled {
-          opacity: 0.5;
-          cursor: not-allowed;
-        }
-
-        .loading-state,
-        .empty-state {
-          padding: 60px 20px;
-          text-align: center;
-          color: #6b7280;
-        }
-
-        .empty-state h3 {
-          margin: 12px 0 6px;
-          color: #111827;
-        }
-
-        .empty-state p {
-          margin: 0;
-          font-size: 14px;
-        }
-
-        .pagination {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          gap: 20px;
-          padding: 18px;
-          border-top: 1px solid #e5e7eb;
-        }
-
-        .pagination button {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          padding: 8px 13px;
-          border: 1px solid #d1d5db;
-          border-radius: 7px;
-          background: white;
-          cursor: pointer;
-        }
-
-        .pagination button:disabled {
-          opacity: 0.5;
-          cursor: not-allowed;
-        }
-
-        .pagination span {
-          font-size: 14px;
-          color: #4b5563;
-        }
-
-        .modal-overlay {
-          position: fixed;
-          inset: 0;
-          z-index: 9999;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 20px;
-          background: rgba(0, 0, 0, 0.45);
-        }
-
-        .modal {
-          width: min(650px, 100%);
-          max-height: 90vh;
-          overflow-y: auto;
-          background: white;
-          border-radius: 14px;
-          padding: 22px;
-          box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
-        }
-
-        .modal-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 20px;
-        }
-
-        .modal-header h2 {
-          margin: 0;
-          font-size: 20px;
-          color: #111827;
-        }
-
-        .modal-header button {
-          width: 34px;
-          height: 34px;
-          border: 0;
-          border-radius: 7px;
-          background: #f3f4f6;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .details-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 18px;
-        }
-
-        .details-grid > div {
-          padding: 12px;
-          background: #f9fafb;
-          border-radius: 8px;
-        }
-
-        .details-grid .full-width {
-          grid-column: 1 / -1;
-        }
-
-        .details-grid label {
-          display: block;
-          font-size: 12px;
-          color: #6b7280;
-          margin-bottom: 5px;
-          font-weight: 600;
-        }
-
-        .details-grid p {
-          margin: 0;
-          color: #111827;
-          font-size: 14px;
-          line-height: 1.5;
-        }
-
-        .form-group {
-          margin-bottom: 17px;
-        }
-
-        .form-group label {
-          display: block;
-          margin-bottom: 7px;
-          font-size: 13px;
-          font-weight: 600;
-          color: #374151;
-        }
-
-        .form-group input,
-        .form-group textarea {
-          width: 100%;
-          box-sizing: border-box;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
-          padding: 10px 12px;
-          outline: none;
-          font-size: 14px;
-          font-family: inherit;
-        }
-
-        .form-group textarea {
-          resize: vertical;
-        }
-
-        .modal-actions {
-          display: flex;
-          justify-content: flex-end;
-          gap: 10px;
-          margin-top: 22px;
-        }
-
-        .cancel-btn,
-        .save-btn {
-          padding: 10px 18px;
-          border-radius: 8px;
-          cursor: pointer;
-          font-weight: 600;
-        }
-
-        .cancel-btn {
-          background: white;
-          border: 1px solid #d1d5db;
-        }
-
-        .save-btn {
-          background: #2563eb;
-          border: 1px solid #2563eb;
-          color: white;
-        }
-
-        .cancel-btn:disabled,
-        .save-btn:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
-
-        @media (max-width: 900px) {
-          .filters-card {
-            flex-direction: column;
-            align-items: stretch;
-          }
-
-          .stats-row {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        @media (max-width: 640px) {
-          .products-page {
-            padding: 16px;
-          }
-
-          .page-header {
-            flex-direction: column;
-          }
-
-          .search-form {
-            flex-direction: column;
-          }
-
-          .details-grid {
-            grid-template-columns: 1fr;
-          }
-
-          .details-grid .full-width {
-            grid-column: auto;
-          }
-        }
-      `}</style>
-    </AdminShell>
+    </DashboardLayout>
   );
 }

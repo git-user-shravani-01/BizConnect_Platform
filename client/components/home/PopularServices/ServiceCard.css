@@ -1,83 +1,101 @@
+.service-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  height: 100%;
+}
+
 .service-card {
-  background: #ffffff;
-  border: 1px solid #ececec;
-  border-radius: 18px;
-  padding: 30px 20px;
+  min-height: 136px;
+  padding: 17px 12px 14px;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  text-align: center;
+  border: 1px solid #e1e9e5;
+  border-radius: 13px;
+  background: #ffffff;
 
-  transition: all 0.3s ease;
   cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.service-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+.service-card-link:hover .service-card {
+  transform: translateY(-4px);
+  border-color: #087f4b;
+  box-shadow: 0 10px 25px rgba(8, 127, 75, 0.12);
+}
+
+.service-card-link:active .service-card {
+  transform: translateY(-1px);
+}
+
+.service-card:focus-visible {
+  outline: 3px solid rgba(8, 127, 75, 0.25);
+  outline-offset: 3px;
 }
 
 .service-icon {
-  width: 70px;
-  height: 70px;
-
-  border-radius: 50%;
-
-  background: #eaf8ef;
-  color: #0b6b3a;
+  width: 53px;
+  height: 53px;
 
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 
-  font-size: 30px;
+  margin-bottom: 10px;
 
-  margin-bottom: 18px;
-
-  transition: 0.3s;
+  border-radius: 50%;
+  background: #f5f2ff;
 }
 
-.service-card:hover .service-icon {
-  background: #0b6b3a;
-  color: white;
+.service-icon span {
+  font-size: 27px;
+  line-height: 1;
 }
 
 .service-card h3 {
-  font-size: 18px;
-  color: #222;
-  margin-bottom: 10px;
+  margin: 0;
+
+  color: #111c17;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
 }
 
 .service-card p {
-  color: #777;
-  font-size: 14px;
+  margin: 5px 0 0;
+
+  color: #78847f;
+
+  font-size: 11px;
+  text-align: center;
 }
 
-@media(max-width:768px){
-
-.service-card{
-padding:24px 18px;
+@media (max-width: 900px) {
+  .service-card {
+    min-height: 130px;
+  }
 }
 
-.service-icon{
-width:65px;
-height:65px;
-font-size:28px;
-}
+@media (max-width: 600px) {
+  .service-card {
+    min-height: 125px;
+  }
 
-}
+  .service-icon {
+    width: 48px;
+    height: 48px;
+  }
 
-@media(max-width:480px){
-
-.service-card h3{
-font-size:17px;
-}
-
-.service-card p{
-font-size:13px;
-}
-
+  .service-icon span {
+    font-size: 24px;
+  }
 }

@@ -1,85 +1,87 @@
 "use client";
 
-import {
-  FiMenu,
-  FiBell,
-  FiChevronDown,
-  FiExternalLink,
-  FiUser,
-} from "react-icons/fi";
-
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FiShoppingCart, FiDownload } from "react-icons/fi";
 import "./Navbar.css";
 
-export default function Navbar({ business, onMenuClick }) {
-  const ownerName = business?.ownerName || "Business Owner";
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Categories", href: "/categories" },
+  { label: "Cities", href: "/cities" },
+  { label: "Offers", href: "/search" },
+  { label: "For Business", href: "/register/business" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+export default function Navbar() {
+  const router = useRouter();
+
+  const totalItems = 0;
+
+  const handleCart = () => {
+    router.push("/cart");
+  };
 
   return (
-    <header className="business-navbar">
-      {/* =================================
-          LEFT SECTION
-      ================================= */}
-      <div className="navbar-left">
-        {/* Mobile Menu */}
-        <button
-          type="button"
-          className="mobile-menu-btn"
-          onClick={onMenuClick}
-          aria-label="Open navigation"
-        >
-          <FiMenu />
-        </button>
+    <nav className="navbar">
+      <Link href="/" className="logo">
+        <div className="logo-icon">📍</div>
 
-        {/* Welcome Message */}
-        <div className="welcome-section">
-          <h1>Welcome back, {ownerName} 👋</h1>
-
-          <p>Here's what's happening with your business today.</p>
+        <div className="logo-text">
+          <h2>BizConnect</h2>
+          <span>INDIA</span>
         </div>
-      </div>
+      </Link>
 
-      {/* =================================
-          RIGHT SECTION
-      ================================= */}
-      <div className="navbar-right">
-        {/* View Public Profile */}
-        <button type="button" className="public-profile-btn">
-          <span className="public-profile-icon">
-            <FiUser />
-          </span>
+      <ul className="nav-links">
+        {NAV_LINKS.map((link) => (
+          <li key={link.label}>
+            <Link href={link.href}>{link.label}</Link>
+          </li>
+        ))}
+      </ul>
 
-          <span>View Public Profile</span>
-
-          <FiExternalLink />
-        </button>
-
-        {/* Notifications */}
+      <div className="nav-buttons">
         <button
           type="button"
-          className="notification-btn"
-          aria-label="Notifications"
+          className="download-btn"
+          onClick={() => alert("BizConnect App coming soon!")}
         >
-          <FiBell />
-
-          <span className="notification-count">3</span>
+          <FiDownload />
+          Download App
         </button>
 
-        <div className="navbar-divider" />
+        <button
+          type="button"
+          className="cart-icon"
+          onClick={handleCart}
+          title="Cart"
+          aria-label="Shopping Cart"
+        >
+          <FiShoppingCart />
 
-        {/* Business Profile */}
-        <button type="button" className="navbar-profile">
-          <div className="navbar-avatar">
-            {ownerName.charAt(0).toUpperCase()}
-          </div>
+          {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
+        </button>
 
-          <div className="navbar-business-info">
-            <strong>{ownerName}</strong>
+        <button
+          type="button"
+          className="login-btn"
+          onClick={() => router.push("/login")}
+        >
+          Login
+        </button>
 
-            <span>Business Owner</span>
-          </div>
-
-          <FiChevronDown className="profile-chevron" />
+        <button
+          type="button"
+          className="register-btn"
+          onClick={() => router.push("/register/user")}
+        >
+          Register
         </button>
       </div>
-    </header>
+    </nav>
   );
 }

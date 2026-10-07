@@ -1,7 +1,6 @@
 "use client";
 
 import "./RegisterCard.css";
-
 import RegisterForm from "../RegisterForm/RegisterForm";
 
 export default function RegisterCard() {
@@ -12,10 +11,15 @@ export default function RegisterCard() {
 
         <p>Create your account to get started</p>
 
-        <span>
+        <span className="login-text">
           Already have an account?
           <a href="/login"> Login</a>
         </span>
+
+        {/* Business Registration */}
+        <a href="/register/business" className="business-register-btn">
+          Register as a Business
+        </a>
       </div>
 
       <RegisterForm />

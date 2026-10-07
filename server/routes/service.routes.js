@@ -13,17 +13,24 @@ const {
 const authMiddleware = require("../middleware/auth.middleware");
 
 // ==========================================
-// BUSINESS SERVICES
+// PUBLIC SERVICE ROUTES
 // ==========================================
 
-// Get business services
-router.get("/", authMiddleware, getServices);
+// Get all services
+// Public because homepage/service detail pages need this.
+router.get("/", getServices);
+
+// Get one service by MongoDB ID OR slug OR service name
+// IMPORTANT: NO auth middleware here.
+// The service detail page is public.
+router.get("/:id", getServiceById);
+
+// ==========================================
+// BUSINESS SERVICE ROUTES
+// ==========================================
 
 // Create service
 router.post("/", authMiddleware, createService);
-
-// Get service by ID
-router.get("/:id", authMiddleware, getServiceById);
 
 // Update service
 router.put("/:id", authMiddleware, updateService);

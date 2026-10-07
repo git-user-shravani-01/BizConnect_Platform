@@ -2,20 +2,17 @@
 
 import "./TermsSection.css";
 
-import { useState } from "react";
 import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
 
-export default function TermsSection() {
-  const [accepted, setAccepted] = useState(false);
-
+export default function TermsSection({ termsAccepted, setTermsAccepted }) {
   return (
     <section className="terms-section">
       <label className="agree">
         <input
           type="checkbox"
-          checked={accepted}
-          onChange={(e) => setAccepted(e.target.checked)}
+          checked={termsAccepted}
+          onChange={(e) => setTermsAccepted(e.target.checked)}
           required
         />
 
@@ -25,7 +22,7 @@ export default function TermsSection() {
         </span>
       </label>
 
-      <button type="submit" className="register-btn" disabled={!accepted}>
+      <button type="submit" className="register-btn" disabled={!termsAccepted}>
         Register Business
         <FiArrowRight />
       </button>

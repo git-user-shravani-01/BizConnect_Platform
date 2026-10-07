@@ -207,7 +207,6 @@ export default function Sidebar({
           href={item.href}
           className={`sidebar-item ${active ? "active" : ""}`}
           title={collapsed ? item.label : undefined}
-          onClick={onNavigate}
         >
           <span className="sidebar-icon">
             <Icon />
@@ -235,7 +234,7 @@ export default function Sidebar({
 
       <div className="sidebar-logo-wrapper">
         <Link
-          href="/business/dashboard"
+          href="/business/dashboard/profile"
           className="sidebar-logo"
           onClick={onNavigate}
         >

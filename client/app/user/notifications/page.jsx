@@ -298,13 +298,6 @@ function Sidebar({ stats }) {
               Icon={Settings}
               closeSidebar={closeSidebar}
             />
-
-            <SidebarItem
-              label="Privacy & Security"
-              href="/user/privacy"
-              Icon={Shield}
-              closeSidebar={closeSidebar}
-            />
           </nav>
 
           {/* HELP */}

@@ -1,70 +1,233 @@
 "use client";
 
-// ==========================================
-// Imports
-// ==========================================
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { FiShoppingCart, FiDownload, FiUser } from "react-icons/fi";
 
-import { FiShoppingCart } from "react-icons/fi";
 import "./Navbar.css";
 
-// ==========================================
-// Navbar Component
-// ==========================================
-
 export default function Navbar() {
-  // Temporary cart count
+  const [user, setUser] = useState(null);
+
   const totalItems = 0;
 
-  const handleCartClick = () => {
-    alert("Cart module will be connected soon.");
+  /*
+   * Load logged-in user.
+   */
+  const loadUser = () => {
+    try {
+      const savedUser = localStorage.getItem("user");
+
+      if (!savedUser) {
+        setUser(null);
+        return;
+      }
+
+      const parsedUser = JSON.parse(savedUser);
+
+      console.log("NAVBAR LOGGED-IN USER:", parsedUser);
+
+      setUser(parsedUser);
+    } catch (error) {
+      console.error("Navbar user loading error:", error);
+
+      setUser(null);
+    }
   };
+
+  useEffect(() => {
+    /*
+     * Initial load
+     */
+    loadUser();
+
+    /*
+     * Login/logout event from this application.
+     */
+    window.addEventListener("bizconnect:auth-changed", loadUser);
+
+    /*
+     * Also listen for storage changes.
+     */
+    window.addEventListener("storage", loadUser);
+
+    return () => {
+      window.removeEventListener("bizconnect:auth-changed", loadUser);
+
+      window.removeEventListener("storage", loadUser);
+    };
+  }, []);
+
+  const handleCartClick = () => {
+    window.location.href = "/cart";
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("currentUser");
+    localStorage.removeItem("token");
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("businessToken");
+
+    setUser(null);
+
+    window.dispatchEvent(new Event("bizconnect:auth-changed"));
+
+    window.location.href = "/";
+  };
+
+  /*
+   * Determine dashboard according to role.
+   */
+  const getDashboard = () => {
+    if (!user) {
+      return {
+        url: "/login",
+        label: "Login",
+      };
+    }
+
+    const role = String(user?.role || "").toLowerCase();
+
+    /*
+     * BUSINESS
+     */
+    if (role === "business") {
+      return {
+        url: "/business/dashboard/profile",
+        label: "Business Dashboard",
+      };
+    }
+
+    /*
+     * ADMIN
+     */
+    if (
+      role === "admin" ||
+      role === "administrator" ||
+      role === "super_admin" ||
+      role === "super admin"
+    ) {
+      return {
+        url: "/admin/dashboard",
+        label: "Admin Dashboard",
+      };
+    }
+
+    /*
+     * NORMAL USER / CUSTOMER
+     */
+    return {
+      url: "/user/profile",
+      label: "My Dashboard",
+    };
+  };
+
+  const dashboard = getDashboard();
 
   return (
     <nav className="navbar">
-      {/* ==========================
-          Logo
-      ========================== */}
-
-      <div className="logo">
+      {/* LOGO */}
+      <Link href="/" className="logo" aria-label="BizConnect Home">
         <div className="logo-icon">📍</div>
 
         <div className="logo-text">
           <h2>BizConnect</h2>
           <span>INDIA</span>
         </div>
-      </div>
+      </Link>
 
-      {/* ==========================
-          Navigation
-      ========================== */}
-
+      {/* NAV LINKS */}
       <ul className="nav-links">
-        <li>Home</li>
-        <li>Categories</li>
-        <li>Cities</li>
-        <li>Offers</li>
-        <li>For Business</li>
-        <li>Pricing</li>
-        <li>About Us</li>
-        <li>Contact Us</li>
+        <li>
+          <Link href="/">Home</Link>
+        </li>
+
+        <li>
+          <Link href="/categories">Categories</Link>
+        </li>
+
+        <li>
+          <Link href="/cities">Cities</Link>
+        </li>
+
+        <li>
+          <Link href="/offers">Offers</Link>
+        </li>
+
+        <li>
+          <Link href="/for-business">For Business</Link>
+        </li>
+
+        <li>
+          <Link href="/pricing">Pricing</Link>
+        </li>
+
+        <li>
+          <Link href="/about">About Us</Link>
+        </li>
+
+        <li>
+          <Link href="/contact">Contact Us</Link>
+        </li>
       </ul>
 
-      {/* ==========================
-          Right Section
-      ========================== */}
-
+      {/* RIGHT SIDE */}
       <div className="nav-buttons">
-        <button className="download-btn">⬇ Download App</button>
+        {/* DOWNLOAD */}
+        <button
+          type="button"
+          className="download-btn"
+          onClick={() => {
+            window.dispatchEvent(new Event("bizconnect:install"));
+          }}
+        >
+          <FiDownload />
+          Download App
+        </button>
 
-        <div className="cart-icon" onClick={handleCartClick} title="Cart">
+        {/* CART */}
+        <button
+          type="button"
+          className="cart-icon"
+          onClick={handleCartClick}
+          title="Cart"
+          aria-label="Cart"
+        >
           <FiShoppingCart />
 
           {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
-        </div>
+        </button>
 
-        <button className="login-btn">Login</button>
+        {/* LOGGED IN */}
+        {user ? (
+          <>
+            <Link href={dashboard.url} className="login-btn">
+              <FiUser />
+              {dashboard.label}
+            </Link>
 
-        <button className="register-btn">Register</button>
+            <button
+              type="button"
+              className="register-btn"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            {/* NOT LOGGED IN */}
+            <Link href="/login" className="login-btn">
+              <FiUser />
+              Login
+            </Link>
+
+            <Link href="/register/user" className="register-btn">
+              Register
+            </Link>
+          </>
+        )}
       </div>
     </nav>
   );

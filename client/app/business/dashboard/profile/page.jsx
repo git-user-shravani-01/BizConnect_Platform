@@ -64,7 +64,8 @@ export default function BusinessProfilePage() {
         const token = localStorage.getItem("businessToken");
 
         if (!token) {
-          router.push("/auth/login");
+          router.push("/login");
+
           return;
         }
 
@@ -575,7 +576,7 @@ export default function BusinessProfilePage() {
                   </div>
 
                   <div className="profile-form-group">
-                    <label>Email</label>
+                    <label>Email Id</label>
 
                     <input
                       type="email"

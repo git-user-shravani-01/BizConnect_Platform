@@ -559,7 +559,7 @@ export default function LoginPage() {
 
         .login-card-wrapper {
           width: 100%;
-          max-width: 510px;
+          max-width: 575px;
           border-radius: 18px;
           background: #ffffff;
           box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);

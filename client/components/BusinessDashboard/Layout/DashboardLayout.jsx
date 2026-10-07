@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import Sidebar from "../Sidebar/Sidebar";
-import Navbar from "../Navbar/Navbar";
 
 import "./DashboardLayout.css";
 
@@ -11,23 +10,10 @@ export default function DashboardLayout({ business, children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // =========================================
-  // Close mobile sidebar
-  // =========================================
   const handleMobileMenuClose = () => {
     setMobileOpen(false);
   };
 
-  // =========================================
-  // Open mobile sidebar
-  // =========================================
-  const handleMobileMenuOpen = () => {
-    setMobileOpen(true);
-  };
-
-  // =========================================
-  // Handle sidebar navigation
-  // =========================================
   const handleSidebarNavigate = () => {
     setMobileOpen(false);
   };
@@ -38,10 +24,6 @@ export default function DashboardLayout({ business, children }) {
         collapsed ? "sidebar-collapsed" : ""
       }`}
     >
-      {/* =========================================
-          SIDEBAR
-      ========================================= */}
-
       <div
         className={`dashboard-sidebar-wrapper ${
           mobileOpen ? "mobile-open" : ""
@@ -55,10 +37,6 @@ export default function DashboardLayout({ business, children }) {
         />
       </div>
 
-      {/* =========================================
-          MOBILE OVERLAY
-      ========================================= */}
-
       {mobileOpen && (
         <button
           type="button"
@@ -68,13 +46,7 @@ export default function DashboardLayout({ business, children }) {
         />
       )}
 
-      {/* =========================================
-          MAIN DASHBOARD AREA
-      ========================================= */}
-
       <div className="dashboard-main-area">
-        <Navbar business={business} onMenuClick={handleMobileMenuOpen} />
-
         <main className="dashboard-content">{children}</main>
       </div>
     </div>

@@ -159,7 +159,11 @@ export default function UserProfilePage() {
             href="/businesses"
           />
           <SidebarItem icon={<FiSliders />} label="Services" href="/services" />
-          <SidebarItem icon={<FiPackage />} label="Products" href="/products" />
+          <SidebarItem
+            icon={<FiPackage />}
+            label="Products"
+            href="/user/products"
+          />
           <SidebarItem icon={<FiTag />} label="Deals & Offers" href="/deals" />
           <SidebarItem icon={<FiCalendar />} label="Events" href="/events" />
           <SidebarItem icon={<FiFileText />} label="Blog" href="/blog" />
@@ -228,12 +232,6 @@ export default function UserProfilePage() {
             icon={<FiSettings />}
             label="Account & Settings"
             href="/user/settings"
-          />
-
-          <SidebarItem
-            icon={<FiShield />}
-            label="Privacy & Security"
-            href="/user/privacy"
           />
 
           <SidebarItem

@@ -328,8 +328,6 @@ export default function EnquiriesPage() {
           </div>
         </div>
 
-        <div className="side-section-title">MAIN</div>
-
         <nav>
           <Link href="/user/profile" className="side-link">
             <FiSearch />
@@ -346,7 +344,7 @@ export default function EnquiriesPage() {
             <span>Services</span>
           </Link>
 
-          <Link href="/products" className="side-link">
+          <Link href="/user/products" className="side-link">
             <FiBriefcase />
             <span>Products</span>
           </Link>

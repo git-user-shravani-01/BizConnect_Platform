@@ -8,11 +8,7 @@
   padding: 12px;
   background: #ffffff;
   color: #111827;
-  font-family:
-    Inter,
-    Arial,
-    Helvetica,
-    sans-serif;
+  font-family: Inter, Arial, Helvetica, sans-serif;
 }
 
 .login-shell {
@@ -33,12 +29,7 @@
       rgba(11, 132, 86, 0.055),
       transparent 27%
     ),
-    linear-gradient(
-      135deg,
-      #f8fffc 0%,
-      #ffffff 45%,
-      #ffffff 100%
-    );
+    linear-gradient(135deg, #f8fffc 0%, #ffffff 45%, #ffffff 100%);
 }
 
 /* =========================================================
@@ -53,12 +44,11 @@
   display: flex;
   flex-direction: column;
 
-  background:
-    radial-gradient(
-      circle at 75% 10%,
-      rgba(16, 185, 129, 0.045),
-      transparent 25%
-    );
+  background: radial-gradient(
+    circle at 75% 10%,
+    rgba(16, 185, 129, 0.045),
+    transparent 25%
+  );
 }
 
 /* =========================================================
@@ -422,7 +412,7 @@
 
 .login-card-wrapper {
   width: 100%;
-  max-width: 520px;
+  max-width: 575px;
 
   padding: 30px 38px 32px;
 
@@ -445,7 +435,7 @@
   width: 100%;
   margin: 0;
   padding: 0;
-
+  max-width: 520px;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -768,34 +758,31 @@
    ========================================================= */
 
 .divider {
-  width: 100%;
-
-  margin: 25px 0;
-
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 13px;
-
-  color: #6b7280;
-
-  font-size: 12px;
+  justify-content: center;
+  margin: 10px 38px;
 }
 
 .divider::before,
 .divider::after {
   content: "";
-
   flex: 1;
-
   height: 1px;
-
   background: #e5e7eb;
 }
 
 .divider span {
+  position: relative;
+  background: #fff;
+  padding: 0 18px;
+  color: #0b7a46;
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
   white-space: nowrap;
 }
-
 /* =========================================================
    SOCIAL LOGIN
    ========================================================= */
@@ -1114,7 +1101,7 @@
   }
 
   .login-card-wrapper {
-    max-width: 550px;
+    max-width: 580px;
   }
 
   .login-footer {

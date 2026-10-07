@@ -73,11 +73,7 @@
 
   border-radius: 10px;
 
-  background: linear-gradient(
-    135deg,
-    #ff6b35,
-    #ff8a5c
-  );
+  background: linear-gradient(135deg, #087443, #0b7a46);
 
   color: #ffffff;
 
@@ -97,7 +93,7 @@
 }
 
 .logo-text span {
-  color: #ff6b35;
+  color: #087443;
 }
 
 /* =========================================
@@ -130,9 +126,9 @@
 }
 
 .collapse-btn:hover {
-  background: #fff4ef;
-  border-color: #ffd6c6;
-  color: #ff6b35;
+  background: #e9f8ef;
+  border-color: #ccebd9;
+  color: #0b7a46;
 }
 
 /* =========================================
@@ -177,9 +173,8 @@
 
   border-radius: 9px;
 
-  background: #fff0ea;
-
-  color: #f25c2a;
+  background: #e9f8ef;
+  color: #0b7a46;
 
   font-size: 17px;
   font-weight: 700;
@@ -297,14 +292,13 @@
 }
 
 .sidebar-item:hover {
-  background: #fff5f0;
-  color: #f25c2a;
+  background: #e9f8ef;
+  color: #0b7a46;
 }
 
 .sidebar-item.active {
-  background: #fff0ea;
-
-  color: #f25c2a;
+  background: #e9f8ef;
+  color: #0b7a46;
 
   font-weight: 650;
 }

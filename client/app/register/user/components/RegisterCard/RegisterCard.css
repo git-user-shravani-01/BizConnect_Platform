@@ -1,65 +1,72 @@
-.register-card{
+.register-card {
+  background: #fff;
 
-background:#fff;
+  border-radius: 24px;
 
-border-radius:24px;
+  padding: 42px;
 
-padding:42px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
 
-box-shadow:0 10px 35px rgba(0,0,0,.06);
-
-border:1px solid #edf1f3;
-
+  border: 1px solid #edf1f3;
 }
 
-.register-card-header{
-
-margin-bottom:28px;
-
+.register-card-header {
+  margin-bottom: 28px;
 }
 
-.register-card-header h2{
+.register-card-header h2 {
+  font-size: 34px;
 
-font-size:34px;
+  font-weight: 700;
 
-font-weight:700;
+  color: #161616;
 
-color:#161616;
-
-margin-bottom:8px;
-
+  margin-bottom: 8px;
 }
 
-.register-card-header p{
+.register-card-header p {
+  font-size: 16px;
 
-font-size:16px;
+  color: #6b7280;
 
-color:#6b7280;
-
-margin-bottom:10px;
-
+  margin-bottom: 10px;
 }
 
-.register-card-header span{
+.register-card-header span {
+  font-size: 14px;
 
-font-size:14px;
-
-color:#6b7280;
-
+  color: #6b7280;
 }
 
-.register-card-header a{
+.register-card-header a {
+  color: #0f8a43;
 
-color:#0f8a43;
+  text-decoration: none;
 
-text-decoration:none;
-
-font-weight:600;
-
+  font-weight: 600;
 }
 
-.register-card-header a:hover{
+.register-card-header a:hover {
+  text-decoration: underline;
+}
+.business-register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px 20px;
+  background: #0b6b3a;
+  color: #ffffff !important;
+  border-radius: 8px;
+  text-decoration: none !important;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
 
-text-decoration:underline;
-
+.business-register-btn:hover {
+  background: #08542e;
+  color: #ffffff !important;
 }

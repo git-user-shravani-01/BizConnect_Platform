@@ -1,29 +1,38 @@
+"use client";
+
+import Link from "next/link";
+import ProductCard from "./ProductCard";
 import "./TrendingProducts.css";
 
-import products from "@/constants/home/products.data";
-import ProductCard from "./ProductCard";
+export default function TrendingProducts({ data = [], loading = false }) {
+  const products = Array.isArray(data) ? data : [];
 
-import { FaArrowRight } from "react-icons/fa";
+  if (loading || products.length === 0) {
+    return null;
+  }
 
-export default function TrendingProducts() {
   return (
-    <section className="trending-products">
-      <div className="products-header">
+    <section id="trending-products" className="trending-products">
+      <div className="trending-products-header">
         <div>
-          <p className="section-subtitle">Featured Collection</p>
+          <span className="trending-products-tag">Popular Right Now</span>
 
           <h2>Trending Products</h2>
         </div>
 
-        <button className="view-btn">
-          View All
-          <FaArrowRight />
-        </button>
+        <Link href="/products" className="view-all-products">
+          View All Products →
+        </Link>
       </div>
 
-      <div className="products-grid">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+      <div className="trending-products-grid">
+        {products.slice(0, 6).map((product, index) => (
+          <ProductCard
+            key={
+              product?._id || product?.id || product?.slug || `product-${index}`
+            }
+            product={product}
+          />
         ))}
       </div>
     </section>

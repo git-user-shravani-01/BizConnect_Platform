@@ -92,6 +92,9 @@ export default function ContactDetails({ formData, handleChange }) {
               value={formData.password}
               onChange={handleChange}
               placeholder="Create password"
+              minLength={6}
+              pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*@)[A-Za-z0-9@]{6,}"
+              title="Password must contain at least one capital letter, one small letter, one number and @"
               required
             />
 

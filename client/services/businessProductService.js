@@ -1,75 +1,143 @@
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+import api from "./api";
 
-const getHeaders = () => {
-  const token =
-    typeof window !== "undefined"
-      ? localStorage.getItem("businessToken")
-      : null;
+const getToken = () => {
+  if (typeof window === "undefined") return null;
 
-  return {
-    "Content-Type": "application/json",
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
+  return (
+    localStorage.getItem("token") ||
+    localStorage.getItem("accessToken") ||
+    localStorage.getItem("businessToken") ||
+    localStorage.getItem("adminToken")
+  );
 };
 
+const authConfig = () => {
+  const token = getToken();
+
+  return token
+    ? {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    : {};
+};
+
+// GET PRODUCTS BELONGING TO LOGGED-IN BUSINESS
 export const getBusinessProducts = async () => {
-  const response = await fetch(`${API_URL}/products`, {
-    headers: getHeaders(),
-  });
+  try {
+    const response = await api.get(
+      "/products/business",
+      authConfig()
+    );
 
-  const result = await response.json();
+    return response.data;
+  } catch (error) {
+    console.error(
+      "Business Products GET Error:",
+      error.response?.data || error.message
+    );
 
-  if (!response.ok || !result.success) {
-    throw new Error(result.message || "Unable to fetch products");
+    throw new Error(
+      error.response?.data?.message ||
+        "Failed to load business products"
+    );
   }
-
-  return result;
 };
 
-export const createProduct = async (productData) => {
-  const response = await fetch(`${API_URL}/products`, {
-    method: "POST",
-    headers: getHeaders(),
-    body: JSON.stringify(productData),
-  });
+// GET SINGLE PRODUCT
+export const getBusinessProductById = async (id) => {
+  try {
+    const response = await api.get(
+      `/products/${id}`,
+      authConfig()
+    );
 
-  const result = await response.json();
+    return response.data;
+  } catch (error) {
+    console.error(
+      "Business Product GET Error:",
+      error.response?.data || error.message
+    );
 
-  if (!response.ok || !result.success) {
-    throw new Error(result.message || "Unable to create product");
+    throw new Error(
+      error.response?.data?.message ||
+        "Failed to load product"
+    );
   }
-
-  return result;
 };
 
-export const updateProduct = async (productId, productData) => {
-  const response = await fetch(`${API_URL}/products/${productId}`, {
-    method: "PUT",
-    headers: getHeaders(),
-    body: JSON.stringify(productData),
-  });
+// CREATE PRODUCT
+export const createBusinessProduct = async (data) => {
+  try {
+    const response = await api.post(
+      "/products",
+      data,
+      authConfig()
+    );
 
-  const result = await response.json();
+    return response.data;
+  } catch (error) {
+    console.error(
+      "Business Product CREATE Error:",
+      error.response?.data || error.message
+    );
 
-  if (!response.ok || !result.success) {
-    throw new Error(result.message || "Unable to update product");
+    throw new Error(
+      error.response?.data?.message ||
+        "Failed to create product"
+    );
   }
-
-  return result;
 };
 
-export const deleteProduct = async (productId) => {
-  const response = await fetch(`${API_URL}/products/${productId}`, {
-    method: "DELETE",
-    headers: getHeaders(),
-  });
+// UPDATE PRODUCT
+export const updateBusinessProduct = async (id, data) => {
+  try {
+    const response = await api.put(
+      `/products/${id}`,
+      data,
+      authConfig()
+    );
 
-  const result = await response.json();
+    return response.data;
+  } catch (error) {
+    console.error(
+      "Business Product UPDATE Error:",
+      error.response?.data || error.message
+    );
 
-  if (!response.ok || !result.success) {
-    throw new Error(result.message || "Unable to delete product");
+    throw new Error(
+      error.response?.data?.message ||
+        "Failed to update product"
+    );
   }
+};
 
-  return result;
+// DELETE PRODUCT
+export const deleteBusinessProduct = async (id) => {
+  try {
+    const response = await api.delete(
+      `/products/${id}`,
+      authConfig()
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error(
+      "Business Product DELETE Error:",
+      error.response?.data || error.message
+    );
+
+    throw new Error(
+      error.response?.data?.message ||
+        "Failed to delete product"
+    );
+  }
+};
+
+// TOGGLE ACTIVE / INACTIVE
+export const toggleBusinessProductStatus = async (id, status) => {
+  return updateBusinessProduct(id, {
+    status: Boolean(status),
+  });
 };

@@ -98,7 +98,6 @@ export default function Hero() {
             </div>
           );
         })}
-
         <Image
           src="/images/hero.png"
           alt="BizConnect Hero Banner"

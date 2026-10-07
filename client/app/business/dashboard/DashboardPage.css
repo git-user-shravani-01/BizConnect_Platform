@@ -130,7 +130,7 @@
 
 .dashboard-stat-card.orange .stat-icon {
   background: #fff1eb;
-  color: #ff6b35;
+  color: #087443;
 }
 
 .dashboard-stat-card.purple .stat-icon {
@@ -234,8 +234,7 @@
 .panel-header button {
   border: none;
   background: transparent;
-
-  color: #ff6b35;
+  color: #087443;
 
   font-family: inherit;
   font-size: 12px;
@@ -325,8 +324,8 @@
 
   border-radius: 14px;
 
-  background: #fff0ea;
-  color: #f25c2a;
+  background: #e9f8ef;
+  color: #0b7a46;
 
   font-size: 25px;
   font-weight: 700;
@@ -656,9 +655,8 @@
   flex-shrink: 0;
 
   border-radius: 7px;
-
-  background: #fff0ea;
-  color: #f25c2a;
+  background: #e9f8ef;
+  color: #0b7a46;
 }
 
 .quick-action-button svg {
@@ -1464,7 +1462,6 @@
   }
 }
 
-
 @media (max-width: 768px) {
   .dashboard-top-grid,
   .dashboard-secondary-grid {
@@ -1488,7 +1485,6 @@
     align-items: flex-start;
   }
 }
-
 
 @media (max-width: 480px) {
   .figma-business-profile {

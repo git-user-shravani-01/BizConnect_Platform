@@ -29,6 +29,8 @@ router.get("/featured", getFeaturedBusinesses);
 
 router.get("/recent", getRecentlyUpdatedBusinesses);
 
+router.get("/slug/:slug", getBusinessBySlug);
+
 router.get("/category/:category", getBusinessesByCategory);
 
 router.get("/city/:city", getBusinessesByCity);

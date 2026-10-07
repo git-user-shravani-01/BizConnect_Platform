@@ -2,99 +2,105 @@
 
 import { createContext, useContext, useMemo, useState, useEffect } from "react";
 
+import { useSearchParams } from "next/navigation";
+
 import api from "@/services/api";
 
 const SearchContext = createContext(null);
 
 export function SearchProvider({ children }) {
-  // =====================================
-  // Master Data
-  // =====================================
+  const searchParams = useSearchParams();
+
+  const initialSearch = searchParams.get("q") || "";
 
   const [businesses, setBusinesses] = useState([]);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
-  // =====================================
-  // Search
-  // =====================================
-
-  const [searchTerm, setSearchTerm] = useState("");
-
-  // =====================================
-  // Filters
-  // =====================================
+  const [searchTerm, setSearchTerm] = useState(initialSearch);
 
   const [selectedCategory, setSelectedCategory] = useState("");
+
   const [selectedCity, setSelectedCity] = useState("");
+
   const [selectedRating, setSelectedRating] = useState(0);
 
   const [featuredOnly, setFeaturedOnly] = useState(false);
-  const [verifiedOnly, setVerifiedOnly] = useState(false);
-  const [openNow, setOpenNow] = useState(false);
 
-  // =====================================
-  // Sorting
-  // =====================================
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+
+  const [openNow, setOpenNow] = useState(false);
 
   const [sortBy, setSortBy] = useState("recommended");
 
-  // =====================================
-  // Layout
-  // =====================================
-
   const [viewMode, setViewMode] = useState("list");
 
-  // =====================================
-  // View All
-  // =====================================
-
   const [showAll, setShowAll] = useState(false);
-
-  // =====================================
-  // Pagination
-  // =====================================
 
   const [currentPage, setCurrentPage] = useState(1);
 
   const businessesPerPage = 6;
 
-  // =====================================
-  // Fetch Businesses
-  // =====================================
+  useEffect(() => {
+    setSearchTerm(searchParams.get("q") || "");
+  }, [searchParams]);
 
   const fetchBusinesses = async () => {
     try {
       setLoading(true);
+      setError("");
 
       const response = await api.get("/businesses");
 
-      const formattedBusinesses = response.data.data.map((business) => ({
-        id: business._id,
+      const rawData = Array.isArray(response?.data?.data)
+        ? response.data.data
+        : Array.isArray(response?.data)
+          ? response.data
+          : [];
+
+      const formattedBusinesses = rawData.map((business, index) => ({
+        id: business._id || business.id || index,
+
         ...business,
 
-        category: business.category?.name || "",
+        businessName: business.businessName || business.name || "Business",
 
-        city: business.city,
+        category:
+          business.category?.name ||
+          business.categoryName ||
+          business.category ||
+          "",
 
-        reviews: business.totalReviews || 0,
+        city: business.city || "",
 
-        featured: business.verified,
+        reviews: business.totalReviews || business.reviews || 0,
 
-        verified: business.verified,
+        rating: Number(business.rating || business.averageRating || 0),
 
-        open: true,
+        featured: Boolean(
+          business.featured || business.isFeatured || business.verified,
+        ),
 
-        distance: "0",
+        verified: Boolean(business.verified || business.isVerified),
 
-        services: [],
+        open: typeof business.open === "boolean" ? business.open : true,
+
+        distance: business.distance || "0",
+
+        closingTime: business.closingTime || "8:00 PM",
+
+        phone: business.phone || business.mobile || "",
+
+        slug: business.slug || business._id || business.id || "",
+
+        offer: business.offer || "",
+
+        services: Array.isArray(business.services) ? business.services : [],
       }));
 
       setBusinesses(formattedBusinesses);
     } catch (err) {
-      console.error(err);
+      console.error("Search businesses error:", err);
 
       setError("Failed to load businesses");
     } finally {
@@ -106,29 +112,30 @@ export function SearchProvider({ children }) {
     fetchBusinesses();
   }, []);
 
-  // =====================================
-  // Filter + Sort
-  // =====================================
-
   const filteredBusinesses = useMemo(() => {
+    const search = searchTerm.trim().toLowerCase();
+
     let results = businesses.filter((business) => {
-      const search = searchTerm.toLowerCase();
+      const name = String(business.businessName || "").toLowerCase();
+
+      const category = String(business.category || "").toLowerCase();
+
+      const city = String(business.city || "").toLowerCase();
 
       const matchesSearch =
-        search === "" ||
-        business.businessName.toLowerCase().includes(search) ||
-        business.category.toLowerCase().includes(search) ||
-        business.city.toLowerCase().includes(search);
+        !search ||
+        name.includes(search) ||
+        category.includes(search) ||
+        city.includes(search);
 
       const matchesCategory =
-        !selectedCategory || business.category === selectedCategory;
+        !selectedCategory || category === selectedCategory.toLowerCase();
 
       const matchesCity =
-        !selectedCity ||
-        business.city.toLowerCase().includes(selectedCity.toLowerCase());
+        !selectedCity || city.includes(selectedCity.toLowerCase());
 
       const matchesRating =
-        selectedRating === 0 || business.rating >= selectedRating;
+        selectedRating === 0 || Number(business.rating || 0) >= selectedRating;
 
       const matchesFeatured = !featuredOnly || business.featured;
 
@@ -149,19 +156,25 @@ export function SearchProvider({ children }) {
 
     switch (sortBy) {
       case "rating":
-        results.sort((a, b) => b.rating - a.rating);
+        results.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
         break;
 
       case "reviews":
-        results.sort((a, b) => b.reviews - a.reviews);
+        results.sort((a, b) => Number(b.reviews || 0) - Number(a.reviews || 0));
         break;
 
       case "distance":
-        results.sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance));
+        results.sort(
+          (a, b) => parseFloat(a.distance || 0) - parseFloat(b.distance || 0),
+        );
         break;
 
       case "name":
-        results.sort((a, b) => a.businessName.localeCompare(b.businessName));
+        results.sort((a, b) =>
+          String(a.businessName || "").localeCompare(
+            String(b.businessName || ""),
+          ),
+        );
         break;
 
       default:
@@ -181,20 +194,13 @@ export function SearchProvider({ children }) {
     sortBy,
   ]);
 
-  // =====================================
-  // Pagination
-  // =====================================
-
   const totalPages = Math.ceil(filteredBusinesses.length / businessesPerPage);
 
   const paginatedBusinesses = filteredBusinesses.slice(
     (currentPage - 1) * businessesPerPage,
+
     currentPage * businessesPerPage,
   );
-
-  // =====================================
-  // Reset Pagination
-  // =====================================
 
   useEffect(() => {
     setCurrentPage(1);
@@ -209,24 +215,16 @@ export function SearchProvider({ children }) {
     openNow,
   ]);
 
-  // =====================================
-  // Clear Filters
-  // =====================================
-
   const clearFilters = () => {
     setSearchTerm("");
     setSelectedCategory("");
     setSelectedCity("");
     setSelectedRating(0);
-
     setFeaturedOnly(false);
     setVerifiedOnly(false);
     setOpenNow(false);
-
     setSortBy("recommended");
-
     setCurrentPage(1);
-
     setShowAll(false);
   };
 
@@ -234,19 +232,14 @@ export function SearchProvider({ children }) {
     <SearchContext.Provider
       value={{
         businesses,
-
         loading,
-
         error,
-
         fetchBusinesses,
 
         filteredBusinesses,
-
         paginatedBusinesses,
 
         totalPages,
-
         businessesPerPage,
 
         currentPage,

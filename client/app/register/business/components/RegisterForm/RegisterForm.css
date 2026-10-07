@@ -1,17 +1,20 @@
 .register-form {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
+  min-width: 0;
 }
 
-/* ===========================
-   Form Group
-=========================== */
+/* =========================================================
+   GENERAL FORM GROUP
+========================================================= */
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .form-group label {
@@ -20,22 +23,29 @@
   color: #1f2937;
 }
 
-/* ===========================
-   Input Box
-=========================== */
+/* =========================================================
+   INPUT BOX
+========================================================= */
 
 .input-box {
+  width: 100%;
+  min-width: 0;
   height: 54px;
+
   display: flex;
   align-items: center;
   gap: 12px;
+
   padding: 0 16px;
 
   border: 1px solid #dfe5eb;
   border-radius: 14px;
+
   background: #fff;
 
-  transition: 0.25s;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .input-box:hover {
@@ -48,12 +58,17 @@
 }
 
 .input-box svg {
+  flex-shrink: 0;
   font-size: 20px;
   color: #8b97a5;
 }
 
-.input-box input {
+.input-box input,
+.input-box select {
   flex: 1;
+  width: 100%;
+  min-width: 0;
+
   border: none;
   outline: none;
   background: transparent;
@@ -66,18 +81,47 @@
   color: #9ca3af;
 }
 
-/* ===========================
-   Eye Button
-=========================== */
+/* =========================================================
+   INPUT ERROR
+========================================================= */
+
+.field-error {
+  margin: 0;
+
+  color: #dc2626;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  font-weight: 500;
+}
+
+.has-error {
+  border-color: #dc2626 !important;
+}
+
+.has-error:focus-within {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08) !important;
+}
+
+/* =========================================================
+   EYE BUTTON
+========================================================= */
 
 .eye-btn {
+  flex-shrink: 0;
+
   border: none;
   background: transparent;
+
   cursor: pointer;
 
   display: flex;
   align-items: center;
   justify-content: center;
+
+  padding: 4px;
 }
 
 .eye-btn svg {
@@ -85,13 +129,16 @@
   color: #8b97a5;
 }
 
-/* ===========================
-   Phone
-=========================== */
+/* =========================================================
+   PHONE INPUT
+========================================================= */
 
 .phone-input {
+  width: 100%;
+  min-width: 0;
+
   display: flex;
-  align-items: center;
+  align-items: stretch;
 
   height: 54px;
 
@@ -100,15 +147,21 @@
 
   overflow: hidden;
   background: #fff;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .phone-input:focus-within {
   border-color: #0f8a43;
-  box-shadow: 0 0 0 3px rgba(15, 138, 67, .08);
+  box-shadow: 0 0 0 3px rgba(15, 138, 67, 0.08);
 }
 
 .country-code {
-  width: 92px;
+  width: 105px;
+  min-width: 105px;
+
   height: 100%;
 
   display: flex;
@@ -117,14 +170,28 @@
 
   background: #f8fafb;
 
+  border: none;
   border-right: 1px solid #e5e7eb;
 
-  font-size: 14px;
+  padding: 0 8px;
+
+  font-size: 13px;
   font-weight: 600;
+
+  color: #1f2937;
+
+  outline: none;
+
+  cursor: pointer;
+}
+
+.country-code:focus {
+  background: #f1f7f3;
 }
 
 .phone-input input {
   flex: 1;
+  min-width: 0;
 
   height: 100%;
 
@@ -134,14 +201,24 @@
   padding: 0 16px;
 
   font-size: 15px;
+
+  color: #222;
+
+  background: transparent;
 }
 
-/* ===========================
-   Select
-=========================== */
+.phone-input input::placeholder {
+  color: #9ca3af;
+}
+
+/* =========================================================
+   SELECT
+========================================================= */
 
 .select-box {
   width: 100%;
+  min-width: 0;
+
   height: 54px;
 
   border: 1px solid #dfe5eb;
@@ -155,52 +232,100 @@
 
   background: #fff;
 
-  transition: .25s;
+  color: #222;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.select-box:hover {
+  border-color: #b8c4ce;
 }
 
 .select-box:focus {
   border-color: #0f8a43;
-  box-shadow: 0 0 0 3px rgba(15,138,67,.08);
+  box-shadow: 0 0 0 3px rgba(15, 138, 67, 0.08);
 }
 
-/* ===========================
-   Checkbox
-=========================== */
+/* =========================================================
+   TERMS
+========================================================= */
 
-.agree {
+.terms-section {
+  width: 100%;
+
+  margin-top: 4px;
+  padding: 14px 16px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  background: #fff;
+}
+
+.terms-checkbox {
+  width: 100%;
+
   display: flex;
   align-items: flex-start;
+
   gap: 10px;
 
   font-size: 14px;
+  line-height: 1.55;
+
   color: #6b7280;
 
-  margin-top: 6px;
+  cursor: pointer;
 }
 
-.agree input {
-  margin-top: 3px;
+.terms-checkbox input {
+  width: 17px;
+  height: 17px;
+
+  margin: 2px 0 0;
+
+  flex: 0 0 auto;
+
   accent-color: #0f8a43;
+
+  cursor: pointer;
 }
 
-.agree a {
+.terms-checkbox a {
   color: #0f8a43;
+
   text-decoration: none;
+
   font-weight: 600;
 }
 
-.agree a:hover {
+.terms-checkbox a:hover {
   text-decoration: underline;
 }
 
-/* ===========================
-   Button
-=========================== */
+.terms-error {
+  border-color: #dc2626;
+
+  background: #fffafa;
+}
+
+.terms-error-message {
+  margin-top: 8px;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
 
 .register-btn {
+  width: 100%;
   height: 56px;
 
-  margin-top: 10px;
+  margin-top: 2px;
 
   border: none;
   border-radius: 14px;
@@ -217,25 +342,206 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 10px;
 
-  transition: .3s;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.register-btn:hover {
+.register-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(15,138,67,.25);
+
+  box-shadow: 0 12px 28px rgba(15, 138, 67, 0.25);
 }
 
-.register-btn svg {
-  font-size: 18px;
+.register-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
-/* ===========================
-   Responsive
-=========================== */
+.register-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
 
-@media (max-width:768px) {
+/* =========================================================
+   SOCIAL DIVIDER
+========================================================= */
+
+.register-divider {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 8px 0 4px;
+
+  position: relative;
+}
+
+.register-divider::before {
+  content: "";
+
+  position: absolute;
+
+  width: 100%;
+  height: 1px;
+
+  background: #e5e7eb;
+}
+
+.register-divider span {
+  position: relative;
+
+  background: #fff;
+
+  padding: 0 16px;
+
+  color: #8b97a5;
+
+  font-size: 14px;
+}
+
+/* =========================================================
+   SOCIAL LOGIN
+========================================================= */
+
+.social-login {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.social-login button {
+  min-width: 0;
+
+  height: 52px;
+
+  background: #fff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.social-login button:hover {
+  border-color: #0f8a43;
+
+  transform: translateY(-2px);
+}
+
+.social-login img {
+  width: 20px;
+  height: 20px;
+
+  object-fit: contain;
+}
+
+/* =========================================================
+   OFFER CARD
+========================================================= */
+
+.offer-card {
+  width: 100%;
+
+  margin-top: 4px;
+
+  background: #f4fbf6;
+
+  border: 1px solid #d8f1de;
+
+  border-radius: 14px;
+
+  padding: 18px;
+
+  display: flex;
+
+  gap: 16px;
+
+  align-items: center;
+}
+
+.offer-icon {
+  width: 48px;
+  min-width: 48px;
+
+  height: 48px;
+
+  background: #fff;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+}
+
+.offer-card h4 {
+  font-size: 15px;
+
+  color: #111827;
+
+  margin: 0 0 5px;
+}
+
+.offer-card p {
+  font-size: 13px;
+
+  color: #6b7280;
+
+  margin: 0;
+}
+
+/* =========================================================
+   IMPORTANT:
+   Prevent email/password columns from overflowing
+========================================================= */
+
+.register-form > * {
+  min-width: 0;
+}
+
+.register-form input,
+.register-form select,
+.register-form textarea,
+.register-form button {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  .register-form {
+    gap: 18px;
+  }
 
   .input-box,
   .phone-input,
@@ -247,154 +553,32 @@
     height: 52px;
   }
 
+  .social-login {
+    grid-template-columns: 1fr;
+  }
+
+  .country-code {
+    width: 92px;
+    min-width: 92px;
+  }
 }
 
-/* ===============================
-   Divider
-================================= */
+@media (max-width: 480px) {
+  .terms-section {
+    padding: 12px;
+  }
 
-.register-divider{
-    display:flex;
-    align-items:center;
-    justify-content:center;
+  .terms-checkbox {
+    font-size: 13px;
+  }
 
-    margin:22px 0 18px;
+  .country-code {
+    width: 82px;
+    min-width: 82px;
+    font-size: 12px;
+  }
 
-    position:relative;
-}
-
-.register-divider::before{
-    content:"";
-    position:absolute;
-    width:100%;
-    height:1px;
-    background:#e5e7eb;
-}
-
-.register-divider span{
-    background:#fff;
-    padding:0 16px;
-    color:#8b97a5;
-    font-size:14px;
-    position:relative;
-}
-
-/* ===============================
-   Social Login
-================================= */
-
-.social-login{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:12px;
-}
-
-.social-login button{
-
-    height:52px;
-
-    background:#fff;
-
-    border:1px solid #e5e7eb;
-
-    border-radius:12px;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-
-    cursor:pointer;
-
-    font-weight:600;
-
-    transition:.25s;
-}
-
-.social-login button:hover{
-
-    border-color:#0f8a43;
-
-    transform:translateY(-2px);
-
-}
-
-.social-login img{
-
-    width:20px;
-
-    height:20px;
-
-}
-
-/* ===============================
-   Offer Card
-================================= */
-
-.offer-card{
-
-    margin-top:22px;
-
-    background:#f4fbf6;
-
-    border:1px solid #d8f1de;
-
-    border-radius:14px;
-
-    padding:18px;
-
-    display:flex;
-
-    gap:16px;
-
-    align-items:center;
-
-}
-
-.offer-icon{
-
-    width:48px;
-
-    height:48px;
-
-    background:#fff;
-
-    border-radius:50%;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:24px;
-
-}
-
-.offer-card h4{
-
-    font-size:15px;
-
-    color:#111827;
-
-    margin-bottom:5px;
-
-}
-
-.offer-card p{
-
-    font-size:13px;
-
-    color:#6b7280;
-
-}
-
-@media(max-width:768px){
-
-.social-login{
-
-grid-template-columns:1fr;
-
-}
-
+  .phone-input input {
+    padding: 0 12px;
+  }
 }

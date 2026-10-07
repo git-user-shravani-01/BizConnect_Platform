@@ -18,6 +18,10 @@ import DashboardLayout from "@/components/BusinessDashboard/Layout/DashboardLayo
 
 import "./BusinessDetailsPage.css";
 
+/* =========================================================
+   BUSINESS TYPES
+========================================================= */
+
 const BUSINESS_TYPES = [
   "Retail Store",
   "Service Provider",
@@ -25,32 +29,126 @@ const BUSINESS_TYPES = [
   "Other",
 ];
 
-const CATEGORIES = [
-  "Electronics Store",
-  "Automobile",
-  "Clothing Store",
-  "Restaurant",
-  "Healthcare",
-  "Education",
-  "Home Services",
-  "Beauty & Wellness",
+/* =========================================================
+   CATEGORIES + SUB CATEGORIES
+========================================================= */
+
+const CATEGORY_DATA = {
+  Electronics: [
+    "Mobile Phones & Accessories",
+    "Laptops & Computers",
+    "Televisions",
+    "Home Appliances",
+    "Cameras",
+    "Computer Accessories",
+    "Other",
+  ],
+
+  Automobile: [
+    "Car Dealer",
+    "Bike Dealer",
+    "Car Service",
+    "Bike Service",
+    "Car Accessories",
+    "Car Wash",
+    "Tyres & Batteries",
+    "Other",
+  ],
+
+  "Clothing & Fashion": [
+    "Men's Clothing",
+    "Women's Clothing",
+    "Kids Clothing",
+    "Footwear",
+    "Fashion Accessories",
+    "Jewellery",
+    "Other",
+  ],
+
+  Restaurant: [
+    "Restaurant",
+    "Cafe",
+    "Bakery",
+    "Fast Food",
+    "Cloud Kitchen",
+    "Catering",
+    "Other",
+  ],
+
+  Healthcare: [
+    "Hospital",
+    "Clinic",
+    "Pharmacy",
+    "Dental Clinic",
+    "Diagnostic Centre",
+    "Physiotherapy",
+    "Other",
+  ],
+
+  Education: [
+    "School",
+    "College",
+    "Coaching Classes",
+    "Training Institute",
+    "Computer Classes",
+    "Language Classes",
+    "Other",
+  ],
+
+  "Home Services": [
+    "Electrician",
+    "Plumber",
+    "Carpenter",
+    "Cleaning Services",
+    "AC Repair",
+    "Pest Control",
+    "Painting Services",
+    "Other",
+  ],
+
+  "Beauty & Wellness": [
+    "Beauty Salon",
+    "Hair Salon",
+    "Spa",
+    "Gym",
+    "Yoga",
+    "Makeup Artist",
+    "Other",
+  ],
+};
+
+const CATEGORIES = Object.keys(CATEGORY_DATA);
+
+const ADDITIONAL_CATEGORIES = CATEGORIES;
+
+/* =========================================================
+   BUSINESS HOURS
+========================================================= */
+
+const DAYS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
 ];
 
-const SUB_CATEGORIES = [
-  "Mobile Phones & Accessories",
-  "Laptops & Computers",
-  "Home Appliances",
-  "Accessories",
-  "Televisions",
-  "Other",
-];
+const createDefaultBusinessHours = () =>
+  DAYS.reduce((acc, day) => {
+    acc[day] = {
+      open: "09:00",
+      close: "18:00",
+      closed: false,
+    };
 
-const ADDITIONAL_CATEGORIES = [
-  "Mobile Phones",
-  "Laptops & Computers",
-  "Home Appliances",
-  "Accessories",
-];
+    return acc;
+  }, {});
+
+/* =========================================================
+   PAGE
+========================================================= */
 
 export default function BusinessDetailsPage() {
   const router = useRouter();
@@ -61,9 +159,7 @@ export default function BusinessDetailsPage() {
   const [message, setMessage] = useState("");
 
   const [business, setBusiness] = useState(null);
-  const [categories, setCategories] = useState([]);
-  const categoryOptions = categories || [];
-  
+
   const [form, setForm] = useState({
     businessName: "",
     category: "",
@@ -75,16 +171,22 @@ export default function BusinessDetailsPage() {
     alternateMobile: "",
     website: "",
     description: "",
+
     primaryCategory: "",
     additionalCategories: [],
+
     addressLine1: "",
     addressLine2: "",
     city: "",
     state: "",
     pincode: "",
+
     openingTime: "",
     closingTime: "",
     workingDays: [],
+
+    businessHours: createDefaultBusinessHours(),
+
     gstNumber: "",
     panNumber: "",
     registrationNumber: "",
@@ -103,18 +205,9 @@ export default function BusinessDetailsPage() {
       const token = localStorage.getItem("businessToken");
 
       if (!token) {
-        router.push("/auth/login");
+        router.push("/login");
         return;
       }
-
-      /*
-       * Temporary direct API call.
-       *
-       * We will move this into:
-       * services/businessProfileService.js
-       *
-       * in the next file.
-       */
 
       const apiUrl =
         process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
@@ -135,6 +228,45 @@ export default function BusinessDetailsPage() {
 
       const data = result.data || {};
 
+      /*
+       * Convert old business-hours formats into the new
+       * Monday-Sunday structure.
+       */
+
+      const loadedHours = createDefaultBusinessHours();
+
+      if (data.businessHours && typeof data.businessHours === "object") {
+        DAYS.forEach((day) => {
+          const savedDay =
+            data.businessHours[day] || data.businessHours[day.toLowerCase()];
+
+          if (savedDay) {
+            loadedHours[day] = {
+              open: savedDay.open || "",
+              close: savedDay.close || "",
+              closed: Boolean(savedDay.closed),
+            };
+          }
+        });
+      } else {
+        /*
+         * Backward compatibility with existing
+         * openingTime / closingTime / workingDays fields.
+         */
+
+        const workingDays = Array.isArray(data.workingDays)
+          ? data.workingDays
+          : [];
+
+        DAYS.forEach((day) => {
+          loadedHours[day] = {
+            open: data.openingTime || "09:00",
+            close: data.closingTime || "18:00",
+            closed: workingDays.length > 0 && !workingDays.includes(day),
+          };
+        });
+      }
+
       setBusiness(data);
 
       setForm({
@@ -142,28 +274,40 @@ export default function BusinessDetailsPage() {
         category: data.category || "",
         subCategory: data.subCategory || "",
         businessType: data.businessType || "Retail Store",
+
         yearEstablished: data.yearEstablished || "",
         email: data.email || "",
         mobile: data.mobile || "",
         alternateMobile: data.alternateMobile || "",
         website: data.website || "",
         description: data.description || "",
-        primaryCategory: data.category || "",
-        additionalCategories: data.additionalCategories || [],
+
+        primaryCategory: data.primaryCategory || data.category || "",
+
+        additionalCategories: Array.isArray(data.additionalCategories)
+          ? data.additionalCategories
+          : [],
+
         addressLine1: data.addressLine1 || "",
         addressLine2: data.addressLine2 || "",
         city: data.city || "",
         state: data.state || "",
         pincode: data.pincode || "",
+
         openingTime: data.openingTime || "",
         closingTime: data.closingTime || "",
-        workingDays: data.workingDays || [],
+
+        workingDays: Array.isArray(data.workingDays) ? data.workingDays : [],
+
+        businessHours: loadedHours,
+
         gstNumber: data.gstNumber || "",
         panNumber: data.panNumber || "",
         registrationNumber: data.registrationNumber || "",
       });
     } catch (error) {
       console.error("Business Details Loading Error:", error);
+
       setMessage(error.message || "Unable to load business details");
     } finally {
       setLoading(false);
@@ -171,7 +315,7 @@ export default function BusinessDetailsPage() {
   };
 
   /* =========================================================
-     INPUT HANDLERS
+     GENERAL INPUT
   ========================================================= */
 
   const handleChange = (event) => {
@@ -183,6 +327,10 @@ export default function BusinessDetailsPage() {
     }));
   };
 
+  /* =========================================================
+     BUSINESS TYPE
+  ========================================================= */
+
   const handleBusinessTypeChange = (type) => {
     setForm((previous) => ({
       ...previous,
@@ -190,17 +338,82 @@ export default function BusinessDetailsPage() {
     }));
   };
 
+  /* =========================================================
+     CATEGORY CHANGE
+  ========================================================= */
+
+  const handleCategoryChange = (event) => {
+    const category = event.target.value;
+
+    setForm((previous) => ({
+      ...previous,
+      category,
+      primaryCategory: category,
+      subCategory: "",
+    }));
+  };
+
+  const handlePrimaryCategoryChange = (event) => {
+    const category = event.target.value;
+
+    setForm((previous) => ({
+      ...previous,
+      primaryCategory: category,
+      category,
+      subCategory: "",
+    }));
+  };
+
+  /* =========================================================
+     ADDITIONAL CATEGORIES
+  ========================================================= */
+
   const toggleAdditionalCategory = (category) => {
     setForm((previous) => {
       const exists = previous.additionalCategories.includes(category);
 
       return {
         ...previous,
+
         additionalCategories: exists
           ? previous.additionalCategories.filter((item) => item !== category)
           : [...previous.additionalCategories, category],
       };
     });
+  };
+
+  /* =========================================================
+     BUSINESS HOURS
+  ========================================================= */
+
+  const handleBusinessHourChange = (day, field, value) => {
+    setForm((previous) => ({
+      ...previous,
+
+      businessHours: {
+        ...previous.businessHours,
+
+        [day]: {
+          ...previous.businessHours[day],
+          [field]: value,
+        },
+      },
+    }));
+  };
+
+  const toggleDayClosed = (day) => {
+    setForm((previous) => ({
+      ...previous,
+
+      businessHours: {
+        ...previous.businessHours,
+
+        [day]: {
+          ...previous.businessHours[day],
+          closed: !previous.businessHours[day].closed,
+        },
+      },
+    }));
   };
 
   /* =========================================================
@@ -215,41 +428,101 @@ export default function BusinessDetailsPage() {
       const token = localStorage.getItem("businessToken");
 
       if (!token) {
-        router.push("/auth/login");
+        router.push("/login");
         return;
       }
+
+      /*
+       * Calculate working days from the new Monday-Sunday
+       * business-hours structure.
+       */
+
+      const workingDays = DAYS.filter(
+        (day) => !form.businessHours[day]?.closed,
+      );
+
+      /*
+       * Keep old opening/closing fields populated for
+       * backward compatibility.
+       */
+
+      const firstOpenDay = DAYS.find((day) => !form.businessHours[day]?.closed);
+
+      const openingTime = firstOpenDay
+        ? form.businessHours[firstOpenDay].open
+        : "";
+
+      const closingTime = firstOpenDay
+        ? form.businessHours[firstOpenDay].close
+        : "";
 
       const apiUrl =
         process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
       const response = await fetch(`${apiUrl}/business-profile`, {
         method: "PUT",
+
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
+
         body: JSON.stringify({
           businessName: form.businessName,
-          category: form.category,
+
+          category: form.category || form.primaryCategory,
+
           subCategory: form.subCategory,
+
           businessType: form.businessType,
+
           yearEstablished: form.yearEstablished,
+
           email: form.email,
+
           mobile: form.mobile,
+
           alternateMobile: form.alternateMobile,
+
           website: form.website,
+
           description: form.description,
+
+          primaryCategory: form.primaryCategory,
+
           additionalCategories: form.additionalCategories,
+
           addressLine1: form.addressLine1,
+
           addressLine2: form.addressLine2,
+
           city: form.city,
+
           state: form.state,
+
           pincode: form.pincode,
-          openingTime: form.openingTime,
-          closingTime: form.closingTime,
-          workingDays: form.workingDays,
+
+          /*
+           * NEW:
+           * Monday-Sunday hours.
+           */
+
+          businessHours: form.businessHours,
+
+          /*
+           * Existing fields kept for compatibility.
+           */
+
+          openingTime,
+
+          closingTime,
+
+          workingDays,
+
           gstNumber: form.gstNumber,
+
           panNumber: form.panNumber,
+
           registrationNumber: form.registrationNumber,
         }),
       });
@@ -265,6 +538,7 @@ export default function BusinessDetailsPage() {
       setMessage("Business details updated successfully.");
     } catch (error) {
       console.error("Business Details Save Error:", error);
+
       setMessage(error.message || "Unable to save changes.");
     } finally {
       setSaving(false);
@@ -283,10 +557,8 @@ export default function BusinessDetailsPage() {
     console.log(`${type} selected:`, file);
 
     /*
-     * Actual upload API will be connected after the basic
-     * business-details update is working.
-     *
-     * Do NOT add random upload endpoints here.
+     * Existing upload API is not changed.
+     * Connect actual upload endpoint later.
      */
   };
 
@@ -306,14 +578,12 @@ export default function BusinessDetailsPage() {
     );
   }
 
-  const handleFormChange = (event) => {
-    const { name, value } = event.target;
+  /* =========================================================
+     CURRENT SUB CATEGORIES
+  ========================================================= */
 
-    setForm((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-  };
+  const currentSubCategories =
+    CATEGORY_DATA[form.category || form.primaryCategory] || [];
 
   /* =========================================================
      RENDER
@@ -342,6 +612,10 @@ export default function BusinessDetailsPage() {
             {saving ? "Saving..." : "Save Changes"}
           </button>
         </section>
+
+        {/* =================================================
+            MESSAGE
+        ================================================= */}
 
         {message && (
           <div
@@ -408,12 +682,14 @@ export default function BusinessDetailsPage() {
         {activeTab === "basic" && (
           <>
             <section className="business-details-grid">
-              {/* LEFT CARD */}
+              {/* LEFT COLUMN */}
 
               <article className="business-card basic-information-card">
                 <div className="business-card-title">
                   <h2>Basic Information</h2>
                 </div>
+
+                {/* BUSINESS NAME + CATEGORY */}
 
                 <div className="business-form-grid">
                   <div className="business-field">
@@ -439,13 +715,13 @@ export default function BusinessDetailsPage() {
                       <select
                         name="category"
                         value={form.category}
-                        onChange={handleFormChange}
+                        onChange={handleCategoryChange}
                       >
                         <option value="">Select category</option>
 
-                        {categoryOptions.map((item) => (
-                          <option key={item._id} value={item._id}>
-                            {item.name || item.categoryName}
+                        {CATEGORIES.map((category) => (
+                          <option key={category} value={category}>
+                            {category}
                           </option>
                         ))}
                       </select>
@@ -455,6 +731,8 @@ export default function BusinessDetailsPage() {
                   </div>
                 </div>
 
+                {/* SUB CATEGORY */}
+
                 <div className="business-field full-width">
                   <label>Sub Category</label>
 
@@ -463,12 +741,17 @@ export default function BusinessDetailsPage() {
                       name="subCategory"
                       value={form.subCategory}
                       onChange={handleChange}
+                      disabled={!form.category}
                     >
-                      <option value="">Select sub category</option>
+                      <option value="">
+                        {form.category
+                          ? "Select sub category"
+                          : "Select category first"}
+                      </option>
 
-                      {SUB_CATEGORIES.map((category) => (
-                        <option key={category} value={category}>
-                          {category}
+                      {currentSubCategories.map((subcategory) => (
+                        <option key={subcategory} value={subcategory}>
+                          {subcategory}
                         </option>
                       ))}
                     </select>
@@ -499,6 +782,8 @@ export default function BusinessDetailsPage() {
                     </button>
                   ))}
                 </div>
+
+                {/* ESTABLISHED YEAR + EMAIL */}
 
                 <div className="business-form-grid">
                   <div className="business-field">
@@ -531,6 +816,8 @@ export default function BusinessDetailsPage() {
                     />
                   </div>
                 </div>
+
+                {/* PHONE */}
 
                 <div className="business-form-grid">
                   <div className="business-field">
@@ -568,6 +855,8 @@ export default function BusinessDetailsPage() {
                   </div>
                 </div>
 
+                {/* WEBSITE */}
+
                 <div className="business-field full-width">
                   <label>Website</label>
 
@@ -584,6 +873,8 @@ export default function BusinessDetailsPage() {
                   </div>
                 </div>
 
+                {/* DESCRIPTION */}
+
                 <div className="business-field full-width">
                   <label>
                     Short Description <span>*</span>
@@ -599,7 +890,8 @@ export default function BusinessDetailsPage() {
                   />
 
                   <div className="description-count">
-                    {form.description.length}/250
+                    {form.description.length}
+                    /250
                   </div>
                 </div>
               </article>
@@ -607,7 +899,7 @@ export default function BusinessDetailsPage() {
               {/* RIGHT COLUMN */}
 
               <div className="business-right-column">
-                {/* LOGO */}
+                {/* LOGO + COVER */}
 
                 <article className="business-card media-card">
                   <div className="business-card-title">
@@ -619,6 +911,8 @@ export default function BusinessDetailsPage() {
                   </div>
 
                   <div className="media-upload-grid">
+                    {/* LOGO */}
+
                     <div className="media-upload-item">
                       <label>
                         Business Logo <span>*</span>
@@ -649,6 +943,8 @@ export default function BusinessDetailsPage() {
 
                       <small>JPG, PNG (Max. 2MB)</small>
                     </div>
+
+                    {/* COVER */}
 
                     <div className="media-upload-item cover-item">
                       <label>
@@ -690,7 +986,7 @@ export default function BusinessDetailsPage() {
                     <div>
                       <h2>Business Verification Status</h2>
 
-                      <p>Your business is verified and visible to customers.</p>
+                      <p>Your business verification status.</p>
                     </div>
 
                     <span className="verified-status">
@@ -703,6 +999,7 @@ export default function BusinessDetailsPage() {
 
                     <strong>
                       <FiCheck />
+
                       {business?.isVerified
                         ? "Verified Business"
                         : "Not Verified"}
@@ -714,6 +1011,7 @@ export default function BusinessDetailsPage() {
 
                     <strong>
                       <FiCheck />
+
                       {business?.isActive ? "Active" : "Inactive"}
                     </strong>
                   </div>
@@ -723,6 +1021,7 @@ export default function BusinessDetailsPage() {
 
                     <strong>
                       <FiCalendar />
+
                       {formatDate(business?.createdAt)}
                     </strong>
                   </div>
@@ -732,6 +1031,7 @@ export default function BusinessDetailsPage() {
 
                     <strong>
                       <FiClock />
+
                       {formatDateTime(business?.updatedAt)}
                     </strong>
                   </div>
@@ -751,6 +1051,8 @@ export default function BusinessDetailsPage() {
               </div>
 
               <div className="business-category-grid">
+                {/* PRIMARY CATEGORY */}
+
                 <div className="business-field">
                   <label>
                     Primary Category <span>*</span>
@@ -760,7 +1062,7 @@ export default function BusinessDetailsPage() {
                     <select
                       name="primaryCategory"
                       value={form.primaryCategory}
-                      onChange={handleChange}
+                      onChange={handlePrimaryCategoryChange}
                     >
                       <option value="">Select primary category</option>
 
@@ -774,6 +1076,8 @@ export default function BusinessDetailsPage() {
                     <FiChevronDown />
                   </div>
                 </div>
+
+                {/* ADDITIONAL CATEGORY */}
 
                 <div className="business-field">
                   <label>Additional Categories</label>
@@ -830,6 +1134,7 @@ export default function BusinessDetailsPage() {
           <section className="business-card tab-card">
             <div className="business-card-title">
               <h2>Business Address</h2>
+
               <p>
                 Manage the address customers will see on your business profile.
               </p>
@@ -908,31 +1213,145 @@ export default function BusinessDetailsPage() {
           <section className="business-card tab-card">
             <div className="business-card-title">
               <h2>Business Hours</h2>
-              <p>Set your regular business operating hours.</p>
+
+              <p>
+                Set your regular business operating hours for every day of the
+                week.
+              </p>
             </div>
 
-            <div className="business-form-grid">
-              <div className="business-field">
-                <label>Opening Time</label>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "12px",
+                marginTop: "20px",
+              }}
+            >
+              {/* HEADER */}
 
-                <input
-                  type="time"
-                  name="openingTime"
-                  value={form.openingTime}
-                  onChange={handleChange}
-                />
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "180px 1fr 1fr 130px",
+                  gap: "16px",
+                  alignItems: "center",
+                  padding: "0 18px 8px",
+                  color: "#64748b",
+                  fontSize: "13px",
+                  fontWeight: 700,
+                }}
+              >
+                <span>DAY</span>
+
+                <span>OPENING TIME</span>
+
+                <span>CLOSING TIME</span>
+
+                <span>STATUS</span>
               </div>
 
-              <div className="business-field">
-                <label>Closing Time</label>
+              {/* DAYS */}
 
-                <input
-                  type="time"
-                  name="closingTime"
-                  value={form.closingTime}
-                  onChange={handleChange}
-                />
-              </div>
+              {DAYS.map((day) => {
+                const dayData = form.businessHours[day] || {
+                  open: "",
+                  close: "",
+                  closed: false,
+                };
+
+                return (
+                  <div
+                    key={day}
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "180px 1fr 1fr 130px",
+                      gap: "16px",
+                      alignItems: "center",
+                      padding: "14px 18px",
+                      border: "1px solid #e2e8f0",
+                      borderRadius: "10px",
+                      background: dayData.closed ? "#fafafa" : "#ffffff",
+                    }}
+                  >
+                    {/* DAY */}
+
+                    <strong
+                      style={{
+                        color: "#102a43",
+                        fontSize: "15px",
+                      }}
+                    >
+                      {day}
+                    </strong>
+
+                    {/* OPEN */}
+
+                    <div className="business-input-icon">
+                      <input
+                        type="time"
+                        value={dayData.open}
+                        disabled={dayData.closed}
+                        onChange={(event) =>
+                          handleBusinessHourChange(
+                            day,
+                            "open",
+                            event.target.value,
+                          )
+                        }
+                      />
+
+                      <FiClock />
+                    </div>
+
+                    {/* CLOSE */}
+
+                    <div className="business-input-icon">
+                      <input
+                        type="time"
+                        value={dayData.close}
+                        disabled={dayData.closed}
+                        onChange={(event) =>
+                          handleBusinessHourChange(
+                            day,
+                            "close",
+                            event.target.value,
+                          )
+                        }
+                      />
+
+                      <FiClock />
+                    </div>
+
+                    {/* CLOSED */}
+
+                    <label
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        cursor: "pointer",
+                        color: dayData.closed ? "#dc2626" : "#087443",
+                        fontWeight: 600,
+                        fontSize: "14px",
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={dayData.closed}
+                        onChange={() => toggleDayClosed(day)}
+                        style={{
+                          width: "17px",
+                          height: "17px",
+                          cursor: "pointer",
+                        }}
+                      />
+
+                      {dayData.closed ? "Closed" : "Open"}
+                    </label>
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}
@@ -945,6 +1364,7 @@ export default function BusinessDetailsPage() {
           <section className="business-card tab-card">
             <div className="business-card-title">
               <h2>Business Documents</h2>
+
               <p>Keep your registration and identification details updated.</p>
             </div>
 
@@ -996,6 +1416,7 @@ export default function BusinessDetailsPage() {
           <section className="business-card tab-card">
             <div className="business-card-title">
               <h2>Additional Information</h2>
+
               <p>Additional information about your business.</p>
             </div>
 
@@ -1005,6 +1426,7 @@ export default function BusinessDetailsPage() {
 
                 <div className="additional-info-row">
                   <FiMail />
+
                   <span>{form.email || "Not Added"}</span>
                 </div>
               </div>
@@ -1014,6 +1436,7 @@ export default function BusinessDetailsPage() {
 
                 <div className="additional-info-row">
                   <FiPhone />
+
                   <span>{form.mobile || "Not Added"}</span>
                 </div>
               </div>
@@ -1023,6 +1446,7 @@ export default function BusinessDetailsPage() {
 
                 <div className="additional-info-row">
                   <FiMapPin />
+
                   <span>
                     {[
                       form.addressLine1,

@@ -1,9 +1,5 @@
 "use client";
 
-// ==========================================
-// Imports
-// ==========================================
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -17,30 +13,26 @@ import {
 
 import "./Footer.css";
 
-// ==========================================
-// Constants
-// ==========================================
-
 const FOOTER_SECTIONS = [
   {
     title: "Discover",
     links: [
-      { label: "Businesses", href: "/businesses" },
-      { label: "Services", href: "/services" },
-      { label: "Products", href: "/products" },
+      { label: "Businesses", href: "/search" },
+      { label: "Services", href: "/search" },
+      { label: "Products", href: "/user/products" },
       { label: "Categories", href: "/categories" },
-      { label: "Cities", href: "/cities" },
+      { label: "Cities", href: "/search" },
     ],
   },
 
   {
     title: "For Businesses",
     links: [
-      { label: "Register Business", href: "/register-business" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Advertise", href: "/advertise" },
-      { label: "Verification", href: "/verification" },
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Register Business", href: "/register/business" },
+      { label: "Pricing", href: "/register/business" },
+      { label: "Advertise", href: "/register/business" },
+      { label: "Verification", href: "/register/business" },
+      { label: "Dashboard", href: "/login" },
     ],
   },
 
@@ -48,9 +40,6 @@ const FOOTER_SECTIONS = [
     title: "Company",
     links: [
       { label: "About Us", href: "/about" },
-      { label: "Careers", href: "/careers" },
-      { label: "Blog", href: "/blog" },
-      { label: "Press", href: "/press" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -58,53 +47,26 @@ const FOOTER_SECTIONS = [
   {
     title: "Support",
     links: [
-      { label: "Help Center", href: "/help-center" },
+      { label: "Help Center", href: "/faqs" },
       { label: "FAQs", href: "/faqs" },
       { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Terms & Conditions", href: "/terms-and-conditions" },
+      { label: "Terms & Conditions", href: "/terms-conditions" },
+      { label: "Refund Policy", href: "/refund-policy" },
     ],
   },
 ];
 
 const SOCIAL_LINKS = [
-  {
-    id: 1,
-    icon: FaFacebookF,
-    href: "#",
-  },
-  {
-    id: 2,
-    icon: FaInstagram,
-    href: "#",
-  },
-  {
-    id: 3,
-    icon: FaTwitter,
-    href: "#",
-  },
-  {
-    id: 4,
-    icon: FaLinkedinIn,
-    href: "#",
-  },
+  { id: 1, icon: FaFacebookF },
+  { id: 2, icon: FaInstagram },
+  { id: 3, icon: FaTwitter },
+  { id: 4, icon: FaLinkedinIn },
 ];
-
-// ==========================================
-// Footer Component
-// ==========================================
 
 export default function Footer() {
   return (
     <footer className="footer">
-      {/* ==========================================
-          Footer Grid - Start
-      ========================================== */}
-
       <div className="footer-grid">
-        {/* ==========================================
-            Logo Section
-        ========================================== */}
-
         <div className="footer-logo">
           <h2>
             <FaMapMarkerAlt />
@@ -121,17 +83,13 @@ export default function Footer() {
               const Icon = social.icon;
 
               return (
-                <Link key={social.id} href={social.href}>
+                <span key={social.id}>
                   <Icon />
-                </Link>
+                </span>
               );
             })}
           </div>
         </div>
-
-        {/* ==========================================
-            Footer Links
-        ========================================== */}
 
         {FOOTER_SECTIONS.map((section) => (
           <div key={section.title}>
@@ -145,28 +103,28 @@ export default function Footer() {
           </div>
         ))}
 
-        {/* ==========================================
-            Download Section
-        ========================================== */}
-
         <div className="download-section">
           <h3>Download Our App</h3>
 
-          <Image
-            src="/images/google-play.png"
-            alt="Google Play"
-            width={140}
-            height={45}
-            className="store-btn"
-          />
+          <Link href="/manifest.webmanifest">
+            <Image
+              src="/images/google-play.png"
+              alt="Google Play"
+              width={140}
+              height={45}
+              className="store-btn"
+            />
+          </Link>
 
-          <Image
-            src="/images/app-store.jpg"
-            alt="App Store"
-            width={140}
-            height={45}
-            className="store-btn"
-          />
+          <Link href="/manifest.webmanifest">
+            <Image
+              src="/images/app-store.jpg"
+              alt="App Store"
+              width={140}
+              height={45}
+              className="store-btn"
+            />
+          </Link>
 
           <Image
             src="/images/qr.png"
@@ -177,10 +135,6 @@ export default function Footer() {
           />
         </div>
       </div>
-
-      {/* ==========================================
-          Footer Bottom
-      ========================================== */}
 
       <hr />
 

@@ -50,24 +50,23 @@ const normalizeService = (service) => {
   };
 };
 
-const buildFilters = async ({ search = "", category = "all", business = "all", status = "all", approval = "all" }) => {
+const buildFilters = async ({
+  search = "",
+  category = "all",
+  business = "all",
+  status = "all",
+  approval = "all",
+}) => {
   const query = {};
 
   if (search.trim()) {
     const regex = new RegExp(search.trim(), "i");
     const [businesses, categories] = await Promise.all([
       Business.find({
-        $or: [
-          { businessName: regex },
-          { email: regex },
-        ],
+        $or: [{ businessName: regex }, { email: regex }],
       }).select("_id"),
       Category.find({
-        $or: [
-          { name: regex },
-          { title: regex },
-          { categoryName: regex },
-        ],
+        $or: [{ name: regex }, { title: regex }, { categoryName: regex }],
       }).select("_id"),
     ]);
 
@@ -114,7 +113,13 @@ exports.getServices = async (req, res) => {
 
     const currentPage = Math.max(Number(page) || 1, 1);
     const pageLimit = Math.min(Math.max(Number(limit) || 10, 1), 100);
-    const query = await buildFilters({ search, category, business, status, approval });
+    const query = await buildFilters({
+      search,
+      category,
+      business,
+      status,
+      approval,
+    });
 
     const [total, rows, stats, categories, businesses] = await Promise.all([
       Service.countDocuments(query),
@@ -149,7 +154,13 @@ exports.getServices = async (req, res) => {
     ]);
 
     const data = rows.map(normalizeService);
-    const [totalServices, activeServices, pendingApproval, rejectedServices, inactiveServices] = stats;
+    const [
+      totalServices,
+      activeServices,
+      pendingApproval,
+      rejectedServices,
+      inactiveServices,
+    ] = stats;
 
     return res.status(200).json({
       success: true,
@@ -183,28 +194,158 @@ exports.getServices = async (req, res) => {
 
 exports.getServiceById = async (req, res) => {
   try {
-    if (!isObjectId(req.params.id)) {
+    const key = String(req.params.id || "").trim();
+
+    if (!key) {
       return res.status(400).json({
         success: false,
-        message: "Invalid service ID",
+        message: "Service identifier is required",
       });
     }
 
-    const service = await populateService(Service.findById(req.params.id));
+    let service = null;
+
+    // =====================================================
+    // 1. MONGODB OBJECT ID
+    // =====================================================
+
+    if (isObjectId(key)) {
+      service = await populateService(Service.findById(key));
+    }
+
+    // =====================================================
+    // 2. EXACT SLUG
+    // =====================================================
 
     if (!service) {
+      service = await populateService(
+        Service.findOne({
+          slug: key,
+        }).sort({ createdAt: -1 }),
+      );
+    }
+
+    // =====================================================
+    // 3. SLUG PREFIX
+    //
+    // car-service
+    // car-service-123456
+    // =====================================================
+
+    if (!service) {
+      const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      service = await populateService(
+        Service.findOne({
+          slug: new RegExp(`^${escapedKey}(?:-|$)`, "i"),
+        }).sort({ createdAt: -1 }),
+      );
+    }
+
+    // =====================================================
+    // 4. CONVERT URL SLUG TO NAME
+    //
+    // car-service
+    // =>
+    // Car Service
+    // =====================================================
+
+    const serviceName = key.replace(/-/g, " ").replace(/\s+/g, " ").trim();
+
+    const escapedName = serviceName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    // =====================================================
+    // 5. SEARCH ALL COMMON SERVICE NAME FIELDS
+    // =====================================================
+
+    if (!service) {
+      service = await populateService(
+        Service.findOne({
+          $or: [
+            {
+              serviceName: new RegExp(`^${escapedName}$`, "i"),
+            },
+            {
+              name: new RegExp(`^${escapedName}$`, "i"),
+            },
+            {
+              title: new RegExp(`^${escapedName}$`, "i"),
+            },
+            {
+              service: new RegExp(`^${escapedName}$`, "i"),
+            },
+          ],
+        }).sort({ createdAt: -1 }),
+      );
+    }
+
+    // =====================================================
+    // 6. CASE-INSENSITIVE PARTIAL NAME SEARCH
+    //
+    // Extra fallback:
+    // Car Service
+    // Car service
+    // car service
+    // =====================================================
+
+    if (!service) {
+      service = await populateService(
+        Service.findOne({
+          $or: [
+            {
+              serviceName: new RegExp(escapedName, "i"),
+            },
+            {
+              name: new RegExp(escapedName, "i"),
+            },
+            {
+              title: new RegExp(escapedName, "i"),
+            },
+            {
+              service: new RegExp(escapedName, "i"),
+            },
+          ],
+        }).sort({ createdAt: -1 }),
+      );
+    }
+
+    // =====================================================
+    // 7. STILL NOT FOUND
+    // =====================================================
+
+    if (!service) {
+      console.log("======================================");
+      console.log("SERVICE NOT FOUND");
+      console.log("Requested key:", key);
+      console.log("Converted name:", serviceName);
+      console.log("======================================");
+
       return res.status(404).json({
         success: false,
         message: "Service not found",
+        requestedService: key,
       });
     }
 
+    // =====================================================
+    // 8. SUCCESS
+    // =====================================================
+
+    const normalized = normalizeService(service);
+
+    console.log("======================================");
+    console.log("SERVICE FOUND");
+    console.log("Requested:", key);
+    console.log("Service:", normalized);
+    console.log("======================================");
+
     return res.status(200).json({
       success: true,
-      data: normalizeService(service),
+      data: normalized,
     });
   } catch (error) {
-    console.error("Admin Service GET Error:", error);
+    console.error("Public Service GET Error:", error);
+
     return res.status(500).json({
       success: false,
       message: error.message || "Failed to load service",
@@ -229,15 +370,21 @@ exports.createService = async (req, res) => {
     } = req.body;
 
     if (!serviceName?.trim()) {
-      return res.status(400).json({ success: false, message: "Service name is required" });
+      return res
+        .status(400)
+        .json({ success: false, message: "Service name is required" });
     }
 
     if (!isObjectId(category)) {
-      return res.status(400).json({ success: false, message: "A valid category is required" });
+      return res
+        .status(400)
+        .json({ success: false, message: "A valid category is required" });
     }
 
     if (!isObjectId(business)) {
-      return res.status(400).json({ success: false, message: "A valid business is required" });
+      return res
+        .status(400)
+        .json({ success: false, message: "A valid business is required" });
     }
 
     const [categoryExists, businessExists] = await Promise.all([
@@ -246,11 +393,15 @@ exports.createService = async (req, res) => {
     ]);
 
     if (!categoryExists) {
-      return res.status(400).json({ success: false, message: "Category not found" });
+      return res
+        .status(400)
+        .json({ success: false, message: "Category not found" });
     }
 
     if (!businessExists) {
-      return res.status(400).json({ success: false, message: "Business not found" });
+      return res
+        .status(400)
+        .json({ success: false, message: "Business not found" });
     }
 
     const cleanName = serviceName.trim();
@@ -270,7 +421,9 @@ exports.createService = async (req, res) => {
       image: String(image || "").trim(),
       images: Array.isArray(images) ? images.filter(Boolean) : [],
       status: toBoolean(status, true),
-      approvalStatus: ["Approved", "Pending", "Rejected"].includes(approvalStatus)
+      approvalStatus: ["Approved", "Pending", "Rejected"].includes(
+        approvalStatus,
+      )
         ? approvalStatus
         : "Pending",
       featured: toBoolean(featured, false),
@@ -313,28 +466,39 @@ exports.updateService = async (req, res) => {
 
     if (update.category !== undefined) {
       if (!isObjectId(update.category)) {
-        return res.status(400).json({ success: false, message: "Invalid category ID" });
+        return res
+          .status(400)
+          .json({ success: false, message: "Invalid category ID" });
       }
       if (!(await Category.exists({ _id: update.category }))) {
-        return res.status(400).json({ success: false, message: "Category not found" });
+        return res
+          .status(400)
+          .json({ success: false, message: "Category not found" });
       }
     }
 
     if (update.business !== undefined) {
       if (!isObjectId(update.business)) {
-        return res.status(400).json({ success: false, message: "Invalid business ID" });
+        return res
+          .status(400)
+          .json({ success: false, message: "Invalid business ID" });
       }
       if (!(await Business.exists({ _id: update.business }))) {
-        return res.status(400).json({ success: false, message: "Business not found" });
+        return res
+          .status(400)
+          .json({ success: false, message: "Business not found" });
       }
     }
 
     if (update.price !== undefined) update.price = Number(update.price || 0);
     if (update.status !== undefined) update.status = toBoolean(update.status);
-    if (update.featured !== undefined) update.featured = toBoolean(update.featured);
+    if (update.featured !== undefined)
+      update.featured = toBoolean(update.featured);
 
     if (update.approvalStatus !== undefined) {
-      if (!["Approved", "Pending", "Rejected"].includes(update.approvalStatus)) {
+      if (
+        !["Approved", "Pending", "Rejected"].includes(update.approvalStatus)
+      ) {
         return res.status(400).json({
           success: false,
           message: "Invalid approval status",
@@ -345,18 +509,16 @@ exports.updateService = async (req, res) => {
     if (update.serviceName !== undefined) {
       update.serviceName = String(update.serviceName).trim();
       if (!update.serviceName) {
-        return res.status(400).json({ success: false, message: "Service name cannot be empty" });
+        return res
+          .status(400)
+          .json({ success: false, message: "Service name cannot be empty" });
       }
     }
 
-    const service = await Service.findByIdAndUpdate(
-      req.params.id,
-      update,
-      {
-        new: true,
-        runValidators: true,
-      },
-    );
+    const service = await Service.findByIdAndUpdate(req.params.id, update, {
+      new: true,
+      runValidators: true,
+    });
 
     if (!service) {
       return res.status(404).json({

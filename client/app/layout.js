@@ -1,23 +1,26 @@
 import "./globals.css";
 
-import Navbar from "@/components/layout/Navbar/Navbar";
-import Footer from "@/components/layout/Footer/Footer";
-
+import LayoutShell from "@/components/layout/LayoutShell";
 import { SearchProvider } from "@/context/SearchContext";
+import { CartProvider } from "@/context/CartContext";
 import PWARegister from "./PWARegister";
 
 export const metadata = {
   title: "BizConnect",
-  description: "BizConnect India",
+  description: "India's Local Business Directory",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body cz-shortcut-listen="true">
+      <body>
         <PWARegister />
 
-        <SearchProvider>{children}</SearchProvider>
+        <SearchProvider>
+          <CartProvider>
+            <LayoutShell>{children}</LayoutShell>
+          </CartProvider>
+        </SearchProvider>
       </body>
     </html>
   );
