@@ -1,6 +1,38 @@
 const Business = require("../models/Business");
 const slugify = require("slugify");
 
+// Never return authentication credentials or private business identifiers from public APIs.
+const PRIVATE_BUSINESS_FIELDS = [
+  "password",
+  "email",
+  "ownerName",
+  "gstNumber",
+  "panNumber",
+  "registrationNumber",
+  "alternateMobile",
+  "mobileOtp",
+  "mobileOtpExpiry",
+  "isMobileVerified",
+  "role",
+];
+
+const toPublicBusiness = (business) => {
+  if (!business) return business;
+  const safeBusiness =
+    typeof business.toObject === "function"
+      ? business.toObject()
+      : { ...business };
+
+  PRIVATE_BUSINESS_FIELDS.forEach((field) => {
+    delete safeBusiness[field];
+  });
+
+  return safeBusiness;
+};
+
+const toPublicBusinesses = (businesses = []) =>
+  businesses.map(toPublicBusiness);
+
 // Create Business
 exports.createBusiness = async (req, res) => {
   try {
@@ -15,7 +47,7 @@ exports.createBusiness = async (req, res) => {
     res.status(201).json({
       success: true,
       message: "Business Created Successfully",
-      data: business,
+      data: toPublicBusiness(business),
     });
   } catch (error) {
     res.status(500).json({
@@ -157,7 +189,7 @@ exports.getBusinesses = async (req, res) => {
 
       count: total,
 
-      data: businesses,
+      data: toPublicBusinesses(businesses),
 
       pagination: {
         page: currentPage,
@@ -198,7 +230,7 @@ exports.getBusinessById = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      data: business,
+      data: toPublicBusiness(business),
     });
   } catch (error) {
     res.status(500).json({
@@ -224,7 +256,7 @@ exports.getBusinessBySlug = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      data: business,
+      data: toPublicBusiness(business),
     });
   } catch (error) {
     res.status(500).json({
@@ -250,7 +282,7 @@ exports.searchBusinesses = async (req, res) => {
     res.status(200).json({
       success: true,
       count: businesses.length,
-      data: businesses,
+      data: toPublicBusinesses(businesses),
     });
   } catch (error) {
     res.status(500).json({
@@ -280,7 +312,7 @@ exports.getBusinessesByCategory = async (req, res) => {
     res.status(200).json({
       success: true,
       count: businesses.length,
-      data: businesses,
+      data: toPublicBusinesses(businesses),
     });
   } catch (error) {
     res.status(500).json({
@@ -304,7 +336,7 @@ exports.getBusinessesByCity = async (req, res) => {
     res.status(200).json({
       success: true,
       count: businesses.length,
-      data: businesses,
+      data: toPublicBusinesses(businesses),
     });
   } catch (error) {
     res.status(500).json({
@@ -332,7 +364,7 @@ exports.updateBusiness = async (req, res) => {
     res.status(200).json({
       success: true,
       message: "Business updated successfully",
-      data: business,
+      data: toPublicBusiness(business),
     });
   } catch (error) {
     res.status(500).json({
@@ -379,7 +411,7 @@ exports.getFeaturedBusinesses = async (req, res) => {
     res.status(200).json({
       success: true,
       count: businesses.length,
-      data: businesses,
+      data: toPublicBusinesses(businesses),
     });
   } catch (error) {
     res.status(500).json({
@@ -402,7 +434,7 @@ exports.getRecentlyUpdatedBusinesses = async (req, res) => {
     res.status(200).json({
       success: true,
       count: businesses.length,
-      data: businesses,
+      data: toPublicBusinesses(businesses),
     });
   } catch (error) {
     res.status(500).json({
@@ -473,7 +505,7 @@ exports.updateBusinessProfile = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Business profile updated successfully",
-      business,
+      business: toPublicBusiness(business),
     });
   } catch (error) {
     console.error("Update Business Profile Error:", error);
