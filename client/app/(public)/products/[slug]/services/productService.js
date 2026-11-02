@@ -1,5 +1,6 @@
-import { getAllProducts, getProductBySlug } from "@/services/productService";
-const API_URL = "http://localhost:5000/api/products";
+import { apiUrl } from "@/services/apiConfig";
+
+const API_URL = apiUrl("/products");
 
 export async function getAllProducts() {
   const response = await fetch(API_URL, {

@@ -3,6 +3,7 @@ import "./SearchResultsClient.css";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
+import { API_ORIGIN } from "@/services/apiConfig";
 
 import {
   FiBriefcase,
@@ -44,7 +45,7 @@ function getImage(item) {
     return image;
   }
 
-  return `http://localhost:5000/${String(image).replace(/^\/+/, "")}`;
+  return `${API_ORIGIN}/${String(image).replace(/^\/+/, "")}`;
 }
 
 function getBusinessName(item) {

@@ -1,6 +1,8 @@
 "use client";
 
-const BACKEND_URL = "http://localhost:5000";
+import { API_ORIGIN } from "@/services/apiConfig";
+
+const BACKEND_ORIGIN = API_ORIGIN;
 
 function normalizeProductImage(value, generatedName = "") {
   if (!value || typeof value !== "string") {

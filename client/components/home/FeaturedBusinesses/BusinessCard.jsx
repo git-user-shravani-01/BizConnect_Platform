@@ -3,6 +3,7 @@
 import "./BusinessCard.css";
 
 import Link from "next/link";
+import { API_ORIGIN } from "@/services/apiConfig";
 
 import { FaStar, FaHeart, FaMapMarkerAlt, FaCheckCircle } from "react-icons/fa";
 
@@ -43,21 +44,21 @@ const getImage = (business) => {
   /* Backend uploads */
 
   if (image.startsWith("/uploads/")) {
-    return `http://localhost:5000${image}`;
+    return `${API_ORIGIN}${image}`;
   }
 
   if (image.startsWith("uploads/")) {
-    return `http://localhost:5000/${image}`;
+    return `${API_ORIGIN}/${image}`;
   }
 
   /* Backend updates */
 
   if (image.startsWith("/updates/")) {
-    return `http://localhost:5000${image}`;
+    return `${API_ORIGIN}${image}`;
   }
 
   if (image.startsWith("updates/")) {
-    return `http://localhost:5000/${image}`;
+    return `${API_ORIGIN}/${image}`;
   }
 
   /* Server relative image */
@@ -71,7 +72,7 @@ const getImage = (business) => {
    * try backend uploads path.
    */
 
-  return `http://localhost:5000/uploads/${image}`;
+  return `${API_ORIGIN}/uploads/${image}`;
 };
 
 /* =========================================================

@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:5000";
+import { apiUrl } from "@/services/apiConfig";
 
 const getToken = () => {
   return (
@@ -13,7 +13,7 @@ const getToken = () => {
 export const getAuditLogs = async () => {
   const token = getToken();
 
-  const response = await fetch(`${API_BASE_URL}/api/admin/settings`, {
+  const response = await fetch(apiUrl("/admin/settings"), {
     method: "GET",
     headers: {
       "Content-Type": "application/json",

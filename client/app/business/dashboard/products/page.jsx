@@ -22,12 +22,26 @@ import {
 } from "lucide-react";
 
 import DashboardLayout from "@/components/BusinessDashboard/Layout/DashboardLayout";
-import { getBusinessProducts } from "@/services/businessProductService";
+import {
+  getBusinessProducts,
+  createBusinessProduct,
+  updateBusinessProduct,
+  deleteBusinessProduct,
+} from "@/services/businessProductService";
+import { getCategories } from "@/services/categoryService";
+import { API_ORIGIN } from "@/services/apiConfig";
 
 import "./ProductsPage.css";
 
 export default function BusinessProductsPage() {
   const [products, setProducts] = useState([]);
+  const [categoryOptions, setCategoryOptions] = useState([]);
+  const [showProductModal, setShowProductModal] = useState(false);
+  const [productModalMode, setProductModalMode] = useState("create");
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [savingProduct, setSavingProduct] = useState(false);
+  const emptyProductForm = { productName: "", category: "", description: "", brand: "", sku: "", price: "", originalPrice: "", stock: 0, availability: "In Stock", status: true };
+  const [productForm, setProductForm] = useState(emptyProductForm);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -76,6 +90,10 @@ export default function BusinessProductsPage() {
 
   useEffect(() => {
     loadProducts();
+    getCategories().then((result) => {
+      const rows = Array.isArray(result?.data) ? result.data : Array.isArray(result) ? result : [];
+      setCategoryOptions(rows);
+    }).catch((err) => console.warn("Category list unavailable:", err.message));
   }, []);
 
   const getCategoryName = (product) => {
@@ -93,7 +111,14 @@ export default function BusinessProductsPage() {
     );
   };
 
-  const getProductImage = (value) => {
+  const getProductImage = (product) => {
+    const value =
+      (Array.isArray(product?.images) ? product.images[0] : null) ||
+      product?.image ||
+      product?.imageUrl ||
+      product?.thumbnail ||
+      "";
+
     if (!value) return "/images/products/car-tyre.jpg";
 
     const imagePath = String(value).trim();
@@ -110,11 +135,11 @@ export default function BusinessProductsPage() {
 
     // Server upload paths
     if (imagePath.startsWith("/uploads/")) {
-      return `http://localhost:5000${imagePath}`;
+      return `${API_ORIGIN}${imagePath}`;
     }
 
     if (imagePath.startsWith("/updates/")) {
-      return `http://localhost:5000${imagePath}`;
+      return `${API_ORIGIN}${imagePath}`;
     }
 
     return `/images/products/${imagePath.replace(/^\/+/, "")}`;
@@ -320,8 +345,75 @@ export default function BusinessProductsPage() {
     URL.revokeObjectURL(url);
   };
 
-  const handleAddProduct = () => {
-    window.location.href = "/business/dashboard/products/new";
+  const openProductModal = (product = null, mode = "create") => {
+    setSelectedProduct(product);
+    setProductModalMode(mode);
+    setProductForm(product ? {
+      productName: product.productName || "",
+      category: product.category?._id || product.category || "",
+      description: product.description || "",
+      brand: product.brand || "",
+      sku: product.sku || "",
+      price: product.price ?? "",
+      originalPrice: product.originalPrice ?? "",
+      stock: product.stock ?? 0,
+      availability: product.availability || "In Stock",
+      status: product.status !== false,
+    } : emptyProductForm);
+    setShowProductModal(true);
+  };
+
+  const handleAddProduct = () => openProductModal();
+
+  const handleProductSubmit = async (event) => {
+    event.preventDefault();
+    if (productModalMode === "view") return;
+    if (!productForm.productName.trim() || !productForm.category || productForm.price === "") {
+      alert("Product name, category and price are required.");
+      return;
+    }
+    const payload = {
+      ...productForm,
+      productName: productForm.productName.trim(),
+      price: Number(productForm.price),
+      originalPrice: Number(productForm.originalPrice || 0),
+      stock: Number(productForm.stock || 0),
+      status: Boolean(productForm.status),
+    };
+    try {
+      setSavingProduct(true);
+      if (productModalMode === "edit" && selectedProduct?._id) {
+        await updateBusinessProduct(selectedProduct._id, payload);
+      } else {
+        await createBusinessProduct(payload);
+      }
+      setShowProductModal(false);
+      setSelectedProduct(null);
+      await loadProducts();
+    } catch (err) {
+      alert(err.message || "Unable to save product");
+    } finally {
+      setSavingProduct(false);
+    }
+  };
+
+  const handleDeleteProduct = async (product) => {
+    if (!window.confirm(`Delete "${getProductName(product)}"? This cannot be undone.`)) return;
+    try {
+      await deleteBusinessProduct(product._id);
+      await loadProducts();
+    } catch (err) {
+      alert(err.message || "Unable to delete product");
+    }
+  };
+
+  const handleToggleProduct = async (product) => {
+    try {
+      await updateBusinessProduct(product._id, { status: product.status === false });
+      await loadProducts();
+    } catch (err) {
+      alert(err.message || "Unable to update product status");
+    }
   };
 
   const handleManageCategories = () => {
@@ -655,9 +747,7 @@ export default function BusinessProductsPage() {
                                   type="button"
                                   title="View Product"
                                   className="action-btn"
-                                  onClick={() =>
-                                    console.log("View product:", product)
-                                  }
+                                  onClick={() => openProductModal(product, "view")}
                                 >
                                   <Eye size={18} />
                                 </button>
@@ -666,9 +756,7 @@ export default function BusinessProductsPage() {
                                   type="button"
                                   title="Edit Product"
                                   className="action-btn"
-                                  onClick={() =>
-                                    console.log("Edit product:", product)
-                                  }
+                                  onClick={() => openProductModal(product, "edit")}
                                 >
                                   <Pencil size={18} />
                                 </button>
@@ -677,9 +765,7 @@ export default function BusinessProductsPage() {
                                   type="button"
                                   title="Duplicate Product"
                                   className="action-btn"
-                                  onClick={() =>
-                                    console.log("Duplicate product:", product)
-                                  }
+                                  onClick={() => openProductModal({ ...product, _id: undefined, productName: `${getProductName(product)} Copy` }, "create")}
                                 >
                                   <Copy size={18} />
                                 </button>
@@ -688,9 +774,7 @@ export default function BusinessProductsPage() {
                                   type="button"
                                   title="Delete Product"
                                   className="action-btn delete-action"
-                                  onClick={() =>
-                                    console.log("Delete product:", product)
-                                  }
+                                  onClick={() => handleDeleteProduct(product)}
                                 >
                                   <Trash2 size={18} />
                                 </button>
@@ -780,6 +864,42 @@ export default function BusinessProductsPage() {
           )}
         </div>
       </div>
+
+      {showProductModal && (
+        <div className="product-modal-overlay" onClick={() => setShowProductModal(false)}>
+          <div className="product-modal" onClick={(event) => event.stopPropagation()}>
+            <div className="product-modal-header">
+              <div>
+                <h2>{productModalMode === "view" ? "View Product" : productModalMode === "edit" ? "Edit Product" : "Add New Product"}</h2>
+                <p>{productModalMode === "view" ? "Product details" : "Manage your product information"}</p>
+              </div>
+              <button type="button" onClick={() => setShowProductModal(false)} aria-label="Close">×</button>
+            </div>
+            <form className="product-form" onSubmit={handleProductSubmit}>
+              <div className="product-form-group"><label>Product Name *</label><input required value={productForm.productName} readOnly={productModalMode === "view"} onChange={(e) => setProductForm((v) => ({ ...v, productName: e.target.value }))} /></div>
+              <div className="product-form-group"><label>Category *</label><select required disabled={productModalMode === "view"} value={productForm.category} onChange={(e) => setProductForm((v) => ({ ...v, category: e.target.value }))}><option value="">Select category</option>{categoryOptions.map((c) => <option key={c._id} value={c._id}>{c.name || c.categoryName || c.title}</option>)}</select></div>
+              <div className="product-form-row">
+                <div className="product-form-group"><label>Price (₹) *</label><input type="number" min="0" required readOnly={productModalMode === "view"} value={productForm.price} onChange={(e) => setProductForm((v) => ({ ...v, price: e.target.value }))} /></div>
+                <div className="product-form-group"><label>Original Price (₹)</label><input type="number" min="0" readOnly={productModalMode === "view"} value={productForm.originalPrice} onChange={(e) => setProductForm((v) => ({ ...v, originalPrice: e.target.value }))} /></div>
+              </div>
+              <div className="product-form-row">
+                <div className="product-form-group"><label>Brand</label><input readOnly={productModalMode === "view"} value={productForm.brand} onChange={(e) => setProductForm((v) => ({ ...v, brand: e.target.value }))} /></div>
+                <div className="product-form-group"><label>SKU</label><input readOnly={productModalMode === "view"} value={productForm.sku} onChange={(e) => setProductForm((v) => ({ ...v, sku: e.target.value }))} /></div>
+              </div>
+              <div className="product-form-row">
+                <div className="product-form-group"><label>Stock</label><input type="number" min="0" readOnly={productModalMode === "view"} value={productForm.stock} onChange={(e) => setProductForm((v) => ({ ...v, stock: e.target.value }))} /></div>
+                <div className="product-form-group"><label>Availability</label><select disabled={productModalMode === "view"} value={productForm.availability} onChange={(e) => setProductForm((v) => ({ ...v, availability: e.target.value }))}><option>In Stock</option><option>Limited Stock</option><option>Out of Stock</option></select></div>
+              </div>
+              <div className="product-form-group"><label>Description</label><textarea rows={4} readOnly={productModalMode === "view"} value={productForm.description} onChange={(e) => setProductForm((v) => ({ ...v, description: e.target.value }))} /></div>
+              <div className="product-form-status"><label>Active</label><input type="checkbox" disabled={productModalMode === "view"} checked={Boolean(productForm.status)} onChange={(e) => setProductForm((v) => ({ ...v, status: e.target.checked }))} /></div>
+              <div className="product-modal-actions">
+                <button type="button" className="product-cancel-btn" onClick={() => setShowProductModal(false)}>Close</button>
+                {productModalMode !== "view" && <button type="submit" className="product-primary-btn" disabled={savingProduct}>{savingProduct ? "Saving..." : productModalMode === "edit" ? "Save Changes" : "Create Product"}</button>}
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </DashboardLayout>
   );
 }

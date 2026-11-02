@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FiShoppingCart, FiDownload, FiUser } from "react-icons/fi";
+import { FiShoppingCart, FiDownload, FiUser, FiMenu, FiX } from "react-icons/fi";
 
 import "./Navbar.css";
 
 export default function Navbar() {
   const [user, setUser] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const totalItems = 0;
 
@@ -137,8 +138,21 @@ export default function Navbar() {
         </div>
       </Link>
 
+      {/* MOBILE MENU BUTTON */}
+      <button
+        type="button"
+        className="mobile-menu-toggle"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? <FiX /> : <FiMenu />}
+      </button>
+
       {/* NAV LINKS */}
-      <ul className="nav-links">
+      <ul className={`nav-links ${menuOpen ? "nav-links-open" : ""}`} onClick={(event) => {
+        if (event.target.closest("a")) setMenuOpen(false);
+      }}>
         <li>
           <Link href="/">Home</Link>
         </li>
@@ -173,7 +187,7 @@ export default function Navbar() {
       </ul>
 
       {/* RIGHT SIDE */}
-      <div className="nav-buttons">
+      <div className={`nav-buttons ${menuOpen ? "nav-buttons-open" : ""}`} onClick={(event) => { if (event.target.closest("a, button")) setMenuOpen(false); }}>
         {/* DOWNLOAD */}
         <button
           type="button"

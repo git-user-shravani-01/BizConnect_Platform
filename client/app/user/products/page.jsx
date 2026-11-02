@@ -14,8 +14,9 @@ import {
 } from "react-icons/fi";
 
 import "./ProductsPage.css";
+import { apiUrl } from "@/services/apiConfig";
 
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = apiUrl("/products");
 
 export default function UserProductsPage() {
   const [products, setProducts] = useState([]);

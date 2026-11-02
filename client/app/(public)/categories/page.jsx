@@ -15,6 +15,7 @@ import {
 } from "react-icons/fa";
 
 import api from "@/services/api";
+import { API_ORIGIN } from "@/services/apiConfig";
 
 import "./category-detail.css";
 
@@ -34,11 +35,11 @@ const imageUrl = (value, fallback) => {
   }
 
   if (image.startsWith("/uploads/")) {
-    return `http://localhost:5000${image}`;
+    return `${API_ORIGIN}${image}`;
   }
 
   if (image.startsWith("uploads/")) {
-    return `http://localhost:5000/${image}`;
+    return `${API_ORIGIN}/${image}`;
   }
 
   if (image.startsWith("/")) {

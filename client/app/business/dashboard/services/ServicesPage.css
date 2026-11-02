@@ -913,3 +913,6 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Added by the services dashboard patch */
+.service-image-placeholder { display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:#64748b; }

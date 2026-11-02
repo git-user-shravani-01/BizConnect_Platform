@@ -20,10 +20,11 @@ const getToken = () => {
 // GET CATEGORIES
 // ==========================================
 
-export const getCategories = async () => {
+export const getCategories = async (params = {}) => {
   const token = getToken();
+  const query = new URLSearchParams({ limit: "100", ...params }).toString();
 
-  const response = await fetch(`${API_URL}/categories`, {
+  const response = await fetch(`${API_URL}/categories?${query}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",

@@ -84,6 +84,12 @@ export default function SearchSection() {
 
   const [loadingData, setLoadingData] = useState(true);
 
+  // Restore a search term when the user returns from the results page.
+  useEffect(() => {
+    const initialSearch = new URLSearchParams(window.location.search).get("search");
+    if (initialSearch) setSearchText(initialSearch);
+  }, []);
+
   /*
    * Load REAL backend data once.
    *

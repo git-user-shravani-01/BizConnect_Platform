@@ -81,9 +81,22 @@ const app = express();
 // CORS
 // ==========================================
 
+const configuredCorsOrigins = [
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+  ...(process.env.FRONTEND_URL || "").split(","),
+  ...(process.env.CLIENT_URL || "").split(","),
+  ...(process.env.CORS_ORIGINS || "").split(","),
+].map((value) => value.trim()).filter(Boolean);
+
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: (origin, callback) => {
+      if (!origin || configuredCorsOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Origin not allowed by CORS: ${origin}`));
+    },
     credentials: true,
   }),
 );
@@ -103,13 +116,13 @@ app.use(cookieParser());
 // Actual folder:
 //
 // server/
-// └── uploads/
-//     └── products/
-//         ├── chicken-biryani.jpg
-//         ├── car-perfume.jpg
-//         ├── interior-cleaner.jpg
-//         ├── wheel-brush.jpg
-//         └── glass-cleaner.jpg
+// â””â”€â”€ uploads/
+//     â””â”€â”€ products/
+//         â”œâ”€â”€ chicken-biryani.jpg
+//         â”œâ”€â”€ car-perfume.jpg
+//         â”œâ”€â”€ interior-cleaner.jpg
+//         â”œâ”€â”€ wheel-brush.jpg
+//         â””â”€â”€ glass-cleaner.jpg
 //
 // Primary URL:
 // http://localhost:5000/uploads/products/chicken-biryani.jpg
@@ -220,7 +233,7 @@ app.use("/api/admin/support", adminSupportRoutes);
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "🚀 BizConnect API Running Successfully",
+    message: "ðŸš€ BizConnect API Running Successfully",
   });
 });
 
@@ -274,10 +287,10 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log("");
   console.log("==========================================");
-  console.log("🚀 BizConnect Server Started");
-  console.log(`📡 API: http://localhost:${PORT}`);
-  console.log(`📁 Uploads: http://localhost:${PORT}/uploads`);
-  console.log(`📁 Legacy uploads: http://localhost:${PORT}/updates`);
+  console.log("ðŸš€ BizConnect Server Started");
+  console.log(`ðŸ“¡ API: http://localhost:${PORT}`);
+  console.log(`ðŸ“ Uploads: http://localhost:${PORT}/uploads`);
+  console.log(`ðŸ“ Legacy uploads: http://localhost:${PORT}/updates`);
   console.log("==========================================");
   console.log("");
 });

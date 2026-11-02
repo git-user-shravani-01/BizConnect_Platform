@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { apiUrl } from "@/services/apiConfig";
 
 export default function ServicesPage() {
   const [services, setServices] = useState([]);
@@ -13,7 +14,7 @@ export default function ServicesPage() {
       try {
         setLoading(true);
 
-        const response = await fetch("http://localhost:5000/api/services");
+        const response = await fetch(apiUrl("/services"));
 
         const result = await response.json();
 

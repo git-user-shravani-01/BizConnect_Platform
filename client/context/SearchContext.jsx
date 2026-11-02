@@ -2,22 +2,33 @@
 
 import { createContext, useContext, useMemo, useState, useEffect } from "react";
 
-import { useSearchParams } from "next/navigation";
 
 import api from "@/services/api";
 
 const SearchContext = createContext(null);
 
 export function SearchProvider({ children }) {
-  const searchParams = useSearchParams();
 
-  const initialSearch = searchParams.get("q") || "";
 
   const [businesses, setBusinesses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [searchTerm, setSearchTerm] = useState(initialSearch);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  useEffect(() => {
+    const syncSearchFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      setSearchTerm(params.get("q") || "");
+    };
+
+    syncSearchFromUrl();
+    window.addEventListener("popstate", syncSearchFromUrl);
+
+    return () => {
+      window.removeEventListener("popstate", syncSearchFromUrl);
+    };
+  }, []);
 
   const [selectedCategory, setSelectedCategory] = useState("");
 
@@ -40,10 +51,6 @@ export function SearchProvider({ children }) {
   const [currentPage, setCurrentPage] = useState(1);
 
   const businessesPerPage = 6;
-
-  useEffect(() => {
-    setSearchTerm(searchParams.get("q") || "");
-  }, [searchParams]);
 
   const fetchBusinesses = async () => {
     try {

@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   FiLock,
@@ -12,7 +12,7 @@ import {
 import { resetPassword } from "@/services/authService";
 import "./page.css";
 
-export default function ResetPasswordPage() {
+function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -222,9 +222,16 @@ export default function ResetPasswordPage() {
           className="back-login-btn"
           onClick={() => router.push("/login")}
         >
-          ← Back to Login
+          â† Back to Login
         </button>
       </div>
     </main>
+  );
+}
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={<main className="reset-password-page">Loading...</main>}>
+      <ResetPasswordForm />
+    </Suspense>
   );
 }

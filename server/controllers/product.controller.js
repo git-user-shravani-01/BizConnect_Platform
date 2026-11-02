@@ -424,9 +424,13 @@ exports.updateProduct = async (req, res) => {
       });
     }
 
-    const updateData = {
-      ...req.body,
-    };
+    const updateData = { ...req.body };
+    // A business may edit its own product fields, never ownership or database identifiers.
+    delete updateData.business;
+    delete updateData._id;
+    delete updateData.slug;
+    delete updateData.createdAt;
+    delete updateData.updatedAt;
 
     if (req.body.price !== undefined) {
       updateData.price = Number(req.body.price);

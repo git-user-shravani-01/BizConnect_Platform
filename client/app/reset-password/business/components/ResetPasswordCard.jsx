@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { apiUrl } from "@/services/apiConfig";
 import { FiLock, FiEye, FiEyeOff } from "react-icons/fi";
 
 function ResetPasswordForm({ role }) {
@@ -25,7 +26,7 @@ function ResetPasswordForm({ role }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/reset-password",
+        apiUrl("/auth/reset-password"),
         {
           method: "POST",
           headers: {

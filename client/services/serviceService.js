@@ -4,7 +4,11 @@ const API_BASE_URL =
 const getToken = () => {
   if (typeof window === "undefined") return null;
 
-  return localStorage.getItem("businessToken");
+  return (
+    localStorage.getItem("businessToken") ||
+    localStorage.getItem("token") ||
+    localStorage.getItem("accessToken")
+  );
 };
 
 const request = async (endpoint, options = {}) => {
@@ -43,7 +47,7 @@ export const getBusinessServices = async ({
     limit: String(limit),
   });
 
-  return request(`/services?${params.toString()}`);
+  return request(`/services/business?${params.toString()}`);
 };
 
 export const getCategories = async () => {

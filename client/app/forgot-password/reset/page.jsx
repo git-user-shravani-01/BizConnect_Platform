@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -16,7 +16,7 @@ import { resetPassword } from "@/services/authService";
 
 import "./page.css";
 
-export default function ResetPasswordPage() {
+function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -268,7 +268,7 @@ export default function ResetPasswordPage() {
         </form>
 
         <div className="back-login">
-          <Link href="/login">← Back to Login</Link>
+          <Link href="/login">â† Back to Login</Link>
         </div>
 
         <div className="security-note">
@@ -290,5 +290,18 @@ function PasswordRule({ valid, text }) {
       {valid ? <FiCheckCircle /> : <FiXCircle />}
       <span>{text}</span>
     </div>
+  );
+}
+export default function ResetPasswordPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="reset-page">
+          <div className="reset-card">Loading...</div>
+        </main>
+      }
+    >
+      <ResetPasswordForm />
+    </Suspense>
   );
 }

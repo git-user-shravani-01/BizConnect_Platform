@@ -1,5 +1,7 @@
-const API_URL = "http://localhost:5000/api/auth";
-const BUSINESS_API_URL = "http://localhost:5000/api/business-auth";
+import { apiUrl } from "@/services/apiConfig";
+
+const API_URL = apiUrl("/auth");
+const BUSINESS_API_URL = apiUrl("/business-auth");
 
 // ======================================
 // User Registration
@@ -48,7 +50,7 @@ export const registerBusiness = async (formData) => {
     });
 
     const response = await fetch(
-      "http://localhost:5000/api/business-auth/register",
+      `${BUSINESS_API_URL}/register`,
       {
         method: "POST",
         body: data,

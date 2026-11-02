@@ -5,6 +5,7 @@ const router = express.Router();
 const {
   createService,
   getServices,
+  getBusinessServices,
   getServiceById,
   updateService,
   deleteService,
@@ -16,8 +17,10 @@ const authMiddleware = require("../middleware/auth.middleware");
 // PUBLIC SERVICE ROUTES
 // ==========================================
 
-// Get all services
-// Public because homepage/service detail pages need this.
+// Business-only list: must be declared before /:id.
+router.get("/business", authMiddleware, getBusinessServices);
+
+// Public service listing.
 router.get("/", getServices);
 
 // Get one service by MongoDB ID OR slug OR service name

@@ -192,6 +192,52 @@ exports.getServices = async (req, res) => {
   }
 };
 
+exports.getBusinessServices = async (req, res) => {
+  try {
+    const businessId = req.user?.id;
+    if (!businessId || !isObjectId(businessId)) {
+      return res.status(401).json({ success: false, message: "Business authentication required" });
+    }
+
+    const { search = "", category = "all", status = "all", page = 1, limit = 7 } = req.query;
+    const currentPage = Math.max(Number(page) || 1, 1);
+    const pageLimit = Math.min(Math.max(Number(limit) || 7, 1), 100);
+    const query = { business: businessId };
+
+    if (String(search).trim()) {
+      const safeSearch = String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      query.serviceName = { $regex: safeSearch, $options: "i" };
+    }
+    if (category && category !== "all") query.category = category;
+    if (status === "active") query.status = true;
+    if (status === "inactive") query.status = false;
+
+    const [services, total, totalServices, activeServices, inactiveServices] = await Promise.all([
+      populateService(Service.find(query).sort({ createdAt: -1 }).skip((currentPage - 1) * pageLimit).limit(pageLimit)),
+      Service.countDocuments(query),
+      Service.countDocuments({ business: businessId }),
+      Service.countDocuments({ business: businessId, status: true }),
+      Service.countDocuments({ business: businessId, status: false }),
+    ]);
+
+    const totalViews = await Service.aggregate([
+      { $match: { business: new mongoose.Types.ObjectId(businessId) } },
+      { $group: { _id: null, totalViews: { $sum: "$views" } } },
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      data: services.map(normalizeService),
+      count: total,
+      pagination: { total, page: currentPage, limit: pageLimit, totalPages: Math.max(1, Math.ceil(total / pageLimit)) },
+      stats: { totalServices, activeServices, inactiveServices, totalViews: totalViews[0]?.totalViews || 0 },
+    });
+  } catch (error) {
+    console.error("Get Business Services Error:", error);
+    return res.status(500).json({ success: false, message: "Unable to fetch business services" });
+  }
+};
+
 exports.getServiceById = async (req, res) => {
   try {
     const key = String(req.params.id || "").trim();
@@ -355,97 +401,63 @@ exports.getServiceById = async (req, res) => {
 
 exports.createService = async (req, res) => {
   try {
+    const businessId = req.user?.id;
     const {
       serviceName,
       category,
-      business,
       price,
       priceUnit,
       description,
       image,
       images,
       status,
-      approvalStatus,
-      featured,
     } = req.body;
-
-    if (!serviceName?.trim()) {
+    if (!businessId || !isObjectId(businessId))
+      return res
+        .status(401)
+        .json({ success: false, message: "Business authentication required" });
+    if (!serviceName?.trim())
       return res
         .status(400)
         .json({ success: false, message: "Service name is required" });
-    }
-
-    if (!isObjectId(category)) {
+    if (!isObjectId(category) || !(await Category.exists({ _id: category })))
       return res
         .status(400)
         .json({ success: false, message: "A valid category is required" });
-    }
-
-    if (!isObjectId(business)) {
+    if (!(await Business.exists({ _id: businessId })))
       return res
-        .status(400)
-        .json({ success: false, message: "A valid business is required" });
-    }
-
-    const [categoryExists, businessExists] = await Promise.all([
-      Category.exists({ _id: category }),
-      Business.exists({ _id: business }),
-    ]);
-
-    if (!categoryExists) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Category not found" });
-    }
-
-    if (!businessExists) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Business not found" });
-    }
-
+        .status(404)
+        .json({ success: false, message: "Business account not found" });
     const cleanName = serviceName.trim();
-    const baseSlug = makeSlug(cleanName) || "service";
-    const slug = `${baseSlug}-${Date.now()}`;
-    const serviceCode = await makeServiceCode();
-
+    const slug = `${makeSlug(cleanName) || "service"}-${Date.now()}`;
     const service = await Service.create({
       serviceName: cleanName,
-      serviceCode,
+      serviceCode: await makeServiceCode(),
       slug,
       category,
-      business,
+      business: businessId,
       price: Number(price || 0),
       priceUnit: String(priceUnit || "Starting").trim(),
       description: String(description || "").trim(),
       image: String(image || "").trim(),
       images: Array.isArray(images) ? images.filter(Boolean) : [],
       status: toBoolean(status, true),
-      approvalStatus: ["Approved", "Pending", "Rejected"].includes(
-        approvalStatus,
-      )
-        ? approvalStatus
-        : "Pending",
-      featured: toBoolean(featured, false),
+      approvalStatus: "Pending",
+      featured: false,
     });
-
     const populated = await populateService(Service.findById(service._id));
-
     return res.status(201).json({
       success: true,
       message: "Service created successfully",
       data: normalizeService(populated),
     });
   } catch (error) {
-    console.error("Admin Service CREATE Error:", error);
-
-    if (error.code === 11000) {
+    console.error("Business Service CREATE Error:", error);
+    if (error.code === 11000)
       return res.status(409).json({
         success: false,
         message: "A service with this unique value already exists",
       });
-    }
-
     return res.status(500).json({
       success: false,
       message: error.message || "Failed to create service",
@@ -455,87 +467,59 @@ exports.createService = async (req, res) => {
 
 exports.updateService = async (req, res) => {
   try {
-    if (!isObjectId(req.params.id)) {
-      return res.status(400).json({
+    const businessId = req.user?.id;
+    if (!businessId || !isObjectId(businessId))
+      return res
+        .status(401)
+        .json({ success: false, message: "Business authentication required" });
+    if (!isObjectId(req.params.id))
+      return res
+        .status(400)
+        .json({ success: false, message: "Invalid service ID" });
+    const existing = await Service.findOne({
+      _id: req.params.id,
+      business: businessId,
+    });
+    if (!existing)
+      return res.status(404).json({
         success: false,
-        message: "Invalid service ID",
+        message: "Service not found for this business",
       });
-    }
-
     const update = { ...req.body };
-
-    if (update.category !== undefined) {
-      if (!isObjectId(update.category)) {
-        return res
-          .status(400)
-          .json({ success: false, message: "Invalid category ID" });
-      }
-      if (!(await Category.exists({ _id: update.category }))) {
-        return res
-          .status(400)
-          .json({ success: false, message: "Category not found" });
-      }
-    }
-
-    if (update.business !== undefined) {
-      if (!isObjectId(update.business)) {
-        return res
-          .status(400)
-          .json({ success: false, message: "Invalid business ID" });
-      }
-      if (!(await Business.exists({ _id: update.business }))) {
-        return res
-          .status(400)
-          .json({ success: false, message: "Business not found" });
-      }
-    }
-
-    if (update.price !== undefined) update.price = Number(update.price || 0);
+    delete update.business;
+    delete update._id;
+    delete update.slug;
+    delete update.serviceCode;
+    if (
+      update.category !== undefined &&
+      (!isObjectId(update.category) ||
+        !(await Category.exists({ _id: update.category })))
+    )
+      return res
+        .status(400)
+        .json({ success: false, message: "A valid category is required" });
+    if (update.price !== undefined) update.price = Number(update.price);
     if (update.status !== undefined) update.status = toBoolean(update.status);
-    if (update.featured !== undefined)
-      update.featured = toBoolean(update.featured);
-
-    if (update.approvalStatus !== undefined) {
-      if (
-        !["Approved", "Pending", "Rejected"].includes(update.approvalStatus)
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid approval status",
-        });
-      }
-    }
-
     if (update.serviceName !== undefined) {
       update.serviceName = String(update.serviceName).trim();
-      if (!update.serviceName) {
+      if (!update.serviceName)
         return res
           .status(400)
           .json({ success: false, message: "Service name cannot be empty" });
-      }
     }
-
-    const service = await Service.findByIdAndUpdate(req.params.id, update, {
-      new: true,
-      runValidators: true,
-    });
-
-    if (!service) {
-      return res.status(404).json({
-        success: false,
-        message: "Service not found",
-      });
-    }
-
+    const service = await Service.findOneAndUpdate(
+      { _id: req.params.id, business: businessId },
+      update,
+      { new: true, runValidators: true },
+    );
     const populated = await populateService(Service.findById(service._id));
-
     return res.status(200).json({
       success: true,
       message: "Service updated successfully",
       data: normalizeService(populated),
     });
   } catch (error) {
-    console.error("Admin Service UPDATE Error:", error);
+    console.error("Business Service UPDATE Error:", error);
     return res.status(500).json({
       success: false,
       message: error.message || "Failed to update service",
@@ -582,29 +566,31 @@ exports.toggleServiceStatus = async (req, res) => {
 
 exports.deleteService = async (req, res) => {
   try {
-    if (!isObjectId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid service ID",
-      });
-    }
-
-    const service = await Service.findByIdAndDelete(req.params.id);
-
-    if (!service) {
+    const businessId = req.user?.id;
+    if (!businessId || !isObjectId(businessId))
+      return res
+        .status(401)
+        .json({ success: false, message: "Business authentication required" });
+    if (!isObjectId(req.params.id))
+      return res
+        .status(400)
+        .json({ success: false, message: "Invalid service ID" });
+    const service = await Service.findOneAndDelete({
+      _id: req.params.id,
+      business: businessId,
+    });
+    if (!service)
       return res.status(404).json({
         success: false,
-        message: "Service not found",
+        message: "Service not found for this business",
       });
-    }
-
     return res.status(200).json({
       success: true,
       message: "Service deleted successfully",
       id: req.params.id,
     });
   } catch (error) {
-    console.error("Admin Service DELETE Error:", error);
+    console.error("Business Service DELETE Error:", error);
     return res.status(500).json({
       success: false,
       message: error.message || "Failed to delete service",

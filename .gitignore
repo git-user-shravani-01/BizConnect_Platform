@@ -35,3 +35,12 @@ build/
 
 # Coverage
 coverage/
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local build files and temporary backups
+.next/
+node_modules/
+*.backup

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import "./ProductCard.css";
+import { API_ORIGIN } from "@/services/apiConfig";
 
-const BACKEND_URL = "http://localhost:5000";
+const BACKEND_URL = API_ORIGIN;
 
 const PRODUCT_IMAGES = {
   "Chicken Biryani Copy": "/images/products/chicken-biryani-copy.jpg",

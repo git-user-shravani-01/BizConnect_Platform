@@ -24,7 +24,7 @@ import {
 
 import DashboardLayout from "@/components/BusinessDashboard/Layout/DashboardLayout";
 
-import { getBusinessServices, createService } from "@/services/serviceService";
+import { getBusinessServices, createService, updateService, deleteService } from "@/services/serviceService";
 
 import { getCategories } from "@/services/categoryService";
 
@@ -63,6 +63,8 @@ export default function ServicesPage() {
   });
 
   const [showAddModal, setShowAddModal] = useState(false);
+  const [modalMode, setModalMode] = useState("create");
+  const [selectedService, setSelectedService] = useState(null);
 
   const [form, setForm] = useState({
     serviceName: "",
@@ -142,6 +144,12 @@ export default function ServicesPage() {
     loadServices();
   }, [page, category, status, activeTab]);
 
+  useEffect(() => {
+    getCategories()
+      .then((result) => setCategories(Array.isArray(result?.data) ? result.data : Array.isArray(result) ? result : []))
+      .catch((err) => console.warn("Unable to load service categories:", err.message));
+  }, []);
+
   // ==========================================
   // SEARCH DELAY
   // ==========================================
@@ -177,6 +185,7 @@ export default function ServicesPage() {
 
   const handleCreateService = async (e) => {
     e.preventDefault();
+    if (modalMode === "view") return;
 
     if (!form.serviceName.trim()) {
       return;
@@ -189,16 +198,23 @@ export default function ServicesPage() {
     try {
       setSaving(true);
 
-      await createService({
+      const payload = {
         serviceName: form.serviceName.trim(),
         category: form.category,
         description: form.description.trim(),
         image: form.image.trim(),
         price: Number(form.price || 0),
-        status: form.status,
-      });
+        status: Boolean(form.status),
+      };
+      if (modalMode === "edit" && selectedService?._id) {
+        await updateService(selectedService._id, payload);
+      } else {
+        await createService(payload);
+      }
 
       setShowAddModal(false);
+      setSelectedService(null);
+      setModalMode("create");
 
       setForm({
         serviceName: "",
@@ -330,7 +346,7 @@ export default function ServicesPage() {
             <button
               type="button"
               className="primary-btn"
-              onClick={() => setShowAddModal(true)}
+              onClick={() => openServiceModal()}
             >
               <FiPlus size={19} />
               Add New Service
@@ -455,7 +471,7 @@ export default function ServicesPage() {
               <button
                 type="button"
                 className="tab-add-btn"
-                onClick={() => setShowAddModal(true)}
+                onClick={() => openServiceModal()}
               >
                 <FiPlus size={19} />
                 Add New Service
@@ -604,7 +620,7 @@ export default function ServicesPage() {
                 <button
                   type="button"
                   className="primary-btn"
-                  onClick={() => setShowAddModal(true)}
+                  onClick={() => openServiceModal()}
                 >
                   <FiPlus size={19} />
                   Add New Service
@@ -692,9 +708,7 @@ export default function ServicesPage() {
                           <button
                             type="button"
                             title="View"
-                            onClick={() =>
-                              alert(`View: ${service.serviceName}`)
-                            }
+                            onClick={() => openServiceModal(service, "view")}
                           >
                             <FiEye size={18} />
                           </button>
@@ -702,9 +716,7 @@ export default function ServicesPage() {
                           <button
                             type="button"
                             title="Edit"
-                            onClick={() =>
-                              alert(`Edit: ${service.serviceName}`)
-                            }
+                            onClick={() => openServiceModal(service, "edit")}
                           >
                             <FiEdit size={18} />
                           </button>
@@ -712,6 +724,7 @@ export default function ServicesPage() {
                           <button
                             type="button"
                             title={service.status ? "Deactivate" : "Activate"}
+                            onClick={() => handleToggleService(service)}
                           >
                             {service.status ? (
                               <FiPauseCircle size={18} />
@@ -724,15 +737,7 @@ export default function ServicesPage() {
                             type="button"
                             title="Delete"
                             className="delete-action"
-                            onClick={() => {
-                              if (
-                                window.confirm(`Delete ${service.serviceName}?`)
-                              ) {
-                                alert(
-                                  "Delete API will be connected in the next backend step.",
-                                );
-                              }
-                            }}
+                            onClick={() => handleDeleteService(service)}
                           >
                             <FiTrash2 size={18} />
                           </button>
@@ -804,8 +809,8 @@ export default function ServicesPage() {
           <div className="service-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <div>
-                <h2>Add New Service</h2>
-                <p>Add a service to your business profile.</p>
+                <h2>{modalMode === "view" ? "View Service" : modalMode === "edit" ? "Edit Service" : "Add New Service"}</h2>
+                <p>{modalMode === "view" ? "Service details." : modalMode === "edit" ? "Update your service details." : "Add a service to your business profile."}</p>
               </div>
 
               <button type="button" onClick={() => setShowAddModal(false)}>
@@ -825,6 +830,7 @@ export default function ServicesPage() {
                   onChange={handleFormChange}
                   placeholder="Enter service name"
                   required
+                  readOnly={modalMode === "view"}
                 />
               </div>
 
@@ -838,6 +844,7 @@ export default function ServicesPage() {
                   value={form.category}
                   onChange={handleFormChange}
                   required
+                  disabled={modalMode === "view"}
                 >
                   <option value="">Select category</option>
 
@@ -860,6 +867,7 @@ export default function ServicesPage() {
                     value={form.price}
                     onChange={handleFormChange}
                     placeholder="₹ 0"
+                    readOnly={modalMode === "view"}
                   />
                 </div>
 
@@ -871,6 +879,7 @@ export default function ServicesPage() {
                     value={form.image}
                     onChange={handleFormChange}
                     placeholder="https://..."
+                    readOnly={modalMode === "view"}
                   />
                 </div>
               </div>
@@ -884,6 +893,7 @@ export default function ServicesPage() {
                   onChange={handleFormChange}
                   placeholder="Describe your service..."
                   rows={4}
+                  readOnly={modalMode === "view"}
                 />
               </div>
 
@@ -894,11 +904,9 @@ export default function ServicesPage() {
                   <input
                     type="checkbox"
                     checked={form.status}
+                    disabled={modalMode === "view"}
                     onChange={(e) =>
-                      setForm((prev) => ({
-                        ...prev,
-                        status: e.target.checked,
-                      }))
+                      setForm((prev) => ({ ...prev, status: e.target.checked }))
                     }
                   />
 
@@ -917,16 +925,11 @@ export default function ServicesPage() {
                   Cancel
                 </button>
 
-                <button type="submit" className="primary-btn" disabled={saving}>
-                  {saving ? (
-                    "Creating..."
-                  ) : (
-                    <>
-                      <FiPlus size={19} />
-                      Create Service
-                    </>
-                  )}
-                </button>
+                {modalMode !== "view" && (
+                  <button type="submit" className="primary-btn" disabled={saving}>
+                    {saving ? "Saving..." : <><FiPlus size={19} />{modalMode === "edit" ? "Save Changes" : "Create Service"}</>}
+                  </button>
+                )}
               </div>
             </form>
           </div>

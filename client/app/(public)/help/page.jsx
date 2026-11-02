@@ -1,1 +1,1 @@
-export { default } from "../user/help-center/page";
+﻿export { default } from "../../user/help-center/page";

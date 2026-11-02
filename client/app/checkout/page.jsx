@@ -11,9 +11,10 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { API_ORIGIN } from "@/services/apiConfig";
 import "./checkout.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL = API_ORIGIN;
 
 const statesAndCities = {
   Maharashtra: [
