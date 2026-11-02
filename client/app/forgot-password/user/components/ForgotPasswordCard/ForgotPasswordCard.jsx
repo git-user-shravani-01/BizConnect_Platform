@@ -11,7 +11,7 @@ import { forgotPassword } from "@/services/authService";
 
 import { auth } from "@/lib/firebase";
 import { signInWithPhoneNumber } from "firebase/auth";
-import InitRecaptcha from "@/components/auth/InitRecaptcha";
+import InitRecaptcha from "@/components/Auth/InitRecaptcha";
 
 export default function ForgotPasswordCard() {
   const [login, setLogin] = useState("");
