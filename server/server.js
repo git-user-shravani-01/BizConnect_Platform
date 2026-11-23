@@ -1,4 +1,4 @@
-// ==========================================
+﻿// ==========================================
 // IMPORTS
 // ==========================================
 
@@ -69,7 +69,7 @@ const adminSupportRoutes = require("./routes/adminSupport.routes");
 // DATABASE
 // ==========================================
 
-connectDatabase();
+// Database connection is awaited before the server starts.
 
 // ==========================================
 // EXPRESS APP
@@ -116,13 +116,13 @@ app.use(cookieParser());
 // Actual folder:
 //
 // server/
-// â””â”€â”€ uploads/
-//     â””â”€â”€ products/
-//         â”œâ”€â”€ chicken-biryani.jpg
-//         â”œâ”€â”€ car-perfume.jpg
-//         â”œâ”€â”€ interior-cleaner.jpg
-//         â”œâ”€â”€ wheel-brush.jpg
-//         â””â”€â”€ glass-cleaner.jpg
+// Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ uploads/
+//     Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ products/
+//         Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ chicken-biryani.jpg
+//         Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ car-perfume.jpg
+//         Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ interior-cleaner.jpg
+//         Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ wheel-brush.jpg
+//         Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ glass-cleaner.jpg
 //
 // Primary URL:
 // http://localhost:5000/uploads/products/chicken-biryani.jpg
@@ -233,7 +233,7 @@ app.use("/api/admin/support", adminSupportRoutes);
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "ðŸš€ BizConnect API Running Successfully",
+    message: "Ã°Å¸Å¡â‚¬ BizConnect API Running Successfully",
   });
 });
 
@@ -284,13 +284,25 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+const startServer = async () => {
+  try {
+    await connectDatabase();
+
+    app.listen(PORT, () => {
   console.log("");
   console.log("==========================================");
-  console.log("ðŸš€ BizConnect Server Started");
-  console.log(`ðŸ“¡ API: http://localhost:${PORT}`);
-  console.log(`ðŸ“ Uploads: http://localhost:${PORT}/uploads`);
-  console.log(`ðŸ“ Legacy uploads: http://localhost:${PORT}/updates`);
+  console.log("Ã°Å¸Å¡â‚¬ BizConnect Server Started");
+  console.log(`Ã°Å¸â€œÂ¡ API: http://localhost:${PORT}`);
+  console.log(`Ã°Å¸â€œÂ Uploads: http://localhost:${PORT}/uploads`);
+  console.log(`Ã°Å¸â€œÂ Legacy uploads: http://localhost:${PORT}/updates`);
   console.log("==========================================");
   console.log("");
-});
+
+    });
+  } catch (error) {
+    console.error("BizConnect startup failed:", error);
+    process.exit(1);
+  }
+};
+
+startServer();

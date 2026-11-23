@@ -1,0 +1,8390 @@
+﻿BIZCONNECT REQUIRED SOURCE CODE
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\layout\Navbar\Navbar.css ==========
+/* =========================
+   BizConnect Public Navbar
+   ========================= */
+
+.navbar {
+  width: 100%;
+  min-height: 88px;
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 28px;
+  padding: 0 60px;
+  border-bottom: 1px solid #ececec;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* Logo */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  min-width: max-content;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-text h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  color: #111111;
+}
+
+.logo-text span {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0b6b3a;
+  letter-spacing: 2px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #eaf7ef;
+  font-size: 21px;
+}
+
+/* Navigation */
+
+.nav-links {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.5vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #222222;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #0b6b3a;
+}
+
+/* Right side */
+
+.nav-buttons {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: max-content;
+}
+
+.download-btn,
+.login-btn,
+.register-btn,
+.cart-icon {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #eaf7ef;
+  color: #0b6b3a;
+  border: 1px solid transparent;
+  padding: 13px 18px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  background: #dff1e6;
+}
+
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: #ffffff;
+  color: #0b6b3a;
+  border: 1px solid #0b6b3a;
+  padding: 13px 20px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.login-btn:hover {
+  background: #f2faf5;
+}
+
+.register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: #0b6b3a;
+  color: #ffffff;
+  border: 1px solid #0b6b3a;
+  padding: 13px 22px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.register-btn:hover {
+  background: #095a2f;
+}
+
+.cart-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b6b3a;
+  cursor: pointer;
+}
+
+.cart-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.cart-icon:hover {
+  background: #f4f8f5;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Responsive */
+
+@media (max-width: 1350px) {
+  .navbar {
+    padding: 0 30px;
+    column-gap: 18px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links li {
+    font-size: 14px;
+  }
+
+  .download-btn {
+    padding: 11px 13px;
+  }
+
+  .login-btn,
+  .register-btn {
+    padding: 11px 15px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .nav-links {
+    display: none;
+  }
+
+  .navbar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .nav-buttons {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    min-height: 72px;
+    padding: 10px 16px;
+  }
+
+  .logo-text h2 {
+    font-size: 22px;
+  }
+
+  .logo-text span {
+    font-size: 9px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .download-btn {
+    display: none;
+  }
+
+  .cart-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .login-btn {
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+
+  .register-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .nav-buttons {
+    gap: 7px;
+  }
+}
+
+/* ================================
+   NAVBAR SPACING FIX
+================================ */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 32px;
+  gap: 28px;
+}
+
+/* Logo */
+.navbar .logo {
+  flex-shrink: 0;
+  margin-right: 18px;
+}
+
+/* Main navigation */
+.navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  white-space: nowrap;
+}
+
+/* Right side buttons */
+.navbar .nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  margin-left: 18px;
+}
+
+/* Individual navigation links */
+.navbar .nav-links li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Prevent buttons from becoming cramped */
+.navbar .download-btn,
+.navbar .login-btn,
+.navbar .register-btn,
+.navbar .cart-icon {
+  flex-shrink: 0;
+}
+
+/* ================================
+   LARGE SCREEN
+================================ */
+
+@media (min-width: 1400px) {
+  .navbar {
+    padding-left: 50px;
+    padding-right: 50px;
+    gap: 35px;
+  }
+
+  .navbar .logo {
+    margin-right: 25px;
+  }
+
+  .navbar .nav-links {
+    gap: 30px;
+  }
+
+  .navbar .nav-buttons {
+    gap: 18px;
+    margin-left: 25px;
+  }
+}
+/* FIX LOGO OVERLAPPING NAV LINKS */
+.navbar .logo {
+  width: 300px;
+  min-width: 300px;
+  flex-shrink: 0;
+}
+
+.navbar .nav-links {
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+/* =========================================
+   FINAL NAVBAR SPACING - LOGGED IN / OUT
+========================================= */
+
+.navbar {
+  width: 100%;
+  min-height: 82px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-sizing: border-box;
+}
+
+/* Logo */
+.navbar .logo {
+  width: 260px;
+  min-width: 260px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Navigation */
+.navbar .nav-links {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.navbar .nav-links li {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Right side */
+.navbar .nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Keep buttons compact */
+.navbar .download-btn {
+  padding: 0 20px;
+  white-space: nowrap;
+}
+
+.navbar .login-btn,
+.navbar .register-btn {
+  white-space: nowrap;
+}
+
+.navbar .cart-icon {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 1500px) {
+  .navbar {
+    padding: 0 40px;
+  }
+
+  .navbar .nav-links {
+    gap: 22px;
+  }
+}
+
+/* =========================================
+   SMALLER LAPTOPS
+========================================= */
+
+@media (min-width: 1000px) and (max-width: 1499px) {
+  .navbar {
+    padding: 0 18px;
+    gap: 12px;
+  }
+
+  .navbar .logo {
+    width: 235px;
+    min-width: 235px;
+  }
+
+  .navbar .nav-links {
+    gap: 12px;
+  }
+
+  .navbar .nav-links a {
+    font-size: 15px;
+  }
+
+  .navbar .nav-buttons {
+    gap: 8px;
+  }
+
+  .navbar .download-btn {
+    padding: 0 14px;
+  }
+}
+/* =========================================
+   FINAL OVERLAP FIX
+========================================= */
+
+.navbar {
+  padding: 0 36px;
+  gap: 14px;
+  overflow: hidden;
+}
+
+/* Logo */
+.navbar .logo {
+  width: 250px;
+  min-width: 250px;
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+/* Navigation */
+.navbar .nav-links {
+  flex: 1;
+  min-width: 0;
+  gap: 14px;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.navbar .nav-links li {
+  flex-shrink: 0;
+}
+
+.navbar .nav-links a {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Right buttons */
+.navbar .nav-buttons {
+  gap: 10px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+/* Download */
+.navbar .download-btn {
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+/* Dashboard / Login / Register / Logout */
+.navbar .login-btn,
+.navbar .register-btn {
+  padding: 12px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Cart */
+.navbar .cart-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+  .navbar {
+    padding: 0 45px;
+  }
+
+  .navbar .logo {
+    width: 255px;
+    min-width: 255px;
+  }
+
+  .navbar .nav-links {
+    gap: 17px;
+  }
+
+  .navbar .nav-links a {
+    font-size: 15px;
+  }
+
+  .navbar .nav-buttons {
+    gap: 12px;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\layout\Navbar\Navbar.jsx ==========
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { FiShoppingCart, FiDownload, FiUser } from "react-icons/fi";
+
+import "./Navbar.css";
+
+export default function Navbar() {
+  const [user, setUser] = useState(null);
+
+  const totalItems = 0;
+
+  /*
+   * Load logged-in user.
+   */
+  const loadUser = () => {
+    try {
+      const savedUser = localStorage.getItem("user");
+
+      if (!savedUser) {
+        setUser(null);
+        return;
+      }
+
+      const parsedUser = JSON.parse(savedUser);
+
+      console.log("NAVBAR LOGGED-IN USER:", parsedUser);
+
+      setUser(parsedUser);
+    } catch (error) {
+      console.error("Navbar user loading error:", error);
+
+      setUser(null);
+    }
+  };
+
+  useEffect(() => {
+    /*
+     * Initial load
+     */
+    loadUser();
+
+    /*
+     * Login/logout event from this application.
+     */
+    window.addEventListener("bizconnect:auth-changed", loadUser);
+
+    /*
+     * Also listen for storage changes.
+     */
+    window.addEventListener("storage", loadUser);
+
+    return () => {
+      window.removeEventListener("bizconnect:auth-changed", loadUser);
+
+      window.removeEventListener("storage", loadUser);
+    };
+  }, []);
+
+  const handleCartClick = () => {
+    window.location.href = "/cart";
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("currentUser");
+    localStorage.removeItem("token");
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("businessToken");
+
+    setUser(null);
+
+    window.dispatchEvent(new Event("bizconnect:auth-changed"));
+
+    window.location.href = "/";
+  };
+
+  /*
+   * Determine dashboard according to role.
+   */
+  const getDashboard = () => {
+    if (!user) {
+      return {
+        url: "/login",
+        label: "Login",
+      };
+    }
+
+    const role = String(user?.role || "").toLowerCase();
+
+    /*
+     * BUSINESS
+     */
+    if (role === "business") {
+      return {
+        url: "/business/dashboard/profile",
+        label: "Business Dashboard",
+      };
+    }
+
+    /*
+     * ADMIN
+     */
+    if (
+      role === "admin" ||
+      role === "administrator" ||
+      role === "super_admin" ||
+      role === "super admin"
+    ) {
+      return {
+        url: "/admin/dashboard",
+        label: "Admin Dashboard",
+      };
+    }
+
+    /*
+     * NORMAL USER / CUSTOMER
+     */
+    return {
+      url: "/user/profile",
+      label: "My Dashboard",
+    };
+  };
+
+  const dashboard = getDashboard();
+
+  return (
+    <nav className="navbar">
+      {/* LOGO */}
+      <Link href="/" className="logo" aria-label="BizConnect Home">
+        <div className="logo-icon">ðŸ“</div>
+
+        <div className="logo-text">
+          <h2>BizConnect</h2>
+          <span>INDIA</span>
+        </div>
+      </Link>
+
+      {/* NAV LINKS */}
+      <ul className="nav-links">
+        <li>
+          <Link href="/">Home</Link>
+        </li>
+
+        <li>
+          <Link href="/categories">Categories</Link>
+        </li>
+
+        <li>
+          <Link href="/cities">Cities</Link>
+        </li>
+
+        <li>
+          <Link href="/offers">Offers</Link>
+        </li>
+
+        <li>
+          <Link href="/for-business">For Business</Link>
+        </li>
+
+        <li>
+          <Link href="/pricing">Pricing</Link>
+        </li>
+
+        <li>
+          <Link href="/about">About Us</Link>
+        </li>
+
+        <li>
+          <Link href="/contact">Contact Us</Link>
+        </li>
+      </ul>
+
+      {/* RIGHT SIDE */}
+      <div className="nav-buttons">
+        {/* DOWNLOAD */}
+        <button
+          type="button"
+          className="download-btn"
+          onClick={() => {
+            window.dispatchEvent(new Event("bizconnect:install"));
+          }}
+        >
+          <FiDownload />
+          Download App
+        </button>
+
+        {/* CART */}
+        <button
+          type="button"
+          className="cart-icon"
+          onClick={handleCartClick}
+          title="Cart"
+          aria-label="Cart"
+        >
+          <FiShoppingCart />
+
+          {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
+        </button>
+
+        {/* LOGGED IN */}
+        {user ? (
+          <>
+            <Link href={dashboard.url} className="login-btn">
+              <FiUser />
+              {dashboard.label}
+            </Link>
+
+            <button
+              type="button"
+              className="register-btn"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            {/* NOT LOGGED IN */}
+            <Link href="/login" className="login-btn">
+              <FiUser />
+              Login
+            </Link>
+
+            <Link href="/register/user" className="register-btn">
+              Register
+            </Link>
+          </>
+        )}
+      </div>
+    </nav>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\BusinessProfileCard\BusinessProfileCard.css ==========
+/* =========================================================
+   BUSINESS PROFILE CARD
+========================================================= */
+
+.business-profile-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e9edf3;
+  border-radius: 16px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.business-profile-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.business-profile-card-header h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+
+.business-profile-card-header p {
+  margin: 5px 0 0;
+  color: #98a2b3;
+  font-size: 13px;
+}
+
+.business-profile-menu {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #667085;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+.business-profile-menu:hover {
+  background: #f5f7fa;
+  color: #172033;
+}
+
+/* =========================================================
+   PROFILE MAIN
+========================================================= */
+
+.business-profile-main {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* =========================================================
+   BUSINESS LOGO
+========================================================= */
+
+.business-profile-logo {
+  width: 112px;
+  height: 112px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 16px;
+
+  background: #f1f3f5;
+
+  color: #172033;
+
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.business-profile-logo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* =========================================================
+   BUSINESS INFORMATION
+========================================================= */
+
+.business-profile-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.business-profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  flex-wrap: wrap;
+}
+
+.business-profile-name-row h4 {
+  margin: 0;
+
+  color: #172033;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   VERIFIED BADGE
+========================================================= */
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 4px 8px;
+
+  border-radius: 6px;
+
+  background: #e8f8ef;
+
+  color: #087443;
+
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.verified-badge svg {
+  font-size: 11px;
+  stroke-width: 3;
+}
+
+/* =========================================================
+   RATING
+========================================================= */
+
+.business-rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rating-star {
+  width: 15px;
+  height: 15px;
+
+  fill: #f59e0b;
+
+  color: #f59e0b;
+
+  stroke-width: 1.5;
+}
+
+.business-rating strong {
+  color: #172033;
+
+  font-size: 13px;
+}
+
+.business-rating span {
+  color: #667085;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   PROFILE DETAILS
+========================================================= */
+
+.profile-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #475467;
+
+  font-size: 12px;
+}
+
+.profile-detail-row svg {
+  flex-shrink: 0;
+
+  color: #667085;
+
+  font-size: 15px;
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.business-profile-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px;
+
+  margin-top: 24px;
+}
+
+.profile-edit-btn,
+.profile-public-btn {
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.business-profile-edit-btn {
+  border: none;
+  background: transparent;
+  color: #f25c2a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.business-profile-edit-btn:hover {
+  text-decoration: underline;
+}
+
+.business-profile-card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.profile-public-btn {
+  border: 1px solid #3aa77a;
+
+  background: #ffffff;
+
+  color: #087443;
+}
+
+.profile-public-btn:hover {
+  background: #f0faf5;
+}
+
+.profile-public-btn svg {
+  font-size: 14px;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .business-profile-main {
+    align-items: flex-start;
+  }
+
+  .business-profile-logo {
+    width: 95px;
+    height: 95px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .business-profile-card {
+    padding: 16px;
+  }
+
+  .business-profile-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .business-profile-logo {
+    width: 90px;
+    height: 90px;
+
+    border-radius: 14px;
+  }
+
+  .business-profile-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .business-profile-name-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .business-profile-card-header h3 {
+    font-size: 15px;
+  }
+}
+
+.business-profile-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e9edf3;
+  border-radius: 16px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.business-profile-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.business-profile-card-header h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.business-profile-card-header p {
+  margin: 5px 0 0;
+  color: #98a2b3;
+  font-size: 13px;
+}
+
+.business-profile-edit-btn {
+  border: none;
+  background: transparent;
+  color: #f25c2a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.business-profile-edit-btn:hover {
+  text-decoration: underline;
+}
+
+.business-profile-card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.business-profile-avatar {
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 14px;
+
+  background: #e9f8ef;
+color: #0b7a46;
+
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.business-profile-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.business-profile-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.business-profile-title-row h4 {
+  margin: 0;
+  color: #172033;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.business-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 4px 8px;
+
+  border-radius: 6px;
+
+  background: #ecfdf3;
+  color: #039855;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.business-verified-badge svg {
+  font-size: 13px;
+}
+
+.business-profile-category {
+  display: block;
+  margin-top: 5px;
+
+  color: #667085;
+  font-size: 13px;
+}
+
+.business-profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+
+  margin-top: 18px;
+}
+
+.business-profile-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+
+  color: #667085;
+  font-size: 12px;
+}
+
+.business-profile-detail svg {
+  flex-shrink: 0;
+
+  color: #98a2b3;
+  font-size: 15px;
+}
+
+.business-profile-detail span {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .business-profile-card {
+    padding: 20px;
+  }
+
+  .business-profile-card-header {
+    align-items: flex-start;
+  }
+
+  .business-profile-card-content {
+    gap: 14px;
+  }
+
+  .business-profile-details {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .business-profile-card {
+    padding: 16px;
+  }
+
+  .business-profile-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .business-profile-card-content {
+    flex-direction: column;
+  }
+
+  .business-profile-avatar {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\BusinessProfileCard\BusinessProfileCard.jsx ==========
+"use client";
+
+import {
+  FiBriefcase,
+  FiMapPin,
+  FiMail,
+  FiPhone,
+  FiCheckCircle,
+} from "react-icons/fi";
+
+import "./BusinessProfileCard.css";
+
+export default function BusinessProfileCard({ business }) {
+  if (!business) {
+    return null;
+  }
+
+  return (
+    <section className="dashboard-panel business-profile-panel">
+      {/* Header */}
+      <div className="panel-header">
+        <div>
+          <h3>Business Profile</h3>
+          <p>Your business information</p>
+        </div>
+
+        <button type="button" className="business-profile-edit-btn">
+          Edit Profile
+        </button>
+      </div>
+
+      {/* Profile Content */}
+      <div className="business-profile-card-content">
+        {/* Business Avatar */}
+        <div className="business-profile-avatar">
+          {business.businessName
+            ? business.businessName.charAt(0).toUpperCase()
+            : "B"}
+        </div>
+
+        {/* Business Information */}
+        <div className="business-profile-info">
+          <div className="business-profile-title-row">
+            <h4>{business.businessName || "Business Name"}</h4>
+
+            {business.isVerified && (
+              <span className="business-verified-badge">
+                <FiCheckCircle />
+                Verified
+              </span>
+            )}
+          </div>
+
+          <span className="business-profile-category">
+            {business.category || "Category"}
+
+            {business.subCategory && <> â€¢ {business.subCategory}</>}
+          </span>
+
+          {/* Business Details */}
+          <div className="business-profile-details">
+            <div className="business-profile-detail">
+              <FiBriefcase />
+              <span>{business.businessType || "Business Type not added"}</span>
+            </div>
+
+            <div className="business-profile-detail">
+              <FiMapPin />
+
+              <span>
+                {business.city || "City"}, {business.state || "State"}
+              </span>
+            </div>
+
+            <div className="business-profile-detail">
+              <FiMail />
+
+              <span>{business.email || "Email not added"}</span>
+            </div>
+
+            <div className="business-profile-detail">
+              <FiPhone />
+
+              <span>{business.mobile || "Mobile not added"}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\BusinessStatusCard\BusinessStatusCard.css ==========
+.business-status-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #eaecf0;
+  border-radius: 12px;
+  padding: 22px;
+  box-sizing: border-box;
+}
+
+.business-status-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.business-status-header h3 {
+  margin: 0;
+  color: #101828;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.business-status-header p {
+  margin: 5px 0 0;
+  color: #667085;
+  font-size: 12px;
+}
+
+.business-status-content {
+  padding-top: 6px;
+}
+
+.business-status-row {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #f2f4f7;
+}
+
+.business-status-row > span {
+  color: #475467;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.business-status-row strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.business-status-row strong svg {
+  width: 14px;
+  height: 14px;
+}
+
+.status-active {
+  color: #087443;
+}
+
+.status-pending {
+  color: #b54708;
+}
+
+.business-status-progress {
+  padding-top: 20px;
+}
+
+.business-status-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.business-status-progress-header span {
+  color: #475467;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.business-status-progress-header strong {
+  color: #101828;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.business-status-progress-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9edf2;
+}
+
+.business-status-progress-value {
+  height: 100%;
+  border-radius: inherit;
+  background: #087443;
+}
+
+@media (max-width: 480px) {
+  .business-status-card {
+    padding: 18px;
+  }
+
+  .business-status-row {
+    min-height: 48px;
+  }
+
+  .business-status-row > span {
+    font-size: 12px;
+  }
+
+  .business-status-row strong {
+    font-size: 11px;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\BusinessStatusCard\BusinessStatusCard.jsx ==========
+"use client";
+
+import { FiCheckCircle, FiClock } from "react-icons/fi";
+
+import "./BusinessStatusCard.css";
+
+export default function BusinessStatusCard({ business }) {
+  if (!business) {
+    return null;
+  }
+
+  const verificationStatus = business.isVerified ? "Verified" : "Pending";
+  const mobileStatus = business.isMobileVerified ? "Verified" : "Pending";
+
+  return (
+    <section className="dashboard-panel business-status-card">
+      {/* Header */}
+      <div className="panel-header">
+        <div>
+          <h3>Business Status</h3>
+          <p>Account verification</p>
+        </div>
+      </div>
+
+      {/* Status Content */}
+      <div className="business-status-content">
+        {/* Business Account */}
+        <div className="business-status-row">
+          <span>Business Account</span>
+
+          <strong className="status-active">
+            <FiCheckCircle />
+            Active
+          </strong>
+        </div>
+
+        {/* Business Verification */}
+        <div className="business-status-row">
+          <span>Business Verification</span>
+
+          <strong
+            className={business.isVerified ? "status-active" : "status-pending"}
+          >
+            {business.isVerified ? <FiCheckCircle /> : <FiClock />}
+            {verificationStatus}
+          </strong>
+        </div>
+
+        {/* Mobile Verification */}
+        <div className="business-status-row">
+          <span>Mobile Verification</span>
+
+          <strong
+            className={
+              business.isMobileVerified ? "status-active" : "status-pending"
+            }
+          >
+            {business.isMobileVerified ? <FiCheckCircle /> : <FiClock />}
+            {mobileStatus}
+          </strong>
+        </div>
+
+        {/* Profile Completion */}
+        <div className="business-status-progress">
+          <div className="business-status-progress-header">
+            <span>Profile Completion</span>
+            <strong>75%</strong>
+          </div>
+
+          <div className="business-status-progress-track">
+            <div
+              className="business-status-progress-value"
+              style={{ width: "75%" }}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\DashboardLayout\DashboardLayout.css ==========
+/* =========================================================
+   BUSINESS DASHBOARD LAYOUT
+========================================================= */
+
+.business-dashboard-layout {
+  width: 100%;
+  min-height: 100vh;
+
+  background: #ffffff;
+
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   SIDEBAR WRAPPER
+========================================================= */
+
+.dashboard-sidebar-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 234px;
+  height: 100vh;
+
+  z-index: 1000;
+
+  transition: width 0.25s ease;
+}
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.dashboard-main-area {
+  width: auto;
+  min-height: 100vh;
+
+  width: calc(100% - 250px);
+  margin-left: 250px;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: margin-left 0.25s ease;
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   COLLAPSED SIDEBAR
+========================================================= */
+
+.sidebar-collapsed .dashboard-sidebar-wrapper {
+  width: 78px;
+}
+
+.sidebar-collapsed .dashboard-main-area {
+  margin-left: 78px;
+}
+
+/* =========================================================
+   DASHBOARD CONTENT
+========================================================= */
+
+.dashboard-content {
+  width: 100%;
+  min-height: calc(100vh - 72px);
+
+  padding: 22px 24px 32px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+}
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.dashboard-overlay {
+  display: none;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .business-dashboard-layout {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  /* -----------------------------------------
+     SIDEBAR
+  ----------------------------------------- */
+
+  .dashboard-sidebar-wrapper,
+  .sidebar-collapsed .dashboard-sidebar-wrapper {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    z-index: 1100;
+
+    transform: translateX(-100%);
+
+    transition: transform 0.25s ease;
+
+    overflow: hidden;
+  }
+
+  .dashboard-sidebar-wrapper.mobile-open {
+    transform: translateX(0);
+  }
+
+  .dashboard-sidebar-wrapper .business-sidebar {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* -----------------------------------------
+     MAIN AREA
+  ----------------------------------------- */
+
+  .dashboard-main-area,
+  .sidebar-collapsed .dashboard-main-area {
+    width: 100%;
+    min-height: 100vh;
+
+    margin-left: 0;
+
+    box-sizing: border-box;
+  }
+
+  /* -----------------------------------------
+     CONTENT
+  ----------------------------------------- */
+
+  .dashboard-content {
+    width: 100%;
+    min-height: calc(100vh - 68px);
+
+    padding: 18px 16px 28px;
+
+    box-sizing: border-box;
+  }
+
+  /* -----------------------------------------
+     OVERLAY
+  ----------------------------------------- */
+
+  .dashboard-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1050;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    border: none;
+
+    background: rgba(15, 23, 42, 0.35);
+
+    cursor: pointer;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .dashboard-content {
+    padding: 16px 14px 24px;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\DashboardLayout\DashboardLayout.jsx ==========
+"use client";
+
+import { useState } from "react";
+
+import Sidebar from "../Sidebar/Sidebar";
+import Navbar from "../Navbar/Navbar";
+
+import "./DashboardLayout.css";
+
+export default function DashboardLayout({ business, children }) {
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleMobileMenuClose = () => {
+    setMobileOpen(false);
+  };
+
+  return (
+    <div
+      className={`business-dashboard-layout ${
+        collapsed ? "sidebar-collapsed" : ""
+      }`}
+    >
+      {/* =================================
+          SIDEBAR
+      ================================= */}
+      <div
+        className={`dashboard-sidebar-wrapper ${
+          mobileOpen ? "mobile-open" : ""
+        }`}
+      >
+        <Sidebar
+          collapsed={collapsed}
+          setCollapsed={setCollapsed}
+          business={business}
+          onNavigate={handleMobileMenuClose}
+        />
+      </div>
+
+      {/* =================================
+          MOBILE OVERLAY
+      ================================= */}
+      {mobileOpen && (
+        <button
+          type="button"
+          className="dashboard-overlay"
+          onClick={handleMobileMenuClose}
+          aria-label="Close navigation"
+        />
+      )}
+
+      {/* =================================
+          MAIN DASHBOARD AREA
+      ================================= */}
+      <div className="dashboard-main-area">
+        <Navbar business={business} onMenuClick={() => setMobileOpen(true)} />
+
+        <main className="dashboard-content">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\Layout\DashboardLayout.css ==========
+/* =========================================================
+   BIZCONNECT BUSINESS DASHBOARD LAYOUT
+========================================================= */
+
+.business-dashboard-layout {
+  width: 100%;
+  min-height: 100vh;
+
+  background: #ffffff;
+
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   SIDEBAR WRAPPER
+========================================================= */
+
+.dashboard-sidebar-wrapper {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 250px;
+  height: 100vh;
+
+  z-index: 1100;
+
+  flex-shrink: 0;
+
+  background: #ffffff;
+
+  transition: width 0.25s ease;
+}
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.dashboard-main-area {
+  width: calc(100% - 250px);
+  min-height: 100vh;
+
+  margin-left: 250px;
+
+  background: #ffffff;
+
+  transition:
+    width 0.25s ease,
+    margin-left 0.25s ease;
+}
+
+/* =========================================================
+   COLLAPSED SIDEBAR
+========================================================= */
+
+.sidebar-collapsed .dashboard-sidebar-wrapper {
+  width: 78px;
+}
+
+.sidebar-collapsed .dashboard-main-area {
+  width: calc(100% - 78px);
+
+  margin-left: 78px;
+}
+
+/* =========================================================
+   DASHBOARD CONTENT
+========================================================= */
+
+.dashboard-content {
+  width: 100%;
+  min-height: calc(100vh - 72px);
+
+  padding: 22px 24px 40px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+}
+
+/* =========================================================
+   MAIN PAGE CONTAINER
+========================================================= */
+
+.dashboard-page {
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+}
+
+/* =========================================================
+   MOBILE OVERLAY
+========================================================= */
+
+.dashboard-overlay {
+  display: none;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .dashboard-sidebar-wrapper {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    z-index: 1200;
+
+    transform: translateX(-100%);
+
+    transition: transform 0.25s ease;
+  }
+
+  .dashboard-sidebar-wrapper.mobile-open {
+    transform: translateX(0);
+  }
+
+  /*
+    Sidebar itself must remain visible when
+    its wrapper is opened on mobile.
+  */
+
+  .dashboard-sidebar-wrapper .business-sidebar {
+    transform: none;
+
+    width: 250px;
+  }
+
+  /* =========================================
+     MAIN AREA
+  ========================================= */
+
+  .dashboard-main-area,
+  .sidebar-collapsed .dashboard-main-area {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+  /* =========================================
+     CONTENT
+  ========================================= */
+
+  .dashboard-content {
+    width: 100%;
+
+    min-height: calc(100vh - 68px);
+
+    padding: 16px;
+  }
+
+  /* =========================================
+     OVERLAY
+  ========================================= */
+
+  .dashboard-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1150;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    border: none;
+
+    background: rgba(15, 23, 42, 0.35);
+
+    cursor: pointer;
+  }
+
+  /*
+    Disable desktop collapsed width on mobile.
+  */
+
+  .sidebar-collapsed .dashboard-sidebar-wrapper {
+    width: 250px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .dashboard-content {
+    padding: 14px;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\Layout\DashboardLayout.jsx ==========
+"use client";
+
+import { useState } from "react";
+
+import Sidebar from "../Sidebar/Sidebar";
+
+import "./DashboardLayout.css";
+
+export default function DashboardLayout({ business, children }) {
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleMobileMenuClose = () => {
+    setMobileOpen(false);
+  };
+
+  const handleSidebarNavigate = () => {
+    setMobileOpen(false);
+  };
+
+  return (
+    <div
+      className={`business-dashboard-layout ${
+        collapsed ? "sidebar-collapsed" : ""
+      }`}
+    >
+      <div
+        className={`dashboard-sidebar-wrapper ${
+          mobileOpen ? "mobile-open" : ""
+        }`}
+      >
+        <Sidebar
+          collapsed={collapsed}
+          setCollapsed={setCollapsed}
+          business={business}
+          onNavigate={handleSidebarNavigate}
+        />
+      </div>
+
+      {mobileOpen && (
+        <button
+          type="button"
+          className="dashboard-overlay"
+          onClick={handleMobileMenuClose}
+          aria-label="Close navigation"
+        />
+      )}
+
+      <div className="dashboard-main-area">
+        <main className="dashboard-content">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\Navbar\Navbar.css ==========
+/* =========================================================
+   BUSINESS NAVBAR
+========================================================= */
+
+.business-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+
+  width: 100%;
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 28px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e9edf3;
+}
+
+/* =========================================================
+   LEFT SECTION
+========================================================= */
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  min-width: 0;
+  flex: 1;
+}
+
+.welcome-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.welcome-section h1 {
+  margin: 0;
+
+  color: #101828;
+
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.welcome-section h1 span {
+  display: inline-block;
+}
+
+.welcome-section p {
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
+
+.navbar-menu-btn {
+  display: none;
+
+  width: 40px;
+  height: 40px;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #344054;
+
+  font-size: 21px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.navbar-menu-btn:hover {
+  background: #f5f7fa;
+  color: #087443;
+}
+
+.navbar-menu-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* =========================================================
+   RIGHT SECTION
+========================================================= */
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   PUBLIC PROFILE BUTTON
+========================================================= */
+
+.public-profile-btn {
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 14px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #087443;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.public-profile-btn:hover {
+  background: #065c36;
+}
+
+.public-profile-btn:active {
+  transform: translateY(1px);
+}
+
+.public-profile-btn svg {
+  width: 13px;
+  height: 13px;
+
+  flex-shrink: 0;
+}
+
+.public-profile-icon {
+  width: 14px;
+  height: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+}
+
+.public-profile-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.notification-btn {
+  position: relative;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #344054;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.notification-btn:hover {
+  background: #f5f7fa;
+}
+
+.notification-btn svg {
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+}
+
+.notification-count {
+  position: absolute;
+
+  top: 2px;
+  right: 2px;
+
+  min-width: 17px;
+  height: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 4px;
+
+  box-sizing: border-box;
+
+  border-radius: 50%;
+
+  background: #e31b23;
+
+  border: 2px solid #ffffff;
+
+  color: #ffffff;
+
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.navbar-divider {
+  width: 1px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  background: #eaecf0;
+}
+
+/* =========================================================
+   BUSINESS PROFILE
+========================================================= */
+
+.navbar-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  font-family: inherit;
+
+  cursor: pointer;
+
+  text-align: left;
+}
+
+.navbar-avatar {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #e8f3ed;
+  color: #087443;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.navbar-business-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  min-width: 105px;
+  max-width: 150px;
+}
+
+.navbar-business-info strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: #101828;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.navbar-business-info span {
+  color: #667085;
+
+  font-size: 10px;
+
+  white-space: nowrap;
+}
+
+.profile-chevron {
+  width: 14px;
+  height: 14px;
+
+  flex-shrink: 0;
+
+  color: #667085;
+
+  font-size: 14px;
+}
+
+/* =========================================================
+   TABLET / SMALL DESKTOP
+========================================================= */
+
+@media (max-width: 1100px) {
+  .business-navbar {
+    padding: 0 20px;
+  }
+
+  .navbar-right {
+    gap: 12px;
+  }
+
+  .navbar-business-info {
+    max-width: 120px;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .business-navbar {
+    padding: 0 18px;
+  }
+
+  .public-profile-btn {
+    display: none;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .business-navbar {
+    height: 68px;
+
+    padding: 0 16px;
+  }
+
+  .navbar-menu-btn {
+    display: flex;
+  }
+
+  .navbar-left {
+    gap: 10px;
+
+    min-width: 0;
+  }
+
+  .welcome-section {
+    min-width: 0;
+  }
+
+  .welcome-section h1 {
+    max-width: 260px;
+
+    font-size: 15px;
+  }
+
+  .welcome-section p {
+    display: none;
+  }
+
+  .navbar-right {
+    gap: 8px;
+  }
+
+  .navbar-divider {
+    display: none;
+  }
+
+  .navbar-business-info,
+  .profile-chevron {
+    display: none;
+  }
+
+  .navbar-avatar {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .business-navbar {
+    padding: 0 12px;
+  }
+
+  .welcome-section h1 {
+    max-width: 190px;
+
+    font-size: 14px;
+  }
+
+  .navbar-menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .notification-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-avatar {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\Navbar\Navbar.jsx ==========
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FiShoppingCart, FiDownload } from "react-icons/fi";
+import "./Navbar.css";
+
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Categories", href: "/categories" },
+  { label: "Cities", href: "/cities" },
+  { label: "Offers", href: "/search" },
+  { label: "For Business", href: "/register/business" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+export default function Navbar() {
+  const router = useRouter();
+
+  const totalItems = 0;
+
+  const handleCart = () => {
+    router.push("/cart");
+  };
+
+  return (
+    <nav className="navbar">
+      <Link href="/" className="logo">
+        <div className="logo-icon">ðŸ“</div>
+
+        <div className="logo-text">
+          <h2>BizConnect</h2>
+          <span>INDIA</span>
+        </div>
+      </Link>
+
+      <ul className="nav-links">
+        {NAV_LINKS.map((link) => (
+          <li key={link.label}>
+            <Link href={link.href}>{link.label}</Link>
+          </li>
+        ))}
+      </ul>
+
+      <div className="nav-buttons">
+        <button
+          type="button"
+          className="download-btn"
+          onClick={() => alert("BizConnect App coming soon!")}
+        >
+          <FiDownload />
+          Download App
+        </button>
+
+        <button
+          type="button"
+          className="cart-icon"
+          onClick={handleCart}
+          title="Cart"
+          aria-label="Shopping Cart"
+        >
+          <FiShoppingCart />
+
+          {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
+        </button>
+
+        <button
+          type="button"
+          className="login-btn"
+          onClick={() => router.push("/login")}
+        >
+          Login
+        </button>
+
+        <button
+          type="button"
+          className="register-btn"
+          onClick={() => router.push("/register/user")}
+        >
+          Register
+        </button>
+      </div>
+    </nav>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\Sidebar\Sidebar.css ==========
+/* =========================================
+   Business Dashboard Sidebar
+========================================= */
+
+.business-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1200;
+
+  width: 250px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border-right: 1px solid #e8edf2;
+
+  overflow: hidden;
+
+  transition:
+    width 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* =========================================
+   Collapsed Sidebar
+========================================= */
+
+.business-sidebar.collapsed {
+  width: 78px;
+}
+
+/* =========================================
+   Logo Header
+========================================= */
+
+.sidebar-logo-wrapper {
+  position: relative;
+
+  height: 76px;
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 14px;
+
+  border-bottom: 1px solid #edf0f4;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+
+  text-decoration: none;
+}
+
+.sidebar-logo-box {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #087443, #0b7a46);
+
+  color: #ffffff;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.logo-text {
+  white-space: nowrap;
+
+  color: #172033;
+
+  font-size: 19px;
+  font-weight: 800;
+
+  line-height: 1;
+}
+
+.logo-text span {
+  color: #087443;
+}
+
+/* =========================================
+   Collapse Button
+========================================= */
+
+.collapse-btn {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid #e4e9ef;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #667085;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.collapse-btn:hover {
+  background: #e9f8ef;
+  border-color: #ccebd9;
+  color: #0b7a46;
+}
+
+/* =========================================
+   Business Selector
+========================================= */
+
+.business-selector {
+  margin: 12px 12px 6px;
+
+  min-height: 64px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 11px;
+
+  border: 1px solid #e7ebef;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.business-selector:hover {
+  background: #fafbfc;
+}
+
+.business-avatar {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  background: #e9f8ef;
+  color: #0b7a46;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.business-selector-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  flex: 1;
+}
+
+.business-selector-info strong {
+  overflow: hidden;
+
+  color: #172033;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.business-selector-info span {
+  color: #8a94a6;
+
+  font-size: 11px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.business-selector-arrow {
+  flex-shrink: 0;
+
+  color: #667085;
+
+  font-size: 14px;
+}
+
+/* =========================================
+   Navigation
+========================================= */
+
+.sidebar-navigation {
+  flex: 1;
+
+  padding: 16px 12px 12px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-section-title {
+  margin: 15px 10px 9px;
+
+  color: #98a2b3;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+.sidebar-section-title:first-child {
+  margin-top: 4px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+/* =========================================
+   Sidebar Items
+========================================= */
+
+.sidebar-item {
+  width: 100%;
+  min-height: 43px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 0 12px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: #596780;
+
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.sidebar-item:hover {
+  background: #e9f8ef;
+  color: #0b7a46;
+}
+
+.sidebar-item.active {
+  background: #e9f8ef;
+  color: #0b7a46;
+
+  font-weight: 650;
+}
+
+.sidebar-icon {
+  width: 22px;
+  height: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  font-size: 17px;
+}
+
+.sidebar-label {
+  white-space: nowrap;
+}
+
+/* =========================================
+   Support Card
+========================================= */
+
+.sidebar-support {
+  margin: 8px 12px 12px;
+
+  padding: 14px;
+
+  border: 1px solid #dceee6;
+  border-radius: 11px;
+
+  background: #f1faf6;
+}
+
+.support-icon {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 8px;
+
+  border-radius: 9px;
+
+  background: #dff4e9;
+
+  color: #087443;
+
+  font-size: 17px;
+}
+
+.support-content strong {
+  display: block;
+
+  color: #172033;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.support-content p {
+  margin: 4px 0 10px;
+
+  color: #667085;
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.sidebar-support button {
+  width: 100%;
+
+  min-height: 34px;
+
+  border: 1px solid #58a983;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #087443;
+
+  font-family: inherit;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.sidebar-support button:hover {
+  background: #087443;
+  color: #ffffff;
+}
+
+/* =========================================
+   Logout
+========================================= */
+
+.sidebar-logout-wrapper {
+  padding: 8px 12px 14px;
+
+  border-top: 1px solid #edf0f4;
+}
+
+.logout-item {
+  color: #667085;
+}
+
+.logout-item:hover {
+  background: #fff1f0;
+  color: #d92d20;
+}
+
+/* =========================================
+   Collapsed Sidebar
+========================================= */
+
+.business-sidebar.collapsed .sidebar-logo-wrapper {
+  justify-content: center;
+
+  padding: 0;
+}
+
+.business-sidebar.collapsed .collapse-btn {
+  position: absolute;
+
+  right: -11px;
+  top: 24px;
+
+  width: 24px;
+  height: 24px;
+
+  background: #ffffff;
+}
+
+.business-sidebar.collapsed .sidebar-navigation {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.business-sidebar.collapsed .sidebar-item {
+  justify-content: center;
+
+  padding: 0;
+}
+
+.business-sidebar.collapsed .sidebar-icon {
+  margin: 0;
+}
+
+.business-sidebar.collapsed .sidebar-logout-wrapper {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.business-sidebar.collapsed .business-selector {
+  margin: 12px auto;
+
+  width: 48px;
+  min-height: 48px;
+
+  padding: 3px;
+
+  justify-content: center;
+}
+
+.business-sidebar.collapsed .business-avatar {
+  width: 40px;
+  height: 40px;
+}
+
+/* =========================================
+   Scrollbar
+========================================= */
+
+.sidebar-navigation::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-navigation::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb {
+  background: #dfe4ea;
+
+  border-radius: 10px;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb:hover {
+  background: #cbd2da;
+}
+
+/* =========================================
+   Mobile
+========================================= */
+
+@media (max-width: 768px) {
+  .business-sidebar {
+    width: 250px;
+
+    transform: translateX(-100%);
+  }
+
+  .business-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .business-sidebar.collapsed {
+    width: 250px;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\Sidebar\Sidebar.jsx ==========
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+
+import {
+  FiGrid,
+  FiUser,
+  FiBriefcase,
+  FiLayers,
+  FiPackage,
+  FiImage,
+  FiStar,
+  FiMessageSquare,
+  FiTag,
+  FiPercent,
+  FiSend,
+  FiBarChart2,
+  FiFileText,
+  FiCreditCard,
+  FiUsers,
+  FiSettings,
+  FiLogOut,
+  FiChevronDown,
+  FiChevronLeft,
+  FiChevronRight,
+  FiHeadphones,
+} from "react-icons/fi";
+
+import "./Sidebar.css";
+
+/* =========================================================
+   BUSINESS NAVIGATION
+========================================================= */
+
+const businessMenu = [
+  {
+    label: "Dashboard",
+    href: "/business/dashboard",
+    icon: FiGrid,
+  },
+  {
+    label: "Profile",
+    href: "/business/dashboard/profile",
+    icon: FiUser,
+  },
+  {
+    label: "Business Details",
+    href: "/business/dashboard/business-details",
+    icon: FiBriefcase,
+  },
+  {
+    label: "Services",
+    href: "/business/dashboard/services",
+    icon: FiLayers,
+  },
+  {
+    label: "Products",
+    href: "/business/dashboard/products",
+    icon: FiPackage,
+  },
+  {
+    label: "Gallery",
+    href: "/business/dashboard/gallery",
+    icon: FiImage,
+  },
+  {
+    label: "Reviews",
+    href: "/business/dashboard/user-reviews",
+    icon: FiStar,
+  },
+  {
+    label: "Leads / Enquiries",
+    href: "/business/dashboard/leads",
+    icon: FiMessageSquare,
+  },
+  {
+    label: "Insights",
+    href: "/business/dashboard/insights",
+    icon: FiMessageSquare,
+  },
+  {
+    label: "Reports",
+    href: "/business/dashboard/reports",
+    icon: FiMessageSquare,
+  },
+  {
+    label: "Subscription & Billing",
+    href: "/business/dashboard/subscription",
+    icon: FiCreditCard,
+  },
+  {
+    label: "Team & Permissions",
+    href: "/business/dashboard/team",
+    icon: FiUsers,
+  },
+  {
+    label: "Settings",
+    href: "/business/dashboard/settings",
+    icon: FiSettings,
+  },
+];
+
+/* =========================================================
+   MARKETING NAVIGATION
+========================================================= */
+
+const marketingMenu = [
+  {
+    label: "Offers & Deals",
+    href: "/business/dashboard/offers",
+    icon: FiTag,
+  },
+  {
+    label: "Coupons",
+    href: "/business/dashboard/coupons",
+    icon: FiPercent,
+  },
+  {
+    label: "Advertise",
+    href: "/business/dashboard/advertise",
+    icon: FiSend,
+  },
+];
+
+/* =========================================================
+   ANALYTICS NAVIGATION
+========================================================= */
+
+const analyticsMenu = [
+  {
+    label: "Insights",
+    href: "/business/dashboard/analytics",
+    icon: FiBarChart2,
+  },
+  {
+    label: "Reports",
+    href: "/business/dashboard/reports",
+    icon: FiFileText,
+  },
+];
+
+/* =========================================================
+   ACCOUNT NAVIGATION
+========================================================= */
+
+const accountMenu = [
+  {
+    label: "Subscription",
+    href: "/business/dashboard/subscription",
+    icon: FiCreditCard,
+  },
+  {
+    label: "Settings",
+    href: "/business/dashboard/settings",
+    icon: FiSettings,
+  },
+];
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+export default function Sidebar({
+  collapsed,
+  setCollapsed,
+  business,
+  onNavigate,
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  /* =======================================================
+     LOGOUT
+  ======================================================= */
+
+  const handleLogout = () => {
+    localStorage.removeItem("businessToken");
+
+    router.push("/login/business");
+  };
+
+  /* =======================================================
+     ACTIVE ROUTE
+  ======================================================= */
+
+  const isActive = (href) => {
+    if (href === "/business/dashboard") {
+      return pathname === href;
+    }
+
+    return pathname.startsWith(href);
+  };
+
+  /* =======================================================
+     MENU RENDERER
+  ======================================================= */
+
+  const renderMenu = (items) => {
+    return items.map((item) => {
+      const Icon = item.icon;
+      const active = isActive(item.href);
+
+      return (
+        <Link
+          key={item.href}
+          href={item.href}
+          className={`sidebar-item ${active ? "active" : ""}`}
+          title={collapsed ? item.label : undefined}
+        >
+          <span className="sidebar-icon">
+            <Icon />
+          </span>
+
+          {!collapsed && <span className="sidebar-label">{item.label}</span>}
+        </Link>
+      );
+    });
+  };
+
+  /* =======================================================
+     COLLAPSE
+  ======================================================= */
+
+  const handleCollapse = () => {
+    setCollapsed((previous) => !previous);
+  };
+
+  return (
+    <aside className={`business-sidebar ${collapsed ? "collapsed" : ""}`}>
+      {/* ===================================================
+          LOGO
+      =================================================== */}
+
+      <div className="sidebar-logo-wrapper">
+        <Link
+          href="/business/dashboard/profile"
+          className="sidebar-logo"
+          onClick={onNavigate}
+        >
+          <span className="sidebar-logo-box">B</span>
+
+          {!collapsed && (
+            <span className="logo-text">
+              Biz<span>Connect</span>
+            </span>
+          )}
+        </Link>
+
+        <button
+          type="button"
+          className="collapse-btn"
+          onClick={handleCollapse}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          {collapsed ? <FiChevronRight /> : <FiChevronLeft />}
+        </button>
+      </div>
+
+      {/* ===================================================
+          BUSINESS SELECTOR
+      =================================================== */}
+
+      {!collapsed && (
+        <div className="business-selector">
+          <div className="business-avatar">
+            {business?.businessName?.charAt(0)?.toUpperCase() || "B"}
+          </div>
+
+          <div className="business-selector-info">
+            <strong>{business?.businessName || "Your Business"}</strong>
+
+            <span>{business?.category || "Business"}</span>
+          </div>
+
+          <FiChevronDown className="business-selector-arrow" />
+        </div>
+      )}
+
+      {/* ===================================================
+          NAVIGATION
+      =================================================== */}
+
+      <nav
+        className="sidebar-navigation"
+        aria-label="Business dashboard navigation"
+      >
+        {/* BUSINESS */}
+
+        {!collapsed && <p className="sidebar-section-title">BUSINESS</p>}
+
+        <div className="sidebar-menu">{renderMenu(businessMenu)}</div>
+
+        {/* MARKETING */}
+
+        {!collapsed && <p className="sidebar-section-title">MARKETING</p>}
+
+        <div className="sidebar-menu">{renderMenu(marketingMenu)}</div>
+
+        {/* ANALYTICS */}
+
+        {!collapsed && <p className="sidebar-section-title">ANALYTICS</p>}
+
+        <div className="sidebar-menu">{renderMenu(analyticsMenu)}</div>
+
+        {/* ACCOUNT */}
+
+        {!collapsed && <p className="sidebar-section-title">ACCOUNT</p>}
+
+        <div className="sidebar-menu">{renderMenu(accountMenu)}</div>
+      </nav>
+
+      {/* ===================================================
+          SUPPORT
+      =================================================== */}
+
+      {!collapsed && (
+        <div className="sidebar-support">
+          <div className="support-icon">
+            <FiHeadphones />
+          </div>
+
+          <div className="support-content">
+            <strong>Need Help?</strong>
+
+            <p>We're here to help you.</p>
+          </div>
+
+          <button type="button">Contact Support</button>
+        </div>
+      )}
+
+      {/* ===================================================
+          LOGOUT
+      =================================================== */}
+
+      <div className="sidebar-logout-wrapper">
+        <button
+          type="button"
+          className="sidebar-item logout-item"
+          onClick={handleLogout}
+          title={collapsed ? "Logout" : undefined}
+        >
+          <span className="sidebar-icon">
+            <FiLogOut />
+          </span>
+
+          {!collapsed && <span className="sidebar-label">Logout</span>}
+        </button>
+      </div>
+    </aside>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\StatCards\StatCards.css ==========
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+.stat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.stat-card {
+  min-width: 0;
+  min-height: 176px;
+  padding: 22px 22px 20px;
+
+  background: #ffffff;
+  border: 1px solid #e7edf3;
+  border-radius: 14px;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* =========================================================
+   TOP
+========================================================= */
+
+.stat-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.stat-card-icon {
+  width: 46px;
+  height: 46px;
+
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.stat-card-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+/* =========================================================
+   GROWTH
+========================================================= */
+
+.stat-card-growth {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+
+  margin-top: 5px;
+
+  color: #079455;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.stat-card-growth svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.4;
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.stat-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stat-card-title {
+  color: #61708a;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.stat-card-value {
+  color: #101828;
+
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.15;
+
+  letter-spacing: -0.5px;
+}
+
+.stat-card-description {
+  margin-top: 1px;
+
+  color: #8a98ad;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   BLUE
+========================================================= */
+
+.stat-card-blue .stat-card-icon {
+  color: #2878f0;
+  background: #edf4ff;
+}
+
+/* =========================================================
+   ORANGE
+========================================================= */
+
+.stat-card-orange .stat-card-icon {
+  color: #ff6236;
+  background: #fff0eb;
+}
+
+/* =========================================================
+   PURPLE
+========================================================= */
+
+.stat-card-purple .stat-card-icon {
+  color: #8247ee;
+  background: #f3edff;
+}
+
+/* =========================================================
+   GREEN
+========================================================= */
+
+.stat-card-green .stat-card-icon {
+  color: #12a76a;
+  background: #eaf9f2;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+  .stat-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+  .stat-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-height: 160px;
+    padding: 18px;
+  }
+
+  .stat-card-value {
+    font-size: 26px;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\BusinessDashboard\StatCards\StatCards.jsx ==========
+"use client";
+
+import {
+  FiEye,
+  FiMessageSquare,
+  FiPackage,
+  FiUsers,
+  FiArrowUpRight,
+} from "react-icons/fi";
+
+import "./StatCards.css";
+
+const stats = [
+  {
+    title: "Profile Views",
+    value: "2,842",
+    change: "18.6%",
+    icon: FiEye,
+    type: "blue",
+  },
+  {
+    title: "Enquiries",
+    value: "156",
+    change: "12.3%",
+    icon: FiMessageSquare,
+    type: "orange",
+  },
+  {
+    title: "Products Views",
+    value: "1,327",
+    change: "15.4%",
+    icon: FiPackage,
+    type: "purple",
+  },
+  {
+    title: "Total Leads",
+    value: "98",
+    change: "10.2%",
+    icon: FiUsers,
+    type: "green",
+  },
+];
+
+export default function StatCards() {
+  return (
+    <section className="stat-cards-grid">
+      {stats.map((stat) => {
+        const Icon = stat.icon;
+
+        return (
+          <article
+            className={`stat-card stat-card-${stat.type}`}
+            key={stat.title}
+          >
+            <div className="stat-card-top">
+              <div className="stat-card-icon">
+                <Icon />
+              </div>
+
+              <span className="stat-card-growth">
+                <FiArrowUpRight />
+                {stat.change}
+              </span>
+            </div>
+
+            <div className="stat-card-body">
+              <span className="stat-card-title">{stat.title}</span>
+
+              <strong className="stat-card-value">{stat.value}</strong>
+
+              <span className="stat-card-description">
+                Compared to last month
+              </span>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\home\SearchSection\SearchSection.css ==========
+/* =========================================================
+   HOMEPAGE SEARCH SECTION
+   Matches the BizConnect search UI reference
+========================================================= */
+
+.search-section {
+  width: 100%;
+  padding: 0 0 32px;
+  box-sizing: border-box;
+
+  /*
+    Makes the search card sit slightly over the
+    bottom of the hero section like the reference UI.
+  */
+  position: relative;
+  z-index: 5;
+  margin-top: -58px;
+}
+
+/* =========================================================
+   MAIN SEARCH CARD
+========================================================= */
+
+.search-card {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+
+  padding: 10px 28px 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5ebe8;
+  border-radius: 18px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.03);
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.search-tabs {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  margin-bottom: 16px;
+}
+
+.search-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-width: 108px;
+  height: 40px;
+
+  padding: 0 18px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: #737d79;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.search-tabs button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.search-tabs button:hover {
+  background: #f1f7f4;
+  color: #078b52;
+}
+
+.search-tabs button.active {
+  background: #078b52;
+  color: #ffffff;
+
+  box-shadow: 0 3px 8px rgba(7, 139, 82, 0.18);
+}
+
+.search-tabs button:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   SEARCH ROW
+========================================================= */
+
+.search-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    180px
+    100px;
+
+  gap: 10px;
+
+  align-items: center;
+}
+
+/* =========================================================
+   SEARCH INPUT
+========================================================= */
+
+.search-input {
+  position: relative;
+
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  border: 1px solid #e1e7e4;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-input:focus-within {
+  border-color: #078b52;
+
+  box-shadow: 0 0 0 3px rgba(7, 139, 82, 0.08);
+}
+
+.search-icon {
+  position: absolute;
+
+  left: 14px;
+
+  width: 17px;
+  height: 17px;
+
+  color: #89938f;
+
+  pointer-events: none;
+}
+
+.search-input input {
+  width: 100%;
+  height: 100%;
+
+  padding: 0 14px 0 42px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #18221f;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  box-sizing: border-box;
+}
+
+.search-input input::placeholder {
+  color: #929b98;
+}
+
+/* =========================================================
+   LOCATION
+========================================================= */
+
+.location-box {
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 12px;
+
+  border: 1px solid #e1e7e4;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #26322e;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.location-box svg {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+
+  color: #5e6965;
+}
+
+.location-box span {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.location-box:hover {
+  border-color: #078b52;
+  background: #f8fcfa;
+}
+
+/* =========================================================
+   SEARCH BUTTON
+========================================================= */
+
+.search-btn {
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #078b52;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.search-btn:hover {
+  background: #067746;
+
+  box-shadow: 0 4px 10px rgba(7, 139, 82, 0.18);
+}
+
+.search-btn:active {
+  transform: scale(0.98);
+}
+
+.search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   TRENDING SEARCHES
+========================================================= */
+
+.trending-searches {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 14px;
+
+  min-height: 30px;
+}
+
+.trending-searches > span {
+  flex-shrink: 0;
+
+  color: #424d49;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.trending-searches button {
+  padding: 6px 11px;
+
+  border: 1px solid #e4e9e7;
+  border-radius: 999px;
+
+  background: #f6f8f7;
+  color: #6d7773;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.trending-searches button:hover {
+  background: #edf8f2;
+
+  border-color: #078b52;
+
+  color: #078b52;
+}
+
+.no-trending-results {
+  color: #89938f;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+  .search-row {
+    grid-template-columns:
+      minmax(0, 1fr)
+      180px;
+
+    gap: 10px;
+  }
+
+  .search-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .search-section {
+    margin-top: -35px;
+    padding-bottom: 24px;
+  }
+
+  .search-card {
+    width: calc(100% - 20px);
+
+    padding: 10px 14px 18px;
+
+    border-radius: 14px;
+  }
+
+  .search-tabs {
+    overflow-x: auto;
+
+    gap: 4px;
+
+    margin-bottom: 12px;
+
+    scrollbar-width: none;
+  }
+
+  .search-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .search-tabs button {
+    min-width: 100px;
+
+    height: 38px;
+
+    padding: 0 13px;
+
+    font-size: 12px;
+  }
+
+  .search-row {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .search-input,
+  .location-box,
+  .search-btn {
+    width: 100%;
+
+    height: 48px;
+  }
+
+  .trending-searches {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 8px;
+  }
+
+  .trending-searches button {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .search-card {
+    width: calc(100% - 14px);
+
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .search-tabs button {
+    min-width: 92px;
+
+    padding: 0 10px;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\components\home\SearchSection\SearchSection.jsx ==========
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  FiSearch,
+  FiMapPin,
+  FiBriefcase,
+  FiTool,
+  FiShoppingBag,
+} from "react-icons/fi";
+
+import api from "@/services/api";
+import "./SearchSection.css";
+
+const FALLBACK_TRENDING = [
+  "Car Services",
+  "Dentist",
+  "Restaurants",
+  "Tiles",
+  "Interior Designer",
+  "AC Repair",
+  "Laptop",
+  "Salon",
+  "Hotel",
+  "Hospital",
+];
+
+const getArray = (response) => {
+  const payload = response?.data;
+
+  if (Array.isArray(payload)) {
+    return payload;
+  }
+
+  if (Array.isArray(payload?.data)) {
+    return payload.data;
+  }
+
+  if (Array.isArray(payload?.businesses)) {
+    return payload.businesses;
+  }
+
+  if (Array.isArray(payload?.services)) {
+    return payload.services;
+  }
+
+  if (Array.isArray(payload?.results)) {
+    return payload.results;
+  }
+
+  return [];
+};
+
+const getBusinessName = (item) =>
+  item?.businessName || item?.name || item?.title || "";
+
+const getServiceName = (item) =>
+  item?.serviceName || item?.name || item?.title || "";
+
+const getCategoryName = (item) => {
+  if (typeof item?.category === "string") {
+    return item.category;
+  }
+
+  return (
+    item?.category?.name || item?.category?.title || item?.categoryName || ""
+  );
+};
+
+const cleanText = (value) =>
+  String(value || "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+export default function SearchSection() {
+  const router = useRouter();
+
+  const [activeType, setActiveType] = useState("businesses");
+  const [searchText, setSearchText] = useState("");
+
+  const [businesses, setBusinesses] = useState([]);
+  const [services, setServices] = useState([]);
+
+  const [loadingData, setLoadingData] = useState(true);
+
+  /*
+   * Load REAL backend data once.
+   *
+   * This is only used to build the trending/search suggestions.
+   * Actual search is performed by /search.
+   */
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadSearchData = async () => {
+      try {
+        setLoadingData(true);
+
+        const [businessResponse, serviceResponse] = await Promise.allSettled([
+          api.get("/businesses", {
+            params: {
+              limit: 1000,
+            },
+          }),
+
+          api.get("/services", {
+            params: {
+              limit: 1000,
+            },
+          }),
+        ]);
+
+        if (cancelled) return;
+
+        if (businessResponse.status === "fulfilled") {
+          setBusinesses(getArray(businessResponse.value));
+        } else {
+          setBusinesses([]);
+        }
+
+        if (serviceResponse.status === "fulfilled") {
+          setServices(getArray(serviceResponse.value));
+        } else {
+          setServices([]);
+        }
+      } catch (error) {
+        console.error("Home search data error:", error);
+
+        if (!cancelled) {
+          setBusinesses([]);
+          setServices([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoadingData(false);
+        }
+      }
+    };
+
+    loadSearchData();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  /*
+   * Build suggestions ONLY from actual backend records.
+   *
+   * Example:
+   * If "Dentist" exists in the database,
+   * it can appear.
+   *
+   * If "Car Services" has no matching live data,
+   * it will not appear.
+   */
+  const availableTrending = useMemo(() => {
+    const source = activeType === "businesses" ? businesses : services;
+
+    const values = [];
+
+    source.forEach((item) => {
+      if (activeType === "businesses") {
+        const businessName = cleanText(getBusinessName(item));
+        const category = cleanText(getCategoryName(item));
+        const subCategory = cleanText(item?.subCategory);
+
+        if (businessName) values.push(businessName);
+        if (category) values.push(category);
+        if (subCategory) values.push(subCategory);
+      } else {
+        const serviceName = cleanText(getServiceName(item));
+        const category = cleanText(getCategoryName(item));
+
+        if (serviceName) values.push(serviceName);
+        if (category) values.push(category);
+      }
+    });
+
+    /*
+     * Match against the designed trending words where possible.
+     * This keeps the UI clean while ensuring the suggestion
+     * actually exists in backend data.
+     */
+    const matched = FALLBACK_TRENDING.filter((trend) => {
+      const trendLower = trend.toLowerCase();
+
+      return values.some((value) => {
+        const valueLower = value.toLowerCase();
+
+        return (
+          valueLower.includes(trendLower) || trendLower.includes(valueLower)
+        );
+      });
+    });
+
+    /*
+     * If none of the predefined suggestions exists,
+     * show real database values instead.
+     */
+    if (matched.length > 0) {
+      return matched.slice(0, 10);
+    }
+
+    return [...new Set(values)].filter(Boolean).slice(0, 10);
+  }, [activeType, businesses, services]);
+
+  const handleTabChange = (type) => {
+    setActiveType(type);
+
+    /*
+     * The user asked that clicking Businesses / Services
+     * should take them to the corresponding listing/search
+     * page instead of scrolling the home page.
+     *
+     * Products are intentionally left for the next phase.
+     */
+    if (type === "businesses") {
+      router.push("/search?type=businesses");
+      return;
+    }
+
+    if (type === "services") {
+      router.push("/search?type=services");
+      return;
+    }
+  };
+
+  const handleSearch = () => {
+    const query = searchText.trim();
+
+    /*
+     * Empty search:
+     * open the selected live listing.
+     */
+    if (!query) {
+      router.push(`/search?type=${activeType}`);
+      return;
+    }
+
+    router.push(`/search?q=${encodeURIComponent(query)}&type=${activeType}`);
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      handleSearch();
+    }
+  };
+
+  const handleTrendingClick = (value) => {
+    setSearchText(value);
+
+    router.push(`/search?q=${encodeURIComponent(value)}&type=${activeType}`);
+  };
+
+  return (
+    <section className="search-section">
+      <div className="search-card">
+        {/* ================================
+            SEARCH TYPE TABS
+        ================================= */}
+        <div className="search-tabs">
+          <button
+            type="button"
+            className={activeType === "businesses" ? "active" : ""}
+            onClick={() => handleTabChange("businesses")}
+          >
+            <FiBriefcase />
+            Businesses
+          </button>
+
+          <button
+            type="button"
+            className={activeType === "services" ? "active" : ""}
+            onClick={() => handleTabChange("services")}
+          >
+            <FiTool />
+            Services
+          </button>
+
+          <button
+            type="button"
+            className={activeType === "products" ? "active" : ""}
+            onClick={() => {
+              setActiveType("products");
+              router.push("/products");
+            }}
+          >
+            <FiShoppingBag />
+            Products
+          </button>
+        </div>
+
+        {/* ================================
+            SEARCH ROW
+        ================================= */}
+        <div className="search-row">
+          <div className="search-input">
+            <FiSearch className="search-icon" />
+
+            <input
+              type="text"
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={
+                activeType === "services"
+                  ? "Search services..."
+                  : activeType === "products"
+                    ? "Search products..."
+                    : "Search businesses..."
+              }
+              aria-label={`Search ${activeType}`}
+            />
+          </div>
+
+          <button
+            type="button"
+            className="location-box"
+            onClick={() => {
+              /*
+               * Location functionality can be connected
+               * to browser geolocation/backend later.
+               */
+              if (!navigator.geolocation) {
+                return;
+              }
+
+              navigator.geolocation.getCurrentPosition(
+                (position) => {
+                  console.log(
+                    "Current location:",
+                    position.coords.latitude,
+                    position.coords.longitude,
+                  );
+                },
+                (error) => {
+                  console.warn("Location permission denied:", error);
+                },
+              );
+            }}
+          >
+            <FiMapPin />
+            <span>Current Location</span>
+          </button>
+
+          <button
+            type="button"
+            className="search-btn"
+            onClick={handleSearch}
+            disabled={loadingData && false}
+          >
+            <FiSearch />
+            Search
+          </button>
+        </div>
+
+        {/* ================================
+            TRENDING / LIVE SUGGESTIONS
+        ================================= */}
+        <div className="trending-searches">
+          <span>Trending Searches:</span>
+
+          {availableTrending.length > 0 ? (
+            availableTrending.map((item) => (
+              <button
+                type="button"
+                key={item}
+                onClick={() => handleTrendingClick(item)}
+              >
+                {item}
+              </button>
+            ))
+          ) : (
+            <small className="no-trending-results">
+              No {activeType} available yet
+            </small>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\app\(public)\search\page.jsx ==========
+"use client";
+
+import { Suspense } from "react";
+import SearchResultsClient from "./SearchResultsClient";
+
+export default function SearchPage() {
+  return (
+    <Suspense>
+      <SearchResultsClient />
+    </Suspense>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\app\(public)\search\search.css ==========
+.search-page {
+  min-height: 100vh;
+  background: #fff;
+  color: #17201b;
+  padding-bottom: 50px;
+}
+
+.search-page-loading {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* SEARCH TOOLBAR */
+
+.search-toolbar {
+  width: calc(100% - 120px);
+  margin: 25px auto 0;
+  padding: 22px;
+  border: 1px solid #dce5df;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr 280px 170px;
+  gap: 12px;
+}
+
+.search-input-wrapper,
+.location-box {
+  height: 58px;
+  border: 1px solid #d7e0db;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  color: #75817b;
+}
+
+.search-input-wrapper svg,
+.location-box svg {
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+  color: #222;
+}
+
+.location-box {
+  justify-content: space-between;
+  color: #222;
+}
+
+.search-button {
+  height: 58px;
+  border: 0;
+  border-radius: 12px;
+  background: #07884f;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-button:hover {
+  background: #056f41;
+}
+
+.popular-searches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.popular-searches strong {
+  font-weight: 500;
+}
+
+.popular-searches button {
+  border: 1px solid #dce5df;
+  background: #f8faf9;
+  border-radius: 20px;
+  padding: 9px 15px;
+  cursor: pointer;
+  color: #50605a;
+}
+
+.popular-searches button:hover {
+  border-color: #07884f;
+  color: #07884f;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb {
+  width: calc(100% - 120px);
+  margin: 24px auto 10px;
+  color: #07884f;
+  font-size: 13px;
+  display: flex;
+  gap: 10px;
+}
+
+/* HEADING */
+
+.search-heading {
+  width: calc(100% - 120px);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-heading h1 {
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.search-heading h1 span {
+  color: #07884f;
+}
+
+.search-heading p {
+  color: #66736c;
+  margin: 0 0 15px;
+}
+
+.result-count {
+  color: #66736c;
+}
+
+/* TABS */
+
+.result-tabs {
+  width: calc(100% - 120px);
+  margin: 10px auto 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.result-tabs button {
+  border: 1px solid #d9e2dd;
+  background: white;
+  padding: 13px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #58655f;
+  font-weight: 600;
+}
+
+.result-tabs button.active {
+  background: #07884f;
+  color: white;
+  border-color: #07884f;
+}
+
+/* CONTENT */
+
+.search-content {
+  width: calc(100% - 120px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 180px minmax(500px, 1fr) 280px;
+  gap: 15px;
+  align-items: start;
+}
+
+/* FILTER */
+
+.filter-sidebar {
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+  padding: 15px;
+  background: white;
+}
+
+.filter-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #edf1ee;
+  padding-bottom: 12px;
+}
+
+.filter-title h3 {
+  margin: 0;
+}
+
+.filter-title button {
+  border: 0;
+  background: none;
+  color: #07884f;
+  cursor: pointer;
+}
+
+.filter-section {
+  padding: 17px 0;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.filter-section h4 {
+  margin: 0 0 12px;
+}
+
+.filter-section label {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.no-filter {
+  font-size: 13px;
+  color: #8a958f;
+}
+
+.apply-filter,
+.clear-filter {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.apply-filter {
+  background: #07884f;
+  color: white;
+  border: 1px solid #07884f;
+}
+
+.clear-filter {
+  background: white;
+  color: #07884f;
+  border: 1px solid #07884f;
+}
+
+/* RESULTS */
+
+.results-column {
+  min-width: 0;
+}
+
+.results-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.results-toolbar select {
+  border: 1px solid #dce5df;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: white;
+}
+
+.view-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.view-buttons button {
+  border: 1px solid #dce5df;
+  background: white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.view-buttons button.active {
+  background: #07884f;
+  color: white;
+}
+
+/* RESULT CARD */
+
+.result-card {
+  display: grid;
+  grid-template-columns: 165px 1fr 115px;
+  gap: 15px;
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 12px;
+  background: white;
+  min-height: 165px;
+}
+
+.result-image {
+  position: relative;
+  height: 145px;
+  cursor: pointer;
+}
+
+.result-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.verified {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #07884f;
+  color: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-info {
+  padding: 5px 0;
+}
+
+.result-name {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.result-name:hover {
+  color: #07884f;
+}
+
+.result-category {
+  color: #6d7772;
+  margin: 7px 0;
+}
+
+.rating {
+  color: #e7a800;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.rating small {
+  color: #727c77;
+}
+
+.result-location {
+  color: #617069;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.result-description {
+  color: #707a75;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+
+.heart-button,
+.call-button,
+.view-details {
+  min-height: 38px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.heart-button {
+  width: 38px;
+  align-self: flex-end;
+  border: 1px solid #dce5df;
+  background: white;
+}
+
+.call-button {
+  border: 1px solid #dce5df;
+  background: white;
+  color: #07884f;
+}
+
+.view-details {
+  border: 0;
+  background: #07884f;
+  color: white;
+  font-weight: 600;
+}
+
+.view-details:hover {
+  background: #056f41;
+}
+
+/* STATUS */
+
+.search-status,
+.search-error,
+.empty-results {
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.search-error {
+  color: #b42318;
+}
+
+.empty-results h3 {
+  margin-bottom: 5px;
+}
+
+/* MAP */
+
+.map-panel {
+  position: sticky;
+  top: 20px;
+  height: 690px;
+}
+
+.map-placeholder {
+  height: 100%;
+  border-radius: 12px;
+  border: 1px solid #dce5df;
+  background: linear-gradient(135deg, #edf5ed, #f5f5ee);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  color: #07884f;
+}
+
+.map-placeholder h3 {
+  color: #1e2923;
+  margin: 15px 0 5px;
+}
+
+.map-placeholder p {
+  color: #6e7973;
+  font-size: 14px;
+}
+
+/* PAGINATION */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 25px 0;
+}
+
+.pagination button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dce5df;
+  background: white;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.pagination button.active {
+  background: #07884f;
+  color: white;
+  border-color: #07884f;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .search-content {
+    grid-template-columns: 180px 1fr;
+  }
+
+  .map-panel {
+    display: none;
+  }
+
+  .search-form {
+    grid-template-columns: 1fr 220px 140px;
+  }
+}
+
+@media (max-width: 800px) {
+  .search-toolbar,
+  .breadcrumb,
+  .search-heading,
+  .result-tabs,
+  .search-content {
+    width: calc(100% - 30px);
+  }
+
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .search-content {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-sidebar {
+    display: none;
+  }
+
+  .result-card {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .result-image {
+    height: 120px;
+  }
+
+  .result-actions {
+    grid-column: 2;
+    flex-direction: row;
+  }
+
+  .search-heading {
+    display: block;
+  }
+}
+
+@media (max-width: 550px) {
+  .result-card {
+    grid-template-columns: 1fr;
+  }
+
+  .result-image {
+    height: 200px;
+  }
+
+  .result-actions {
+    grid-column: auto;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\app\(public)\search\SearchResultsClient.css ==========
+.search-results-page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #17211e;
+}
+
+.search-page-loading {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #078b52;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* =========================
+   TOP SEARCH
+========================= */
+
+.results-search-shell {
+  border-bottom: 1px solid #e5ebe8;
+  background: #ffffff;
+}
+
+.results-search-inner {
+  width: min(1380px, calc(100% - 40px));
+  min-height: 82px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 140px;
+  gap: 18px;
+  align-items: center;
+}
+
+.results-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #17211e;
+  text-decoration: none;
+}
+
+.results-logo-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #edf8f3;
+  font-size: 22px;
+}
+
+.results-logo strong {
+  display: block;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.results-logo small {
+  display: block;
+  margin-top: 4px;
+  color: #078b52;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.results-search-box {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid #dbe4e0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.results-search-box svg {
+  color: #75857f;
+  flex-shrink: 0;
+}
+
+.results-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #17211e;
+  font-size: 15px;
+}
+
+.results-search-button {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  background: #078b52;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.results-search-button:hover {
+  background: #067946;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.results-container {
+  width: min(1380px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 24px 0 60px;
+}
+
+/* =========================
+   TABS
+========================= */
+
+.results-type-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.results-type-tab {
+  min-height: 44px;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border: 1px solid #dce6e1;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #53635d;
+
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.results-type-tab span {
+  min-width: 22px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.results-type-tab.active {
+  background: #078b52;
+  border-color: #078b52;
+  color: #ffffff;
+}
+
+/* =========================
+   BREADCRUMB
+========================= */
+
+.results-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+
+  color: #72807b;
+  font-size: 14px;
+}
+
+.results-breadcrumb a {
+  color: #078b52;
+  text-decoration: none;
+}
+
+.results-breadcrumb strong {
+  color: #27332f;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.results-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.results-heading h1 {
+  margin: 0;
+  font-size: 31px;
+  line-height: 1.2;
+  color: #17211e;
+}
+
+.results-heading h1 span {
+  color: #078b52;
+}
+
+.results-heading p {
+  margin: 8px 0 0;
+  color: #697873;
+  font-size: 15px;
+}
+
+.results-count {
+  color: #65736e;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* =========================
+   MAIN GRID
+========================= */
+
+.results-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+/* =========================
+   FILTERS
+========================= */
+
+.results-filters {
+  border: 1px solid #dfe7e3;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 18px;
+  position: sticky;
+  top: 20px;
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #edf1ef;
+}
+
+.filter-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.filter-header button {
+  border: none;
+  background: transparent;
+  color: #078b52;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-section {
+  padding: 18px 0;
+  border-bottom: 1px solid #edf1ef;
+}
+
+.filter-section h4 {
+  margin: 0 0 13px;
+  font-size: 15px;
+}
+
+.filter-section label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 11px 0;
+  color: #56655f;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-section input {
+  accent-color: #078b52;
+}
+
+.apply-filter-button,
+.clear-filter-button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.apply-filter-button {
+  border: none;
+  background: #078b52;
+  color: #ffffff;
+}
+
+.clear-filter-button {
+  border: 1px solid #078b52;
+  background: #ffffff;
+  color: #078b52;
+}
+
+/* =========================
+   RESULTS MAIN
+========================= */
+
+.results-main {
+  min-width: 0;
+}
+
+.results-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.results-toolbar div {
+  color: #68766f;
+}
+
+.results-toolbar strong {
+  color: #17211e;
+}
+
+.results-toolbar select {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dce5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #26332e;
+}
+
+/* =========================
+   RESULT CARD
+========================= */
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.result-card {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 145px;
+  gap: 18px;
+
+  padding: 14px;
+
+  border: 1px solid #dfe7e3;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(18, 42, 32, 0.08);
+}
+
+.result-image-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.result-image {
+  width: 100%;
+  height: 150px;
+  display: block;
+  object-fit: cover;
+}
+
+.result-content {
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.result-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.result-title {
+  color: #17211e;
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.result-title:hover {
+  color: #078b52;
+}
+
+.verified-icon {
+  color: #078b52;
+  flex-shrink: 0;
+}
+
+.result-category {
+  margin-top: 5px;
+  color: #738079;
+  font-size: 14px;
+}
+
+.result-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: #35433e;
+  font-weight: 700;
+}
+
+.result-rating span {
+  color: #f3ad18;
+}
+
+.result-rating small {
+  color: #84908b;
+  font-weight: 400;
+}
+
+.result-location,
+.result-phone,
+.result-business {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: #5f6d67;
+  font-size: 14px;
+}
+
+.result-location svg,
+.result-phone svg,
+.result-business svg {
+  color: #078b52;
+  flex-shrink: 0;
+}
+
+.result-description {
+  margin: 12px 0 0;
+  color: #697873;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+}
+
+.view-details-button,
+.call-button {
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  border-radius: 8px;
+
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.view-details-button {
+  background: #078b52;
+  color: #ffffff;
+}
+
+.call-button {
+  border: 1px solid #078b52;
+  color: #078b52;
+  background: #ffffff;
+}
+
+/* =========================
+   MAP
+========================= */
+
+.results-map {
+  min-height: 520px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  border: 1px solid #dfe7e3;
+  border-radius: 14px;
+
+  background: linear-gradient(145deg, #eef8f2, #f7fbf8);
+
+  text-align: center;
+
+  position: sticky;
+  top: 20px;
+}
+
+.results-map > svg {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 15px;
+  color: #078b52;
+}
+
+.results-map h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.results-map p {
+  max-width: 230px;
+  margin: 8px 0 0;
+  color: #708079;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================
+   STATES
+========================= */
+
+.results-message,
+.results-error,
+.results-empty {
+  min-height: 220px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  border: 1px solid #e0e8e4;
+  border-radius: 14px;
+
+  text-align: center;
+}
+
+.results-message {
+  color: #078b52;
+}
+
+.results-error {
+  color: #d03939;
+}
+
+.results-error p {
+  margin: 8px 0 15px;
+  color: #727d78;
+}
+
+.results-error button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background: #078b52;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.results-empty svg {
+  width: 38px;
+  height: 38px;
+  color: #078b52;
+}
+
+.results-empty h3 {
+  margin: 12px 0 5px;
+}
+
+.results-empty p {
+  margin: 0;
+  color: #75827c;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+  .results-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .results-map {
+    display: none;
+  }
+
+  .result-card {
+    grid-template-columns: 170px minmax(0, 1fr) 130px;
+  }
+}
+
+@media (max-width: 850px) {
+  .results-search-inner {
+    grid-template-columns: 1fr;
+    padding: 16px 0;
+  }
+
+  .results-logo {
+    display: none;
+  }
+
+  .results-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .results-filters {
+    position: static;
+  }
+
+  .result-card {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+
+  .result-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .results-container,
+  .results-search-inner {
+    width: min(100% - 24px, 1380px);
+  }
+
+  .results-heading {
+    display: block;
+  }
+
+  .results-count {
+    margin-top: 10px;
+  }
+
+  .result-card {
+    grid-template-columns: 1fr;
+  }
+
+  .result-image {
+    height: 190px;
+  }
+
+  .result-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .results-type-tabs {
+    overflow-x: auto;
+  }
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\client\app\(public)\search\SearchResultsClient.jsx ==========
+"use client";
+import "./SearchResultsClient.css";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams, useRouter } from "next/navigation";
+
+import {
+  FiBriefcase,
+  FiTool,
+  FiSearch,
+  FiMapPin,
+  FiPhone,
+  FiArrowRight,
+  FiCheckCircle,
+} from "react-icons/fi";
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+
+const DEFAULT_IMAGE = "/images/businesses/automative/car-service-1.jpg";
+
+function getId(item) {
+  return item?._id || item?.id || item?.businessId || item?.serviceId || "";
+}
+
+function getImage(item) {
+  const image =
+    item?.logo ||
+    item?.image ||
+    item?.imageUrl ||
+    item?.banner ||
+    item?.coverImage ||
+    item?.images?.[0];
+
+  if (!image) return DEFAULT_IMAGE;
+
+  if (
+    typeof image === "string" &&
+    (image.startsWith("http://") || image.startsWith("https://"))
+  ) {
+    return image;
+  }
+
+  if (typeof image === "string" && image.startsWith("/")) {
+    return image;
+  }
+
+  return `http://localhost:5000/${String(image).replace(/^\/+/, "")}`;
+}
+
+function getBusinessName(item) {
+  return item?.businessName || item?.name || item?.title || "Business";
+}
+
+function getServiceName(item) {
+  return item?.serviceName || item?.name || item?.title || "Service";
+}
+
+function getCategoryName(item) {
+  if (typeof item?.category === "string") {
+    return item.category;
+  }
+
+  return (
+    item?.category?.name ||
+    item?.category?.title ||
+    item?.categoryName ||
+    item?.businessType ||
+    "General"
+  );
+}
+
+function getCity(item) {
+  return (
+    item?.city ||
+    item?.location?.city ||
+    item?.address?.city ||
+    item?.business?.city ||
+    "Pune"
+  );
+}
+
+function getRating(item) {
+  const value = item?.rating ?? item?.averageRating ?? item?.ratings ?? 0;
+
+  const number = Number(value);
+
+  return Number.isFinite(number) ? number.toFixed(1) : "0.0";
+}
+
+function getBusinessHref(item) {
+  const id = getId(item);
+
+  return id ? `/businesses/${encodeURIComponent(String(id))}` : "/businesses";
+}
+
+function getServiceHref(item) {
+  const slug = item?.slug || item?.serviceSlug || getId(item);
+
+  return slug ? `/services/${encodeURIComponent(String(slug))}` : "/services";
+}
+
+function extractArray(payload, key) {
+  if (Array.isArray(payload)) {
+    return payload;
+  }
+
+  if (Array.isArray(payload?.data)) {
+    return payload.data;
+  }
+
+  if (Array.isArray(payload?.[key])) {
+    return payload[key];
+  }
+
+  if (Array.isArray(payload?.results)) {
+    return payload.results;
+  }
+
+  return [];
+}
+
+async function fetchLiveData(endpoint) {
+  const url = `${API_BASE}${endpoint}`;
+
+  console.log("[BizConnect Search] Fetching:", url);
+
+  const response = await fetch(url, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
+
+  const text = await response.text();
+
+  let json = {};
+
+  try {
+    json = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error(`Invalid JSON response from ${endpoint}`);
+  }
+
+  console.log(`[BizConnect Search] ${endpoint} response:`, json);
+
+  if (!response.ok) {
+    throw new Error(
+      `${endpoint} returned ${response.status}: ${
+        json?.message || "API request failed"
+      }`,
+    );
+  }
+
+  return json;
+}
+
+export default function SearchResultsClient() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const query = searchParams.get("q") || "";
+
+  const requestedType = searchParams.get("type") || "businesses";
+
+  const type = requestedType === "services" ? "services" : "businesses";
+
+  const [businesses, setBusinesses] = useState([]);
+  const [services, setServices] = useState([]);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const [selectedCity, setSelectedCity] = useState("");
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [openNow, setOpenNow] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadResults() {
+      setLoading(true);
+      setError("");
+
+      try {
+        const params = new URLSearchParams();
+
+        // IMPORTANT:
+        // Send the user's actual search to the backend
+        if (query.trim()) {
+          params.set("search", query.trim());
+        }
+
+        // Send selected city to backend
+        if (selectedCity.trim()) {
+          params.set("city", selectedCity.trim());
+        }
+
+        params.set("page", "1");
+        params.set("limit", "100");
+
+        const endpoint =
+          type === "businesses"
+            ? `/businesses?${params.toString()}`
+            : `/services?${params.toString()}`;
+
+        const response = await fetchLiveData(endpoint);
+
+        if (cancelled) return;
+
+        if (type === "businesses") {
+          setBusinesses(extractArray(response, "businesses"));
+        } else {
+          setServices(extractArray(response, "services"));
+        }
+      } catch (err) {
+        console.error("[BizConnect Search] API error:", err);
+
+        if (!cancelled) {
+          setError(err?.message || "Unable to load live results.");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadResults();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [type, query, selectedCity]);
+
+  const activeData = type === "businesses" ? businesses : services;
+
+  const filteredResults = useMemo(() => {
+    let result = [...activeData];
+
+    const search = query.trim().toLowerCase();
+
+    /*
+     * Local search filtering.
+     * This keeps search working even if backend search
+     * query parameters differ.
+     */
+    if (search) {
+      result = result.filter((item) => {
+        const searchableText =
+          type === "businesses"
+            ? [
+                item?.businessName,
+                item?.ownerName,
+                item?.category,
+                item?.subCategory,
+                item?.description,
+                item?.address,
+                item?.addressLine1,
+                item?.city,
+                item?.state,
+              ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase()
+            : [
+                item?.serviceName,
+                item?.description,
+                item?.category?.name,
+                item?.category?.title,
+                item?.business?.businessName,
+                item?.business?.city,
+                item?.business?.state,
+              ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+
+        return searchableText.includes(search);
+      });
+    }
+
+    if (selectedCity) {
+      result = result.filter((item) =>
+        getCity(item).toLowerCase().includes(selectedCity.toLowerCase()),
+      );
+    }
+
+    if (verifiedOnly) {
+      result = result.filter(
+        (item) =>
+          item?.isVerified === true ||
+          item?.verified === true ||
+          item?.verificationStatus === "verified",
+      );
+    }
+
+    if (openNow) {
+      result = result.filter(
+        (item) =>
+          item?.isOpen === true ||
+          item?.openNow === true ||
+          String(item?.status || "")
+            .toLowerCase()
+            .includes("open"),
+      );
+    }
+
+    return result;
+  }, [activeData, query, type, selectedCity, verifiedOnly, openNow]);
+
+  const cities = useMemo(() => {
+    const values = activeData.map(getCity).filter(Boolean);
+
+    return [...new Set(values)].sort();
+  }, [activeData]);
+
+  const pageTitle = query.trim()
+    ? query
+    : type === "businesses"
+      ? "All Businesses"
+      : "All Services";
+
+  function switchType(newType) {
+    const params = new URLSearchParams();
+
+    if (query.trim()) {
+      params.set("q", query.trim());
+    }
+
+    params.set("type", newType);
+
+    router.push(`/search?${params.toString()}`);
+  }
+
+  function clearFilters() {
+    setSelectedCity("");
+    setVerifiedOnly(false);
+    setOpenNow(false);
+  }
+
+  return (
+    <main className="search-results-page">
+      {/* TOP SEARCH AREA */}
+      <section className="results-search-shell">
+        <div className="results-search-inner">
+          <Link href="/" className="results-logo">
+            <span className="results-logo-icon">ðŸ“</span>
+
+            <span>
+              <strong>BizConnect</strong>
+              <small>INDIA</small>
+            </span>
+          </Link>
+
+          <div className="results-search-box">
+            <FiSearch />
+
+            <input
+              value={query}
+              readOnly
+              placeholder="Search businesses, services..."
+            />
+          </div>
+
+          <button
+            type="button"
+            className="results-search-button"
+            onClick={() => {
+              router.push(`/?search=${encodeURIComponent(query)}`);
+            }}
+          >
+            <FiSearch />
+            Search
+          </button>
+        </div>
+      </section>
+
+      {/* MAIN */}
+      <section className="results-container">
+        {/* TABS */}
+        <div className="results-type-tabs">
+          <button
+            type="button"
+            className={
+              type === "businesses"
+                ? "results-type-tab active"
+                : "results-type-tab"
+            }
+            onClick={() => switchType("businesses")}
+          >
+            <FiBriefcase />
+            Businesses
+            <span>
+              {type === "businesses"
+                ? filteredResults.length
+                : businesses.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={
+              type === "services"
+                ? "results-type-tab active"
+                : "results-type-tab"
+            }
+            onClick={() => switchType("services")}
+          >
+            <FiTool />
+            Services
+            <span>
+              {type === "services" ? filteredResults.length : services.length}
+            </span>
+          </button>
+        </div>
+
+        {/* BREADCRUMB */}
+        <div className="results-breadcrumb">
+          <Link href="/">Home</Link>
+          <span>â€º</span>
+          <span>Search</span>
+          <span>â€º</span>
+          <strong>{pageTitle}</strong>
+        </div>
+
+        {/* HEADING */}
+        <div className="results-heading">
+          <div>
+            <h1>
+              {pageTitle}
+              <span> near Pune, Maharashtra</span>
+            </h1>
+
+            <p>
+              Showing results for{" "}
+              <strong>
+                {type === "businesses" ? "Businesses" : "Services"}
+              </strong>
+            </p>
+          </div>
+
+          <div className="results-count">
+            {loading ? "Loading..." : `${filteredResults.length} results found`}
+          </div>
+        </div>
+
+        {/* CONTENT */}
+        <div className="results-layout">
+          {/* FILTERS */}
+          <aside className="results-filters">
+            <div className="filter-header">
+              <h3>Filters</h3>
+
+              <button type="button" onClick={clearFilters}>
+                Clear All
+              </button>
+            </div>
+
+            <div className="filter-section">
+              <h4>Search Type</h4>
+
+              <label>
+                <input
+                  type="radio"
+                  checked={type === "businesses"}
+                  onChange={() => switchType("businesses")}
+                />
+                Businesses
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  checked={type === "services"}
+                  onChange={() => switchType("services")}
+                />
+                Services
+              </label>
+            </div>
+
+            <div className="filter-section">
+              <h4>Location</h4>
+
+              <label>
+                <input
+                  type="radio"
+                  checked={!selectedCity}
+                  onChange={() => setSelectedCity("")}
+                />
+                All Locations
+              </label>
+
+              {cities.map((city) => (
+                <label key={city}>
+                  <input
+                    type="radio"
+                    checked={selectedCity === city}
+                    onChange={() => setSelectedCity(city)}
+                  />
+                  {city}
+                </label>
+              ))}
+            </div>
+
+            <div className="filter-section">
+              <h4>More Filters</h4>
+
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={verifiedOnly}
+                  onChange={(e) => setVerifiedOnly(e.target.checked)}
+                />
+                Verified Only
+              </label>
+
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={openNow}
+                  onChange={(e) => setOpenNow(e.target.checked)}
+                />
+                Open Now
+              </label>
+            </div>
+
+            <button
+              type="button"
+              className="apply-filter-button"
+              onClick={() => {}}
+            >
+              Apply Filters
+            </button>
+
+            <button
+              type="button"
+              className="clear-filter-button"
+              onClick={clearFilters}
+            >
+              Clear All Filters
+            </button>
+          </aside>
+
+          {/* RESULTS */}
+          <section className="results-main">
+            <div className="results-toolbar">
+              <div>
+                <strong>{filteredResults.length}</strong> results
+              </div>
+
+              <select defaultValue="relevance">
+                <option value="relevance">Sort by: Relevance</option>
+                <option value="rating">Rating</option>
+                <option value="name">Name</option>
+              </select>
+            </div>
+
+            {loading && (
+              <div className="results-message">Loading live {type}...</div>
+            )}
+
+            {!loading && error && (
+              <div className="results-error">
+                <strong>Unable to load live results</strong>
+
+                <p>{error}</p>
+
+                <button type="button" onClick={() => window.location.reload()}>
+                  Try Again
+                </button>
+              </div>
+            )}
+
+            {!loading && !error && filteredResults.length === 0 && (
+              <div className="results-empty">
+                <FiSearch />
+
+                <h3>No {type} found</h3>
+
+                <p>Try another search or remove some filters.</p>
+              </div>
+            )}
+
+            {!loading && !error && filteredResults.length > 0 && (
+              <div className="results-list">
+                {filteredResults.map((item) => {
+                  const id = getId(item);
+
+                  const name =
+                    type === "businesses"
+                      ? getBusinessName(item)
+                      : getServiceName(item);
+
+                  const href =
+                    type === "businesses"
+                      ? getBusinessHref(item)
+                      : getServiceHref(item);
+
+                  return (
+                    <article
+                      key={id || `${name}-${Math.random()}`}
+                      className="result-card"
+                    >
+                      <Link href={href} className="result-image-link">
+                        <img
+                          src={getImage(item)}
+                          alt={name}
+                          className="result-image"
+                          onError={(e) => {
+                            e.currentTarget.src = DEFAULT_IMAGE;
+                          }}
+                        />
+                      </Link>
+
+                      <div className="result-content">
+                        <div className="result-title-row">
+                          <Link href={href} className="result-title">
+                            {name}
+                          </Link>
+
+                          {(item?.verified || item?.isVerified) && (
+                            <FiCheckCircle className="verified-icon" />
+                          )}
+                        </div>
+
+                        <div className="result-category">
+                          {getCategoryName(item)}
+                        </div>
+
+                        <div className="result-rating">
+                          <span>â˜…</span>
+                          {getRating(item)}
+
+                          <small>
+                            ({item?.totalReviews || item?.reviews || 0} reviews)
+                          </small>
+                        </div>
+
+                        <div className="result-location">
+                          <FiMapPin />
+
+                          <span>
+                            {getCity(item)}
+                            {item?.state ? `, ${item.state}` : ""}
+                          </span>
+                        </div>
+
+                        {type === "businesses" && item?.phone && (
+                          <div className="result-phone">
+                            <FiPhone />
+                            {item.phone || item.mobile}
+                          </div>
+                        )}
+
+                        {type === "services" && item?.business && (
+                          <div className="result-business">
+                            <FiBriefcase />
+                            {item.business?.businessName ||
+                              "BizConnect Business"}
+                          </div>
+                        )}
+
+                        <p className="result-description">
+                          {item?.description ||
+                            `Explore ${name} on BizConnect.`}
+                        </p>
+                      </div>
+
+                      <div className="result-actions">
+                        <Link href={href} className="view-details-button">
+                          View Details
+                          <FiArrowRight />
+                        </Link>
+
+                        {type === "businesses" &&
+                          (item?.phone || item?.mobile) && (
+                            <a
+                              href={`tel:${item.phone || item.mobile}`}
+                              className="call-button"
+                            >
+                              <FiPhone />
+                              Call
+                            </a>
+                          )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
+          {/* MAP PLACEHOLDER */}
+          <aside className="results-map">
+            <FiMapPin />
+
+            <h3>
+              {type === "businesses" ? "Businesses" : "Services"} near Pune
+            </h3>
+
+            <p>
+              Map results can be connected to your existing map component using
+              live result coordinates.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\server\controllers\service.controller.js ==========
+const mongoose = require("mongoose");
+const Service = require("../models/Service");
+const Business = require("../models/Business");
+const Category = require("../models/Category");
+
+const isObjectId = (value) => mongoose.Types.ObjectId.isValid(value);
+
+const toBoolean = (value, fallback = true) => {
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value === "boolean") return value;
+  return String(value).toLowerCase() === "true";
+};
+
+const makeSlug = (value) =>
+  String(value || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const makeServiceCode = async () => {
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    const code = `SER-${Math.floor(10000 + Math.random() * 90000)}`;
+    const exists = await Service.exists({ serviceCode: code });
+    if (!exists) return code;
+  }
+
+  return `SER-${Date.now().toString().slice(-8)}`;
+};
+
+const populateService = (query) =>
+  query
+    .populate("category", "name title categoryName slug")
+    .populate("business", "businessName email mobile city state");
+
+const normalizeService = (service) => {
+  if (!service) return service;
+
+  const item =
+    typeof service.toObject === "function" ? service.toObject() : service;
+
+  return {
+    ...item,
+    id: item._id,
+    serviceCode: item.serviceCode || `SER-${String(item._id).slice(-5)}`,
+    image: item.image || item.images?.[0] || "",
+    price: Number(item.price || 0),
+    status: item.status !== false,
+    approvalStatus: item.approvalStatus || "Pending",
+  };
+};
+
+const buildFilters = async ({
+  search = "",
+  category = "all",
+  business = "all",
+  status = "all",
+  approval = "all",
+}) => {
+  const query = {};
+
+  if (search.trim()) {
+    const regex = new RegExp(search.trim(), "i");
+    const [businesses, categories] = await Promise.all([
+      Business.find({
+        $or: [{ businessName: regex }, { email: regex }],
+      }).select("_id"),
+      Category.find({
+        $or: [{ name: regex }, { title: regex }, { categoryName: regex }],
+      }).select("_id"),
+    ]);
+
+    query.$or = [
+      { serviceName: regex },
+      { serviceCode: regex },
+      { description: regex },
+      { business: { $in: businesses.map((x) => x._id) } },
+      { category: { $in: categories.map((x) => x._id) } },
+    ];
+  }
+
+  if (category !== "all" && category !== "All Categories") {
+    if (isObjectId(category)) query.category = category;
+    else query.category = "__no_matching_category__";
+  }
+
+  if (business !== "all" && business !== "All Businesses") {
+    if (isObjectId(business)) query.business = business;
+    else query.business = "__no_matching_business__";
+  }
+
+  if (status === "active") query.status = true;
+  if (status === "inactive") query.status = false;
+
+  if (approval === "approved") query.approvalStatus = "Approved";
+  if (approval === "pending") query.approvalStatus = "Pending";
+  if (approval === "rejected") query.approvalStatus = "Rejected";
+
+  return query;
+};
+
+exports.getServices = async (req, res) => {
+  try {
+    const {
+      search = "",
+      category = "all",
+      business = "all",
+      status = "all",
+      approval = "all",
+      page = 1,
+      limit = 10,
+    } = req.query;
+
+    const currentPage = Math.max(Number(page) || 1, 1);
+    const pageLimit = Math.min(Math.max(Number(limit) || 10, 1), 100);
+    const query = await buildFilters({
+      search,
+      category,
+      business,
+      status,
+      approval,
+    });
+
+    const [total, rows, stats, categories, businesses] = await Promise.all([
+      Service.countDocuments(query),
+      populateService(
+        Service.find(query)
+          .sort({ createdAt: -1 })
+          .skip((currentPage - 1) * pageLimit)
+          .limit(pageLimit),
+      ),
+      Promise.all([
+        Service.countDocuments({}),
+        Service.countDocuments({ status: true }),
+        Service.countDocuments({
+          $or: [
+            { approvalStatus: "Pending" },
+            { approvalStatus: { $exists: false } },
+            { approvalStatus: null },
+            { approvalStatus: "" },
+          ],
+        }),
+        Service.countDocuments({ approvalStatus: "Rejected" }),
+        Service.countDocuments({ status: false }),
+      ]),
+      Category.find({ status: { $ne: false } })
+        .select("_id name title categoryName slug")
+        .sort({ name: 1, title: 1 })
+        .lean(),
+      Business.find({ isActive: { $ne: false } })
+        .select("_id businessName email city state")
+        .sort({ businessName: 1 })
+        .lean(),
+    ]);
+
+    const data = rows.map(normalizeService);
+    const [
+      totalServices,
+      activeServices,
+      pendingApproval,
+      rejectedServices,
+      inactiveServices,
+    ] = stats;
+
+    return res.status(200).json({
+      success: true,
+      data,
+      stats: {
+        totalServices,
+        activeServices,
+        pendingApproval,
+        rejectedServices,
+        inactiveServices,
+      },
+      filters: {
+        categories,
+        businesses,
+      },
+      pagination: {
+        total,
+        page: currentPage,
+        limit: pageLimit,
+        totalPages: Math.max(Math.ceil(total / pageLimit), 1),
+      },
+    });
+  } catch (error) {
+    console.error("Admin Services GET Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Failed to load services",
+    });
+  }
+};
+
+exports.getServiceById = async (req, res) => {
+  try {
+    const key = String(req.params.id || "").trim();
+
+    if (!key) {
+      return res.status(400).json({
+        success: false,
+        message: "Service identifier is required",
+      });
+    }
+
+    let service = null;
+
+    // =====================================================
+    // 1. MONGODB OBJECT ID
+    // =====================================================
+
+    if (isObjectId(key)) {
+      service = await populateService(Service.findById(key));
+    }
+
+    // =====================================================
+    // 2. EXACT SLUG
+    // =====================================================
+
+    if (!service) {
+      service = await populateService(
+        Service.findOne({
+          slug: key,
+        }).sort({ createdAt: -1 }),
+      );
+    }
+
+    // =====================================================
+    // 3. SLUG PREFIX
+    //
+    // car-service
+    // car-service-123456
+    // =====================================================
+
+    if (!service) {
+      const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      service = await populateService(
+        Service.findOne({
+          slug: new RegExp(`^${escapedKey}(?:-|$)`, "i"),
+        }).sort({ createdAt: -1 }),
+      );
+    }
+
+    // =====================================================
+    // 4. CONVERT URL SLUG TO NAME
+    //
+    // car-service
+    // =>
+    // Car Service
+    // =====================================================
+
+    const serviceName = key.replace(/-/g, " ").replace(/\s+/g, " ").trim();
+
+    const escapedName = serviceName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    // =====================================================
+    // 5. SEARCH ALL COMMON SERVICE NAME FIELDS
+    // =====================================================
+
+    if (!service) {
+      service = await populateService(
+        Service.findOne({
+          $or: [
+            {
+              serviceName: new RegExp(`^${escapedName}$`, "i"),
+            },
+            {
+              name: new RegExp(`^${escapedName}$`, "i"),
+            },
+            {
+              title: new RegExp(`^${escapedName}$`, "i"),
+            },
+            {
+              service: new RegExp(`^${escapedName}$`, "i"),
+            },
+          ],
+        }).sort({ createdAt: -1 }),
+      );
+    }
+
+    // =====================================================
+    // 6. CASE-INSENSITIVE PARTIAL NAME SEARCH
+    //
+    // Extra fallback:
+    // Car Service
+    // Car service
+    // car service
+    // =====================================================
+
+    if (!service) {
+      service = await populateService(
+        Service.findOne({
+          $or: [
+            {
+              serviceName: new RegExp(escapedName, "i"),
+            },
+            {
+              name: new RegExp(escapedName, "i"),
+            },
+            {
+              title: new RegExp(escapedName, "i"),
+            },
+            {
+              service: new RegExp(escapedName, "i"),
+            },
+          ],
+        }).sort({ createdAt: -1 }),
+      );
+    }
+
+    // =====================================================
+    // 7. STILL NOT FOUND
+    // =====================================================
+
+    if (!service) {
+      console.log("======================================");
+      console.log("SERVICE NOT FOUND");
+      console.log("Requested key:", key);
+      console.log("Converted name:", serviceName);
+      console.log("======================================");
+
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+        requestedService: key,
+      });
+    }
+
+    // =====================================================
+    // 8. SUCCESS
+    // =====================================================
+
+    const normalized = normalizeService(service);
+
+    console.log("======================================");
+    console.log("SERVICE FOUND");
+    console.log("Requested:", key);
+    console.log("Service:", normalized);
+    console.log("======================================");
+
+    return res.status(200).json({
+      success: true,
+      data: normalized,
+    });
+  } catch (error) {
+    console.error("Public Service GET Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Failed to load service",
+    });
+  }
+};
+
+exports.createService = async (req, res) => {
+  try {
+    const {
+      serviceName,
+      category,
+      business,
+      price,
+      priceUnit,
+      description,
+      image,
+      images,
+      status,
+      approvalStatus,
+      featured,
+    } = req.body;
+
+    if (!serviceName?.trim()) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Service name is required" });
+    }
+
+    if (!isObjectId(category)) {
+      return res
+        .status(400)
+        .json({ success: false, message: "A valid category is required" });
+    }
+
+    if (!isObjectId(business)) {
+      return res
+        .status(400)
+        .json({ success: false, message: "A valid business is required" });
+    }
+
+    const [categoryExists, businessExists] = await Promise.all([
+      Category.exists({ _id: category }),
+      Business.exists({ _id: business }),
+    ]);
+
+    if (!categoryExists) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Category not found" });
+    }
+
+    if (!businessExists) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Business not found" });
+    }
+
+    const cleanName = serviceName.trim();
+    const baseSlug = makeSlug(cleanName) || "service";
+    const slug = `${baseSlug}-${Date.now()}`;
+    const serviceCode = await makeServiceCode();
+
+    const service = await Service.create({
+      serviceName: cleanName,
+      serviceCode,
+      slug,
+      category,
+      business,
+      price: Number(price || 0),
+      priceUnit: String(priceUnit || "Starting").trim(),
+      description: String(description || "").trim(),
+      image: String(image || "").trim(),
+      images: Array.isArray(images) ? images.filter(Boolean) : [],
+      status: toBoolean(status, true),
+      approvalStatus: ["Approved", "Pending", "Rejected"].includes(
+        approvalStatus,
+      )
+        ? approvalStatus
+        : "Pending",
+      featured: toBoolean(featured, false),
+    });
+
+    const populated = await populateService(Service.findById(service._id));
+
+    return res.status(201).json({
+      success: true,
+      message: "Service created successfully",
+      data: normalizeService(populated),
+    });
+  } catch (error) {
+    console.error("Admin Service CREATE Error:", error);
+
+    if (error.code === 11000) {
+      return res.status(409).json({
+        success: false,
+        message: "A service with this unique value already exists",
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Failed to create service",
+    });
+  }
+};
+
+exports.updateService = async (req, res) => {
+  try {
+    if (!isObjectId(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service ID",
+      });
+    }
+
+    const update = { ...req.body };
+
+    if (update.category !== undefined) {
+      if (!isObjectId(update.category)) {
+        return res
+          .status(400)
+          .json({ success: false, message: "Invalid category ID" });
+      }
+      if (!(await Category.exists({ _id: update.category }))) {
+        return res
+          .status(400)
+          .json({ success: false, message: "Category not found" });
+      }
+    }
+
+    if (update.business !== undefined) {
+      if (!isObjectId(update.business)) {
+        return res
+          .status(400)
+          .json({ success: false, message: "Invalid business ID" });
+      }
+      if (!(await Business.exists({ _id: update.business }))) {
+        return res
+          .status(400)
+          .json({ success: false, message: "Business not found" });
+      }
+    }
+
+    if (update.price !== undefined) update.price = Number(update.price || 0);
+    if (update.status !== undefined) update.status = toBoolean(update.status);
+    if (update.featured !== undefined)
+      update.featured = toBoolean(update.featured);
+
+    if (update.approvalStatus !== undefined) {
+      if (
+        !["Approved", "Pending", "Rejected"].includes(update.approvalStatus)
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid approval status",
+        });
+      }
+    }
+
+    if (update.serviceName !== undefined) {
+      update.serviceName = String(update.serviceName).trim();
+      if (!update.serviceName) {
+        return res
+          .status(400)
+          .json({ success: false, message: "Service name cannot be empty" });
+      }
+    }
+
+    const service = await Service.findByIdAndUpdate(req.params.id, update, {
+      new: true,
+      runValidators: true,
+    });
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    const populated = await populateService(Service.findById(service._id));
+
+    return res.status(200).json({
+      success: true,
+      message: "Service updated successfully",
+      data: normalizeService(populated),
+    });
+  } catch (error) {
+    console.error("Admin Service UPDATE Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Failed to update service",
+    });
+  }
+};
+
+exports.toggleServiceStatus = async (req, res) => {
+  try {
+    if (!isObjectId(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service ID",
+      });
+    }
+
+    const service = await Service.findById(req.params.id);
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    service.status = !service.status;
+    await service.save();
+
+    const populated = await populateService(Service.findById(service._id));
+
+    return res.status(200).json({
+      success: true,
+      message: service.status ? "Service activated" : "Service hidden",
+      data: normalizeService(populated),
+    });
+  } catch (error) {
+    console.error("Admin Service STATUS Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Failed to update service status",
+    });
+  }
+};
+
+exports.deleteService = async (req, res) => {
+  try {
+    if (!isObjectId(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service ID",
+      });
+    }
+
+    const service = await Service.findByIdAndDelete(req.params.id);
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Service deleted successfully",
+      id: req.params.id,
+    });
+  } catch (error) {
+    console.error("Admin Service DELETE Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Failed to delete service",
+    });
+  }
+};
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\server\controllers\product.controller.js ==========
+const Product = require("../models/Product");
+const uploadToCloudinary = require("../utils/uploadToCloudinary");
+
+// ==========================================
+// HELPER
+// ==========================================
+
+const createSlug = (value) => {
+  return String(value || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+};
+
+const calculateDiscount = (price, originalPrice) => {
+  const currentPrice = Number(price);
+  const oldPrice = Number(originalPrice);
+
+  if (!oldPrice || oldPrice <= currentPrice) {
+    return 0;
+  }
+
+  return Math.round(((oldPrice - currentPrice) / oldPrice) * 100);
+};
+
+// ==========================================
+// CREATE PRODUCT
+// ==========================================
+
+exports.createProduct = async (req, res) => {
+  try {
+    const businessId = req.user?.id;
+
+    if (!businessId) {
+      return res.status(401).json({
+        success: false,
+        message: "Business authentication required",
+      });
+    }
+
+    let imageUrls = [];
+
+    if (req.files && req.files.length > 0) {
+      for (const file of req.files) {
+        const uploadedImage = await uploadToCloudinary(file, "products");
+
+        imageUrls.push(uploadedImage.secure_url);
+      }
+    }
+
+    const {
+      productName,
+      category,
+      description,
+      brand,
+      sku,
+      price,
+      originalPrice,
+      discount,
+      stock,
+      availability,
+      status,
+    } = req.body;
+
+    if (!productName || !category || price === undefined) {
+      return res.status(400).json({
+        success: false,
+        message: "Product name, category and price are required",
+      });
+    }
+
+    const slug = `${createSlug(productName)}-${Date.now()}`;
+
+    const product = await Product.create({
+      productName,
+      slug,
+      category,
+      business: businessId,
+      description: description || "",
+      brand: brand || "",
+      sku: sku || undefined,
+      images: imageUrls,
+      price: Number(price),
+      originalPrice: Number(originalPrice || 0),
+      discount:
+        discount !== undefined
+          ? Number(discount)
+          : calculateDiscount(price, originalPrice),
+      stock: Number(stock || 0),
+      availability: availability || "In Stock",
+      status:
+        status === undefined ? true : status === true || status === "true",
+    });
+
+    const populatedProduct = await Product.findById(product._id)
+      .populate("category")
+      .populate("business");
+
+    return res.status(201).json({
+      success: true,
+      message: "Product created successfully",
+      data: populatedProduct,
+    });
+  } catch (error) {
+    console.error("Create Product Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: error.message,
+    });
+  }
+};
+
+// ==========================================
+// GET BUSINESS PRODUCTS
+// ==========================================
+
+exports.getBusinessProducts = async (req, res) => {
+  try {
+    const businessId = req.user?.id;
+
+    if (!businessId) {
+      return res.status(401).json({
+        success: false,
+        message: "Business authentication required",
+      });
+    }
+
+    const {
+      search = "",
+      category = "all",
+      status = "all",
+      stockStatus = "all",
+      page = 1,
+      limit = 7,
+    } = req.query;
+
+    const currentPage = Math.max(Number(page), 1);
+    const pageLimit = Math.max(Number(limit), 1);
+
+    const query = {
+      business: businessId,
+    };
+
+    // ==========================================
+    // SEARCH
+    // ==========================================
+
+    if (search.trim()) {
+      query.$or = [
+        {
+          productName: {
+            $regex: search.trim(),
+            $options: "i",
+          },
+        },
+        {
+          sku: {
+            $regex: search.trim(),
+            $options: "i",
+          },
+        },
+        {
+          brand: {
+            $regex: search.trim(),
+            $options: "i",
+          },
+        },
+      ];
+    }
+
+    // ==========================================
+    // CATEGORY
+    // ==========================================
+
+    if (category !== "all") {
+      query.category = category;
+    }
+
+    // ==========================================
+    // STATUS
+    // ==========================================
+
+    if (status === "active") {
+      query.status = true;
+    }
+
+    if (status === "inactive") {
+      query.status = false;
+    }
+
+    // ==========================================
+    // STOCK STATUS
+    // ==========================================
+
+    if (stockStatus === "in-stock") {
+      query.availability = "In Stock";
+    }
+
+    if (stockStatus === "limited") {
+      query.availability = "Limited Stock";
+    }
+
+    if (stockStatus === "out-of-stock") {
+      query.availability = "Out of Stock";
+    }
+
+    const total = await Product.countDocuments(query);
+
+    const products = await Product.find(query)
+      .populate("category")
+      .sort({ updatedAt: -1 })
+      .skip((currentPage - 1) * pageLimit)
+      .limit(pageLimit);
+
+    // ==========================================
+    // DASHBOARD STATISTICS
+    // ==========================================
+
+    const [totalProducts, activeProducts, inactiveProducts, totalViewsResult] =
+      await Promise.all([
+        Product.countDocuments({
+          business: businessId,
+        }),
+
+        Product.countDocuments({
+          business: businessId,
+          status: true,
+        }),
+
+        Product.countDocuments({
+          business: businessId,
+          status: false,
+        }),
+
+        Product.aggregate([
+          {
+            $match: {
+              business: businessId,
+            },
+          },
+          {
+            $group: {
+              _id: null,
+              totalViews: {
+                $sum: "$views",
+              },
+            },
+          },
+        ]),
+      ]);
+
+    const totalViews =
+      totalViewsResult.length > 0 ? totalViewsResult[0].totalViews : 0;
+
+    // ==========================================
+    // CATEGORY OPTIONS
+    // ==========================================
+
+    const categoryProducts = await Product.find({
+      business: businessId,
+    })
+      .populate("category", "name")
+      .select("category");
+
+    const categoryMap = new Map();
+
+    categoryProducts.forEach((product) => {
+      if (product.category?._id) {
+        categoryMap.set(String(product.category._id), product.category);
+      }
+    });
+
+    const categories = Array.from(categoryMap.values());
+
+    return res.status(200).json({
+      success: true,
+      data: products,
+      pagination: {
+        total,
+        page: currentPage,
+        limit: pageLimit,
+        totalPages: Math.ceil(total / pageLimit),
+      },
+      stats: {
+        totalProducts,
+        activeProducts,
+        inactiveProducts,
+        totalViews,
+      },
+      categories,
+    });
+  } catch (error) {
+    console.error("Get Business Products Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch business products",
+      error: error.message,
+    });
+  }
+};
+
+// ==========================================
+// GET ALL PRODUCTS
+// ==========================================
+// Keep this for public/user-side product listing.
+
+exports.getProducts = async (req, res) => {
+  try {
+    const products = await Product.find()
+      .populate("category")
+      .populate("business")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      count: products.length,
+      data: products,
+    });
+  } catch (error) {
+    console.error("Get Products Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: error.message,
+    });
+  }
+};
+
+// ==========================================
+// GET PRODUCT BY ID
+// ==========================================
+
+exports.getProductById = async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id)
+      .populate("category")
+      .populate("business");
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: product,
+    });
+  } catch (error) {
+    console.error("Get Product By ID Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: error.message,
+    });
+  }
+};
+
+// ==========================================
+// GET PRODUCT BY SLUG
+// ==========================================
+
+exports.getProductBySlug = async (req, res) => {
+  try {
+    const product = await Product.findOne({
+      slug: req.params.slug,
+    })
+      .populate("category")
+      .populate("business");
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: product,
+    });
+  } catch (error) {
+    console.error("Get Product By Slug Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: error.message,
+    });
+  }
+};
+
+// ==========================================
+// UPDATE BUSINESS PRODUCT
+// ==========================================
+
+exports.updateProduct = async (req, res) => {
+  try {
+    const businessId = req.user?.id;
+
+    if (!businessId) {
+      return res.status(401).json({
+        success: false,
+        message: "Business authentication required",
+      });
+    }
+
+    const existingProduct = await Product.findOne({
+      _id: req.params.id,
+      business: businessId,
+    });
+
+    if (!existingProduct) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found for this business",
+      });
+    }
+
+    const updateData = {
+      ...req.body,
+    };
+
+    if (req.body.price !== undefined) {
+      updateData.price = Number(req.body.price);
+    }
+
+    if (req.body.originalPrice !== undefined) {
+      updateData.originalPrice = Number(req.body.originalPrice);
+    }
+
+    if (req.body.discount === undefined && req.body.price !== undefined) {
+      updateData.discount = calculateDiscount(
+        req.body.price,
+        req.body.originalPrice || existingProduct.originalPrice,
+      );
+    }
+
+    if (req.body.stock !== undefined) {
+      updateData.stock = Number(req.body.stock);
+    }
+
+    if (req.files && req.files.length > 0) {
+      const imageUrls = [];
+
+      for (const file of req.files) {
+        const uploadedImage = await uploadToCloudinary(file, "products");
+
+        imageUrls.push(uploadedImage.secure_url);
+      }
+
+      updateData.images = imageUrls;
+    }
+
+    const product = await Product.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        business: businessId,
+      },
+      updateData,
+      {
+        new: true,
+        runValidators: true,
+      },
+    )
+      .populate("category")
+      .populate("business");
+
+    return res.status(200).json({
+      success: true,
+      message: "Product updated successfully",
+      data: product,
+    });
+  } catch (error) {
+    console.error("Update Product Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: error.message,
+    });
+  }
+};
+
+// ==========================================
+// DELETE BUSINESS PRODUCT
+// ==========================================
+
+exports.deleteProduct = async (req, res) => {
+  try {
+    const businessId = req.user?.id;
+
+    if (!businessId) {
+      return res.status(401).json({
+        success: false,
+        message: "Business authentication required",
+      });
+    }
+
+    const product = await Product.findOneAndDelete({
+      _id: req.params.id,
+      business: businessId,
+    });
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found for this business",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Product deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete Product Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: error.message,
+    });
+  }
+};
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\server\routes\service.routes.js ==========
+const express = require("express");
+
+const router = express.Router();
+
+const {
+  createService,
+  getServices,
+  getServiceById,
+  updateService,
+  deleteService,
+} = require("../controllers/service.controller");
+
+const authMiddleware = require("../middleware/auth.middleware");
+
+// ==========================================
+// PUBLIC SERVICE ROUTES
+// ==========================================
+
+// Get all services
+// Public because homepage/service detail pages need this.
+router.get("/", getServices);
+
+// Get one service by MongoDB ID OR slug OR service name
+// IMPORTANT: NO auth middleware here.
+// The service detail page is public.
+router.get("/:id", getServiceById);
+
+// ==========================================
+// BUSINESS SERVICE ROUTES
+// ==========================================
+
+// Create service
+router.post("/", authMiddleware, createService);
+
+// Update service
+router.put("/:id", authMiddleware, updateService);
+
+// Delete service
+router.delete("/:id", authMiddleware, deleteService);
+
+module.exports = router;
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\server\routes\product.routes.js ==========
+const express = require("express");
+
+const router = express.Router();
+
+const {
+  createProduct,
+  getProducts,
+  getBusinessProducts,
+  getProductById,
+  getProductBySlug,
+  updateProduct,
+  deleteProduct,
+} = require("../controllers/product.controller");
+
+const authMiddleware = require("../middleware/auth.middleware");
+
+// ==========================================
+// BUSINESS DASHBOARD PRODUCTS
+// ==========================================
+
+// Get logged-in business products
+router.get("/business", authMiddleware, getBusinessProducts);
+
+// Create product for logged-in business
+router.post("/", authMiddleware, createProduct);
+
+// Update product
+router.put("/:id", authMiddleware, updateProduct);
+
+// Delete product
+router.delete("/:id", authMiddleware, deleteProduct);
+
+// ==========================================
+// PUBLIC PRODUCT ROUTES
+// ==========================================
+
+// Get all products
+router.get("/", getProducts);
+
+// Get product by slug
+router.get("/slug/:slug", getProductBySlug);
+
+// Get product by ID
+router.get("/:id", getProductById);
+
+module.exports = router;
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\server\models\Service.js ==========
+const mongoose = require("mongoose");
+
+const serviceSchema = new mongoose.Schema(
+  {
+    serviceName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    serviceCode: {
+      type: String,
+      unique: true,
+      sparse: true,
+      trim: true,
+    },
+
+    slug: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      lowercase: true,
+    },
+
+    category: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+      required: true,
+    },
+
+    business: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Business",
+      required: true,
+    },
+
+    description: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+
+    image: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+
+    images: {
+      type: [String],
+      default: [],
+    },
+
+    price: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    priceUnit: {
+      type: String,
+      default: "Starting",
+      trim: true,
+    },
+
+    status: {
+      type: Boolean,
+      default: true,
+    },
+
+    approvalStatus: {
+      type: String,
+      enum: ["Approved", "Pending", "Rejected"],
+      default: "Pending",
+    },
+
+    featured: {
+      type: Boolean,
+      default: false,
+    },
+
+    views: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    rating: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 5,
+    },
+
+    reviews: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    rejectionReason: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+module.exports = mongoose.model("Service", serviceSchema);
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\server\models\Product.js ==========
+const mongoose = require("mongoose");
+
+const productSchema = new mongoose.Schema(
+  {
+    // ==========================================
+    // BASIC PRODUCT INFORMATION
+    // ==========================================
+
+    productName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    slug: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+
+    category: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+      required: true,
+    },
+
+    business: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Business",
+      required: true,
+    },
+
+    description: {
+      type: String,
+      default: "",
+    },
+
+    brand: {
+      type: String,
+      default: "",
+    },
+
+    sku: {
+      type: String,
+      unique: true,
+      sparse: true,
+      trim: true,
+    },
+
+    // ==========================================
+    // IMAGES
+    // ==========================================
+
+    images: [
+      {
+        type: String,
+      },
+    ],
+
+    // ==========================================
+    // PRICING
+    // ==========================================
+
+    price: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+
+    originalPrice: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    discount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    // ==========================================
+    // INVENTORY
+    // ==========================================
+
+    stock: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    availability: {
+      type: String,
+      enum: ["In Stock", "Out of Stock", "Limited Stock"],
+      default: "In Stock",
+    },
+
+    // ==========================================
+    // PRODUCT METADATA
+    // ==========================================
+
+    deliveryTime: {
+      type: String,
+      default: "2-4 Days",
+    },
+
+    warranty: {
+      type: String,
+      default: "No Warranty",
+    },
+
+    returnPolicy: {
+      type: String,
+      default: "7 Days Return",
+    },
+
+    rating: {
+      type: Number,
+      default: 0,
+    },
+
+    reviews: {
+      type: Number,
+      default: 0,
+    },
+
+    // ==========================================
+    // DASHBOARD FLAGS
+    // ==========================================
+
+    featured: {
+      type: Boolean,
+      default: false,
+    },
+
+    bestSeller: {
+      type: Boolean,
+      default: false,
+    },
+
+    newArrival: {
+      type: Boolean,
+      default: false,
+    },
+
+    status: {
+      type: Boolean,
+      default: true,
+    },
+
+    // ==========================================
+    // DASHBOARD ANALYTICS
+    // ==========================================
+
+    views: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    // ==========================================
+    // OFFERS
+    // ==========================================
+
+    featuredOffer: {
+      type: String,
+      default: "",
+    },
+
+    highlights: {
+      type: [String],
+      default: [],
+    },
+
+    specifications: {
+      type: Map,
+      of: String,
+      default: {},
+    },
+
+    packSizes: [
+      {
+        name: {
+          type: String,
+        },
+
+        price: {
+          type: Number,
+        },
+      },
+    ],
+
+    offers: [
+      {
+        title: {
+          type: String,
+        },
+
+        description: {
+          type: String,
+        },
+
+        discount: {
+          type: Number,
+          default: 0,
+        },
+
+        validTill: {
+          type: Date,
+        },
+      },
+    ],
+
+    tags: {
+      type: [String],
+      default: [],
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+module.exports = mongoose.model("Product", productSchema);
+
+
+========== C:\Users\shrav\OneDrive\Desktop\BizConnect_1\server\middleware\auth.middleware.js ==========
+const jwt = require("jsonwebtoken");
+
+module.exports = function authMiddleware(req, res, next) {
+  try {
+    const header = req.headers.authorization || "";
+    const token = header.startsWith("Bearer ") ? header.slice(7) : null;
+
+    if (!token) {
+      return res
+        .status(401)
+        .json({ success: false, message: "User authentication required" });
+    }
+
+    const secret = process.env.JWT_SECRET || process.env.JWT_SECRET_KEY;
+    if (!secret) {
+      console.error("JWT_SECRET/JWT_SECRET_KEY is missing in .env");
+      return res
+        .status(500)
+        .json({
+          success: false,
+          message: "Server authentication configuration is missing",
+        });
+    }
+
+    const decoded = jwt.verify(token, secret);
+    req.user = decoded;
+    next();
+  } catch (error) {
+    console.error("Auth middleware error:", error.message);
+    return res
+      .status(401)
+      .json({
+        success: false,
+        message: "Invalid or expired authentication token",
+      });
+  }
+};

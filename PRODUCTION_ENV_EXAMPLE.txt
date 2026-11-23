@@ -1,0 +1,7 @@
+# Set these in hosting dashboards, not in GitHub.
+# Vercel frontend:
+NEXT_PUBLIC_API_URL=https://YOUR-RENDER-BACKEND.onrender.com/api
+NEXT_PUBLIC_API_ORIGIN=https://YOUR-RENDER-BACKEND.onrender.com
+
+# Render backend:
+CORS_ORIGINS=https://YOUR-VERCEL-PROJECT.vercel.app
